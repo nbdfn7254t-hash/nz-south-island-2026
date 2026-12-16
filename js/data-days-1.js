@@ -586,10 +586,12 @@ export const DAYS_PART_1 = [
       },
       {
         time: '14:30–16:45',
-        title: 'テアナウ午後アクティビティ（投票でチョイス！）',
-        type: 'vote',
-        desc: 'イチオシはYouTubeでも話題の「Rainbow Reach 吊り橋」から歩く苔の森ハイク！（※Day 7朝に回すのもアリ）',
-        mapUrl: gm('Rainbow Reach Swingbridge Te Anau')
+        title: '🌿 Rainbow Reach Swingbridge 苔の森ハイク【Day 5 or Day 7 どちらかで行く・第一候補】',
+        type: 'activity',
+        desc: 'テアナウ中心部から車で15分！吊り橋を渡った瞬間に広がる「一面フカフカの苔とシダに覆われたブナの原生林」（ケプラー・トラックの一部・往復1〜1.5時間・平坦で歩きやすい）。まずはここDay 5の午後が第一候補！もし移動疲れや雨天なら、予備枠のDay 7（朝イチ 08:15〜 または牧場後）にスライドして、どちらかでは必ず行こう！',
+        mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
+        webLabel: 'DOC公式コース案内'
       },
       {
         time: '17:25集合 / 17:45発',
@@ -610,16 +612,9 @@ export const DAYS_PART_1 = [
     voteGroups: [
       {
         id: 'd5_pm',
-        title: 'Day 5 午後テアナウ・アクティビティ候補',
+        title: 'Day 5 午後 テアナウ＋α寄り道候補（苔の森の前後・または雨天時）',
+        note: '※Rainbow Reach 苔の森は「Day 5午後（第一候補）or Day 7（予備）」のどちらかで行く予定に組み込み済み！',
         options: [
-          {
-            id: 'd5_act_rainbow',
-            name: 'Rainbow Reach Swingbridge 苔の森ハイク（ケプラー・トラック一部）',
-            tag: 'イチオシ・苔の森',
-            desc: 'テアナウ中心部から車で15分！吊り橋を渡った瞬間に広がる「一面フカフカの苔とシダに覆われたブナの原生林」。往復1〜1.5時間で平坦＆歩きやすく絶景！',
-            mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
-            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/'
-          },
           {
             id: 'd5_act_bird',
             name: 'Punanga Manu o Te Anau（テアナウ鳥類保護区・無料）',
@@ -742,7 +737,7 @@ export const DAYS_PART_1 = [
     },
     nextDayPrep: [
       { id: 'prep_d6_1', text: '明日はチェックアウト＆10:20 Woodstone Farm 集合！荷物パッキングを済ませよう' },
-      { id: 'prep_d6_2', text: 'もしDay 5で Rainbow Reach 苔の森に行っていなければ、明日の午後アロータウン移動前に立ち寄れます！' }
+      { id: 'prep_d6_2', text: 'Day 5で Rainbow Reach 苔の森に行けなかった場合は、明朝 08:15〜（または牧場後）の予備枠で立ち寄ろう！' }
     ]
   },
 
@@ -760,6 +755,15 @@ export const DAYS_PART_1 = [
     highlight: '目の前で大迫力のシープドッグショー！午後は4泊する可愛い金鉱の村アロータウンをのんびり探検',
     timeline: [
       {
+        time: '08:15–09:45（または牧場後）',
+        title: '🌿【予備枠】Rainbow Reach 苔の森ハイク（※Day 5未訪問ならここ！）',
+        type: 'spot',
+        desc: 'Day 5（12/28）とDay 7（12/30）のどちらかでは必ず行きたい苔の森！Day 5で行けていればここはスキップして朝ゆっくり出発OK。未訪問なら宿から車15分の Rainbow Reach へ朝イチ（または12:00の牧場後）に立ち寄ろう！',
+        mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
+        webLabel: 'DOC公式コース案内'
+      },
+      {
         time: '10:20集合 / 10:30–12:00',
         title: 'Woodstone Farm Tour（羊の毛刈り＆牧羊犬ショー）【予約済】',
         type: 'booked',
@@ -771,7 +775,7 @@ export const DAYS_PART_1 = [
         time: '12:15–15:30',
         title: 'アロータウンへ絶景ドライブ ＆ 寄り道オプション（投票！）',
         type: 'vote',
-        desc: 'ワカティプ湖畔を走るデビルズ・ステアケースは南島屈指の絶景ルート！途中 Rainbow Reach（未訪問なら）や Lake Hayes / Ayrburn へ寄り道も最高。',
+        desc: 'ワカティプ湖畔を走るデビルズ・ステアケースは南島屈指の絶景ルート！途中 Lake Hayes や Ayrburn へ寄り道も最高（※Rainbow Reach 未訪問なら牧場後に立ち寄りもOK）。',
         links: [
           { label: 'Devil\'s Staircase 展望', mapUrl: gm('Devils Staircase Lookout Lake Wakatipu') },
           { label: 'Lake Hayes', mapUrl: gm('Lake Hayes New Zealand') },
@@ -810,15 +814,8 @@ export const DAYS_PART_1 = [
       {
         id: 'd7_detour',
         title: 'Day 7 移動中＆午後寄り道オプション',
+        note: '※Rainbow Reach 苔の森は「Day 5（第一候補）or Day 7（予備）」のどちらかで行く予定に組み込み済み！',
         options: [
-          {
-            id: 'd7_det_rainbow',
-            name: 'Rainbow Reach 苔の森ハイク（※Day 5で行かなかった場合）',
-            tag: '苔の森',
-            desc: '朝早め（08:00頃）か牧場後に立ち寄れる苔の原生林。吊り橋の先に広がる神秘の森をマイペースで散歩！',
-            mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
-            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/'
-          },
           {
             id: 'd7_det_ayrburn',
             name: 'Ayrburn（歴史的農園を改装した超おしゃれ複合ビレッジ）',

@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216c';
 import { DAYS_PART_2 } from './data-days-2.js';
-import { gmRoute } from './data-extras.js';
+import { gmRoute } from './data-extras.js?v=20261216c';
 
 // One-tap multi-stop driving routes for Google Maps / Apple CarPlay (privacy-safe public waypoints)
 const DAILY_DRIVE_ROUTES = {

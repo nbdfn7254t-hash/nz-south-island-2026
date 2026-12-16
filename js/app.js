@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember, renderPenguinSVG } from './penguins.js';
-import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js';
+import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js?v=20261216c';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -10,7 +10,7 @@ import {
   ONE_LANE_BRIDGE_SVG,
   gm,
   gmNav
-} from './data-extras.js';
+} from './data-extras.js?v=20261216c';
 import { FamilyVoteStore } from './voting.js';
 import { decryptParentVault } from './parent-vault.js';
 
