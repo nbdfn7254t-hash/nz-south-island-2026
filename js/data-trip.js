@@ -460,6 +460,16 @@ export const TRIP_DAYS = [...DAYS_PART_1, ...DAYS_PART_2].map((d) => {
     : d;
 });
 
+export const STAY_GROUPS = [
+  { id: 'chc',       label: 'クライストチャーチ', overviewLabel: 'クライストチャーチ（3連泊）', nights: '3泊',   dates: '12/24–12/26', color: '#0B6E75', days: [1, 2, 3] },
+  { id: 'dud',       label: 'ダニーデン',         overviewLabel: 'ダニーデン（1泊）',           nights: '1泊',   dates: '12/27',       color: '#2E6F5E', days: [4] },
+  { id: 'teanau',    label: 'テアナウ',           overviewLabel: 'テアナウ（2連泊・ミルフォード拠点）', nights: '2泊', dates: '12/28–12/29', color: '#1E7E6C', days: [5, 6] },
+  { id: 'arrowtown', label: 'アロータウン',       overviewLabel: 'アロータウン（4連泊・QT/ワナカ拠点）', nights: '4泊', dates: '12/30–1/2',   color: '#B56E2A', days: [7, 8, 9, 10] },
+  { id: 'mackenzie', label: 'フェアリー',         overviewLabel: 'フェアリー（2連泊・アオラキ/テカポ拠点）', nights: '2泊', dates: '1/3–1/4', color: '#1F5E85', days: [11, 12] },
+  { id: 'akaroa',    label: 'アカロア',           overviewLabel: 'アカロア（2連泊）',           nights: '2泊',   dates: '1/5–1/6',     color: '#A84A57', days: [13, 14] },
+  { id: 'return',    label: '帰国',               overviewLabel: '帰国日（CHC → 成田）',        nights: '帰国日', dates: '1/7',         color: '#6B5E52', days: [15] }
+];
+
 export const TRIP_SUMMARY = {
   title: 'NZ南島 家族ロードトリップ',
   subtitle: 'Aotearoa South Island Journal',

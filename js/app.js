@@ -1,5 +1,5 @@
-import { FAMILY_MEMBERS, getMember, renderPenguinSVG } from './penguins.js';
-import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js?v=20261216d';
+import { FAMILY_MEMBERS, getMember } from './penguins.js';
+import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216e';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -10,7 +10,7 @@ import {
   ONE_LANE_BRIDGE_SVG,
   gm,
   gmNav
-} from './data-extras.js?v=20261216d';
+} from './data-extras.js?v=20261216e';
 import { FamilyVoteStore } from './voting.js';
 import { decryptParentVault } from './parent-vault.js';
 
@@ -68,14 +68,6 @@ function showToast(msg) {
 }
 
 /* ---------- Header & Navigation ---------- */
-function updateHeaderPenguin() {
-  const m = getMember(store.activeMember);
-  const avatarEl = document.getElementById('header-penguin-avatar');
-  const nameEl = document.getElementById('header-penguin-name');
-  if (avatarEl) avatarEl.innerHTML = renderPenguinSVG(m.id, 32);
-  if (nameEl) nameEl.textContent = m.shortName;
-}
-
 function updateNavActive() {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.tab === state.tab);
@@ -468,27 +460,8 @@ function renderOverview() {
       </div>
     </section>
 
-    <!-- Family Penguin Profile Bar -->
-    <section class="section-block" style="margin-top: 20px;">
-      <div class="family-strip">
-        <div class="family-strip-head">
-          <h2 class="family-strip-title">🐧 あなたのペンギンを選んでね（タップで切替）</h2>
-          <span class="family-strip-hint">選んだアイコンで空き枠やグルメに投票できます</span>
-        </div>
-        <div class="family-avatars-row">
-          ${FAMILY_MEMBERS.map((m) => `
-            <button type="button" class="family-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">
-              ${renderPenguinSVG(m.id, 52)}
-              <span class="family-chip-name">${m.shortName}</span>
-              <span class="family-chip-sub">${m.badgeEmoji}</span>
-            </button>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
     <!-- Interactive Route Map -->
-    <section class="section-block">
+    <section class="section-block" style="margin-top: 20px;">
       <div class="section-header">
         <div>
           <p class="section-kicker">INTERACTIVE ROUTE MAP</p>
@@ -519,37 +492,51 @@ function renderOverview() {
       </div>
     </section>
 
-    <!-- 15-Day Overview List -->
+    <!-- 15-Day Overview List (Grouped by Stay Location) -->
     <section class="section-block">
       <div class="section-header">
         <div>
           <p class="section-kicker">15-DAY MASTER SCHEDULE</p>
-          <h2 class="section-title">全15日間の全体スケジュール</h2>
-          <p class="section-sub">気になる日をタップすると、詳しいタイムライン・地図リンク・投票・服装メモが開きます。</p>
+          <h2 class="section-title">宿泊拠点ごとの全15日間スケジュール</h2>
+          <p class="section-sub">宿泊するエリアごとにまとめています。気になる日をタップすると、タイムライン・ルート地図・移動時間・投票が開きます。</p>
         </div>
       </div>
 
-      <div class="schedule-grid">
-        ${TRIP_DAYS.map((d) => {
-          const voteCount = (d.voteGroups || []).reduce((acc, g) => acc + g.options.length, 0);
-          return `
-            <button type="button" class="schedule-card" data-go-day="${d.day}">
-              <div class="schedule-day-badge">
-                <span class="schedule-day-num">DAY ${d.day}</span>
-                <span class="schedule-day-date">${d.dateShort}</span>
-              </div>
-              <div style="min-width:0;">
-                <div class="schedule-meta-row">
-                  <span class="area-tag">${d.areaShort}</span>
-                  ${voteCount > 0 ? `<span class="vote-pending-tag">🗳️ 投票枠 ${d.voteGroups.length}件</span>` : ''}
-                </div>
-                <p class="schedule-card-title">${escapeHtml(d.title)}</p>
-                <p class="schedule-card-sub">🚗 ${escapeHtml(d.driveInfo)}</p>
-              </div>
-              <span class="schedule-arrow" aria-hidden="true">›</span>
-            </button>
-          `;
-        }).join('')}
+      <div class="schedule-stay-groups">
+        ${STAY_GROUPS.map((sg) => `
+          <div class="schedule-stay-group" style="--stay-color:${sg.color};">
+            <div class="schedule-stay-head">
+              <span class="schedule-stay-title">
+                <span class="schedule-stay-dot" aria-hidden="true"></span>
+                <span>${sg.id === 'return' ? '✈️' : '🏡'} ${escapeHtml(sg.overviewLabel)}</span>
+              </span>
+              <span class="schedule-stay-dates">${escapeHtml(sg.dates)}</span>
+            </div>
+            <div class="schedule-grid">
+              ${sg.days.map((dNum) => {
+                const d = TRIP_DAYS[dNum - 1];
+                const voteCount = (d.voteGroups || []).reduce((acc, g) => acc + g.options.length, 0);
+                return `
+                  <button type="button" class="schedule-card" data-go-day="${d.day}">
+                    <div class="schedule-day-badge">
+                      <span class="schedule-day-num">DAY ${d.day}</span>
+                      <span class="schedule-day-date">${d.dateShort}</span>
+                    </div>
+                    <div style="min-width:0;">
+                      <div class="schedule-meta-row">
+                        <span class="area-tag">${d.areaShort}</span>
+                        ${voteCount > 0 ? `<span class="vote-pending-tag">🗳️ 投票枠 ${d.voteGroups.length}件</span>` : ''}
+                      </div>
+                      <p class="schedule-card-title">${escapeHtml(d.title)}</p>
+                      <p class="schedule-card-sub">🚗 ${escapeHtml(d.driveInfo)}</p>
+                    </div>
+                    <span class="schedule-arrow" aria-hidden="true">›</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
       </div>
     </section>
 
@@ -576,10 +563,12 @@ function renderVoteGroup(group) {
     <div class="vote-group-card">
       <div class="vote-group-head">
         <h3 class="vote-group-title">🗳️ ${escapeHtml(group.title)}</h3>
-        <span class="vote-active-who">
-          ${renderPenguinSVG(activeM.id, 22)}
-          <span>${activeM.shortName}として投票</span>
-        </span>
+        <div class="vote-member-switcher" role="group" aria-label="投票する人を選択">
+          <span class="vote-member-label">投票者：</span>
+          ${FAMILY_MEMBERS.map((m) => `
+            <button type="button" class="member-text-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">${m.shortName}</button>
+          `).join('')}
+        </div>
       </div>
       ${group.note ? `<p class="vote-group-note">${escapeHtml(group.note)}</p>` : ''}
 
@@ -615,7 +604,7 @@ function renderVoteGroup(group) {
                   ${voters.length
                     ? voters.map((vid) => {
                         const vm = getMember(vid);
-                        return `<span class="voter-pill">${renderPenguinSVG(vid, 20)}<span>${vm.shortName}</span></span>`;
+                        return `<span class="voter-pill-mini">${vm.shortName}</span>`;
                       }).join('')
                     : `<span class="voter-empty">まだ投票なし（最初の1票をどうぞ！）</span>`
                   }
@@ -641,7 +630,6 @@ function renderVoteGroup(group) {
                     const cm = getMember(c.memberId);
                     return `
                       <div class="vote-comment-bubble">
-                        ${renderPenguinSVG(c.memberId, 22)}
                         <span><strong>${cm.shortName}：</strong>${escapeHtml(c.text)}</span>
                       </div>
                     `;
@@ -664,15 +652,35 @@ function renderDayDetail() {
   const nextDay = day.day < TRIP_DAYS.length ? day.day + 1 : null;
 
   return `
-    <!-- Sticky Day Strip -->
+    <!-- Sticky Day Strip (Grouped by Overnight Stay Location) -->
     <div class="day-switcher-wrap">
       <div class="day-strip" id="day-strip">
-        ${TRIP_DAYS.map((d) => `
-          <button type="button" class="day-pill ${d.day === day.day ? 'is-active' : ''}" data-go-day="${d.day}" id="day-pill-${d.day}">
-            <span class="day-pill-num">DAY ${d.day}</span>
-            <span class="day-pill-date">${d.dateShort}</span>
-          </button>
-        `).join('')}
+        ${STAY_GROUPS.map((sg) => {
+          const isCurrentStay = sg.days.includes(day.day);
+          const firstDay = sg.days[0];
+          return `
+            <div class="day-stay-group ${isCurrentStay ? 'is-current-stay' : ''}" style="--stay-color:${sg.color};">
+              <button type="button" class="day-stay-head" data-go-day="${firstDay}" title="${escapeHtml(sg.overviewLabel)}">
+                <span class="day-stay-name-wrap">
+                  <span class="day-stay-dot" aria-hidden="true"></span>
+                  <span class="day-stay-name">${escapeHtml(sg.label)}</span>
+                </span>
+                <span class="day-stay-nights">${escapeHtml(sg.nights)}</span>
+              </button>
+              <div class="day-stay-pills">
+                ${sg.days.map((dNum) => {
+                  const d = TRIP_DAYS[dNum - 1];
+                  return `
+                    <button type="button" class="day-pill ${d.day === day.day ? 'is-active' : ''}" data-go-day="${d.day}" id="day-pill-${d.day}">
+                      <span class="day-pill-num">DAY ${d.day}</span>
+                      <span class="day-pill-date">${d.dateShort}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
 
@@ -1014,13 +1022,13 @@ function renderVotesSummary() {
         </div>
       </div>
 
-      <!-- Member Progress Strip -->
+      <!-- Member Progress Strip (Text-only, icon-free) -->
       <div class="family-strip" style="margin-bottom: 18px;">
         <div class="family-strip-head">
-          <h2 class="family-strip-title">🐧 家族の投票状況（タップで自分のペンギン切替）</h2>
+          <h2 class="family-strip-title">投票する人を選ぶ（タップで切替）</h2>
           <span class="family-strip-hint">複数選択OK！気になるものは全部「👍」しよう</span>
         </div>
-        <div class="family-avatars-row">
+        <div class="vote-member-switcher" style="margin-top: 8px;">
           ${FAMILY_MEMBERS.map((m) => {
             let count = 0;
             for (const { group } of allGroups) {
@@ -1029,10 +1037,9 @@ function renderVotesSummary() {
               }
             }
             return `
-              <button type="button" class="family-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">
-                ${renderPenguinSVG(m.id, 46)}
-                <span class="family-chip-name">${m.shortName}</span>
-                <span class="area-tag" style="font-size:10.5px;">${count} 票</span>
+              <button type="button" class="member-text-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">
+                <span>${m.shortName}</span>
+                <span class="chip-count">${count}票</span>
               </button>
             `;
           }).join('')}
@@ -1104,7 +1111,7 @@ function renderVotesSummary() {
                   </div>
                   <div class="summary-rank-actions">
                     <div class="voter-badges">
-                      ${voters.map(vid => renderPenguinSVG(vid, 24)).join('')}
+                      ${voters.map(vid => `<span class="voter-pill-mini">${getMember(vid).shortName}</span>`).join('')}
                     </div>
                     <span class="vote-count-label">${voters.length}票</span>
                     <button type="button" class="btn btn-sm ${store.hasVoted(opt.id) ? 'btn-primary' : 'btn-outline'}" data-toggle-vote="${opt.id}">
@@ -1238,21 +1245,6 @@ function renderSurvival() {
   `;
 }
 
-/* ---------- Modal: Penguin Picker ---------- */
-function renderPenguinModal() {
-  const grid = document.getElementById('penguin-picker-grid');
-  if (!grid) return;
-  grid.innerHTML = FAMILY_MEMBERS.map((m) => `
-    <button type="button" class="penguin-select-card ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member-modal="${m.id}">
-      ${renderPenguinSVG(m.id, 60)}
-      <div>
-        <div style="font-weight:800; font-size:15px; color:var(--forest);">${m.name} ${m.badgeEmoji}</div>
-        <div style="font-size:12.5px; color:var(--ink-secondary);">${m.tagline}</div>
-      </div>
-    </button>
-  `).join('');
-}
-
 /* ---------- Modal: Encrypted Parent-Only Vault ---------- */
 function renderParentModal() {
   const body = document.getElementById('parent-modal-body');
@@ -1354,7 +1346,6 @@ function renderParentModal() {
 
 /* ---------- Master Render ---------- */
 function renderApp() {
-  updateHeaderPenguin();
   updateNavActive();
 
   const main = document.getElementById('app-main');
@@ -1383,8 +1374,8 @@ function renderApp() {
   }
 
   // Keep open modals synchronized
-  if (!document.getElementById('penguin-modal').hidden) renderPenguinModal();
-  if (!document.getElementById('parent-modal').hidden) renderParentModal();
+  const parentModal = document.getElementById('parent-modal');
+  if (parentModal && !parentModal.hidden) renderParentModal();
 }
 
 /* ---------- Event Delegation ---------- */
@@ -1392,7 +1383,6 @@ function openModal(id) {
   const modal = document.getElementById(id);
   if (!modal) return;
   modal.hidden = false;
-  if (id === 'penguin-modal') renderPenguinModal();
   if (id === 'parent-modal') {
     renderParentModal();
     setTimeout(() => document.getElementById('parent-pass-input')?.focus(), 50);
@@ -1478,30 +1468,16 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  // Pick penguin inline
+  // Pick voter name inline (inside voting cards)
   const pickInline = target.closest('[data-pick-member]');
   if (pickInline) {
     store.setActiveMember(pickInline.dataset.pickMember);
     const m = getMember(store.activeMember);
-    showToast(`${m.badgeEmoji} ${m.name} に切り替えました！`);
+    showToast(`投票者を「${m.shortName}」に切り替えました`);
     return;
   }
 
-  // Pick penguin from modal
-  const pickModal = target.closest('[data-pick-member-modal]');
-  if (pickModal) {
-    store.setActiveMember(pickModal.dataset.pickMemberModal);
-    closeModal('penguin-modal');
-    const m = getMember(store.activeMember);
-    showToast(`${m.badgeEmoji} ${m.name} で投票します！`);
-    return;
-  }
-
-  // Open modals
-  if (target.closest('#open-penguin-modal')) {
-    openModal('penguin-modal');
-    return;
-  }
+  // Open parent-only lock modal
   if (target.closest('#open-parent-modal') || target.closest('#footer-parent-btn')) {
     openModal('parent-modal');
     return;
@@ -1613,7 +1589,6 @@ document.addEventListener('submit', async (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    closeModal('penguin-modal');
     closeModal('parent-modal');
   }
   if (e.key === 'Enter' && e.target.matches('[data-select-hub]')) {

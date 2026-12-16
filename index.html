@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=20261216d" />
+  <link rel="stylesheet" href="styles.css?v=20261216e" />
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body>
@@ -35,14 +35,6 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="penguin-pill" id="open-penguin-modal" aria-label="投票するペンギンを変更">
-          <span class="penguin-pill-avatar" id="header-penguin-avatar"></span>
-          <span class="penguin-pill-label">
-            <span class="penguin-pill-meta">投票中</span>
-            <span class="penguin-pill-name" id="header-penguin-name">パパ</span>
-          </span>
-        </button>
-
         <button type="button" class="secret-lock-btn" id="open-parent-modal" title="保護者専用メニュー" aria-label="保護者専用モード">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -89,21 +81,6 @@
     </button>
   </nav>
 
-  <!-- Modal: Switch Penguin Profile -->
-  <div class="modal-backdrop" id="penguin-modal" hidden>
-    <div class="modal-dialog modal-penguin" role="dialog" aria-modal="true" aria-labelledby="penguin-modal-title">
-      <div class="modal-header">
-        <div>
-          <p class="modal-kicker">FAMILY PROFILE</p>
-          <h2 id="penguin-modal-title">どのペンギンで投票する？</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="penguin-modal" aria-label="閉じる">✕</button>
-      </div>
-      <p class="modal-desc">自分のペンギンを選ぶと、空き枠やグルメの「👍行きたい」＆コメントに自分のアイコンがつきます！</p>
-      <div class="penguin-grid" id="penguin-picker-grid"></div>
-    </div>
-  </div>
-
   <!-- Modal: Parent-Only Encrypted Secret Mode -->
   <div class="modal-backdrop" id="parent-modal" hidden>
     <div class="modal-dialog modal-parent" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title">
@@ -121,6 +98,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=20261216d"></script>
+  <script type="module" src="js/app.js?v=20261216e"></script>
 </body>
 </html>
