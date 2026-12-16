@@ -16,11 +16,11 @@ function base64ToBytes(b64) {
   return bytes;
 }
 
-export async function decryptParentVault(passphrase) {
+async function tryDecrypt(candidate) {
   const enc = new TextEncoder();
   const keyMaterial = await window.crypto.subtle.importKey(
     'raw',
-    enc.encode(passphrase.trim()),
+    enc.encode(candidate),
     { name: 'PBKDF2' },
     false,
     ['deriveKey']
@@ -47,4 +47,17 @@ export async function decryptParentVault(passphrase) {
   );
   const jsonText = new TextDecoder().decode(decryptedBuffer);
   return JSON.parse(jsonText);
+}
+
+export async function decryptParentVault(passphrase) {
+  const trimmed = (passphrase || '').trim();
+  try {
+    return await tryDecrypt(trimmed);
+  } catch (err) {
+    const lower = trimmed.toLowerCase();
+    if (lower !== trimmed) {
+      return await tryDecrypt(lower);
+    }
+    throw err;
+  }
 }

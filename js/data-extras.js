@@ -25,8 +25,8 @@ export const ROUTE_HUBS = [
     en: 'Christchurch',
     dates: '12/24 – 12/26',
     days: [1, 2, 3],
-    x: 68,
-    y: 48,
+    lat: -43.5320,
+    lng: 172.6362,
     color: '#0B6E75',
     driveToNext: '→ ダニーデンへ 約360km / 4.5〜5時間',
     tagline: '南極への玄関口＆ガーデンシティで過ごす夏のクリスマス',
@@ -40,8 +40,8 @@ export const ROUTE_HUBS = [
     en: 'Dunedin',
     dates: '12/27 – 12/28 AM',
     days: [4, 5],
-    x: 52,
-    y: 79,
+    lat: -45.8788,
+    lng: 170.5028,
     color: '#2A627C',
     driveToNext: '→ テアナウへ 約290km / 3.5〜4時間',
     tagline: 'モエラキの奇岩＆南半球のエディンバラ歴史建築',
@@ -55,8 +55,8 @@ export const ROUTE_HUBS = [
     en: 'Te Anau & Milford Sound',
     dates: '12/28 – 12/30 AM',
     days: [5, 6, 7],
-    x: 19,
-    y: 74,
+    lat: -45.4145,
+    lng: 167.7180,
     color: '#185A43',
     driveToNext: '→ アロータウンへ 約185km / 2.5時間',
     tagline: '世界遺産フィヨルドランド＆青い光の土ボタルと苔の森',
@@ -70,8 +70,8 @@ export const ROUTE_HUBS = [
     en: 'Arrowtown, Queenstown & Wanaka',
     dates: '12/30 – 1/2',
     days: [7, 8, 9, 10],
-    x: 31,
-    y: 63,
+    lat: -44.9410,
+    lng: 168.8360,
     color: '#B56E2A',
     driveToNext: '→ アオラキ＆フェアリーへ 約315km / 4時間15分',
     tagline: '金鉱の可愛い村を拠点に、サイクリング・買物・滝登り＆年越し！',
@@ -81,12 +81,12 @@ export const ROUTE_HUBS = [
   {
     id: 'mackenzie',
     order: 5,
-    name: 'アオラキ＆テカポ',
+    name: 'アオラキ＆テカポ・フェアリー',
     en: 'Aoraki, Tekapo & Fairlie',
     dates: '1/3 – 1/4',
     days: [11, 12],
-    x: 50,
-    y: 52,
+    lat: -43.7340,
+    lng: 170.0960,
     color: '#0D7D8C',
     driveToNext: '→ アカロアへ 約255km / 3.5時間',
     tagline: 'ターコイズ湖、最高峰アオラキのトレッキング＆ほぼ新月の満天の天の川！',
@@ -100,14 +100,70 @@ export const ROUTE_HUBS = [
     en: 'Akaroa',
     dates: '1/5 – 1/7',
     days: [13, 14, 15],
-    x: 74,
-    y: 51,
+    lat: -43.8035,
+    lng: 172.9685,
     color: '#C85A32',
     driveToNext: '→ クライストチャーチ空港へ 約85km / 1.5時間',
     tagline: 'フランス薫る海辺の街でアルパカ・イルカ・チーズ＆最後のお土産探し',
     highlights: ['シャマラ・アルパカ牧場', 'Barrys Bay チーズ工場', 'ヘクターズイルカ・クルーズ', 'フィッシャーマンズ・ベイ庭園'],
     mapUrl: gm('Akaroa New Zealand')
   }
+];
+
+export const ROUTE_PATHS = {
+  mainLoop: [
+    [-43.5320, 172.6362], // Christchurch
+    [-43.9040, 171.7500], // Ashburton
+    [-44.3970, 171.2540], // Timaru
+    [-45.0970, 170.9700], // Oamaru
+    [-45.3450, 170.8260], // Moeraki Boulders
+    [-45.8788, 170.5028], // Dunedin
+    [-46.1010, 168.9440], // Gore
+    [-45.7410, 168.4420], // Lumsden
+    [-45.4145, 167.7180], // Te Anau
+    [-45.3320, 168.7160], // Kingston
+    [-45.1880, 168.7580], // Devil's Staircase
+    [-44.9410, 168.8360], // Arrowtown
+    [-45.0450, 169.1980], // Cromwell
+    [-44.5880, 169.6440], // Lindis Pass
+    [-44.4910, 169.9700], // Omarama
+    [-44.1810, 170.1570], // Lake Pukaki
+    [-43.7340, 170.0960], // Aoraki / Mt Cook
+    [-44.1810, 170.1570], // Lake Pukaki
+    [-44.0046, 170.4771], // Lake Tekapo
+    [-44.1010, 170.8290], // Fairlie
+    [-44.0930, 171.2450], // Geraldine
+    [-43.7700, 172.7890], // Little River
+    [-43.8035, 172.9685]  // Akaroa
+  ],
+  returnLeg: [
+    [-43.8035, 172.9685], // Akaroa
+    [-43.7700, 172.7890], // Little River
+    [-43.5320, 172.6362]  // Christchurch / Airport
+  ],
+  sideTrips: [
+    // Day 6 Milford Sound excursion
+    [
+      [-45.4145, 167.7180],
+      [-45.0280, 168.0090],
+      [-44.7640, 167.9890],
+      [-44.6710, 167.9260]
+    ],
+    // Day 10 Wanaka excursion via Crown Range
+    [
+      [-44.9410, 168.8360],
+      [-44.9800, 168.9380],
+      [-44.8780, 169.0050],
+      [-44.7000, 169.1320]
+    ]
+  ]
+};
+
+export const ROUTE_SUBSPOTS = [
+  { name: 'モエラキ奇岩', lat: -45.3450, lng: 170.8260, hubId: 'dud', day: 4 },
+  { name: 'ミルフォード・サウンド', lat: -44.6710, lng: 167.9260, hubId: 'teanau', day: 6 },
+  { name: 'ワナカ', lat: -44.7000, lng: 169.1320, hubId: 'arrowtown', day: 10 },
+  { name: 'テカポ＆フェアリー', lat: -44.0046, lng: 170.4771, hubId: 'mackenzie', day: 12 }
 ];
 
 export const AREA_SIDENOTES = {
@@ -136,9 +192,9 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Tūranga（中央図書館）', note: '建築が圧巻・無料でゆっくり過ごせる（12/24 18時閉館、25・26休館）', mapUrl: gm('Turanga Library Christchurch') },
-      { name: 'Riverside Market', note: '屋根付きグルメ＆雑貨マーケット。雨の日ランチ＆夕食に最強（26日営業）', mapUrl: gm('Riverside Market Christchurch') },
-      { name: 'Quake City', note: '地震と復興を学ぶ屋内ミュージアム（12/26営業）', mapUrl: gm('Quake City Christchurch') }
+      { name: 'Tūranga（中央図書館）', note: '建築が圧巻・無料でゆっくり過ごせる（12/24 18時閉館、25・26休館）', webUrl: 'https://my.christchurchcitylibraries.com/turanga/', mapUrl: gm('Turanga Library Christchurch') },
+      { name: 'Riverside Market', note: '屋根付きグルメ＆雑貨マーケット。40以上の専門店が集結し雨の日ランチ＆夕食に最強（26日営業）', webUrl: 'https://riverside.nz/', mapUrl: gm('Riverside Market Christchurch') },
+      { name: 'Quake City', note: '地震と復興を学ぶ屋内ミュージアム（12/26営業）', webUrl: 'https://quakecity.co.nz/', mapUrl: gm('Quake City Christchurch') }
     ]
   },
   dud: {
@@ -165,8 +221,8 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Tūhura Otago Museum（オタゴ博物館）', note: '入場無料！翡翠（ポウナム）や自然史展示が見応え抜群', mapUrl: gm('Tuhura Otago Museum Dunedin') },
-      { name: 'Toitū Otago Settlers Museum', note: '無料の歴史博物館。ダニーデン駅すぐ横で雨宿りにも最高', mapUrl: gm('Toitu Otago Settlers Museum Dunedin') },
+      { name: 'Tūhura Otago Museum（オタゴ博物館）', note: '入場無料！翡翠（ポウナム）や自然史展示・プラネタリウムが見応え抜群', webUrl: 'https://otagomuseum.nz/', mapUrl: gm('Tuhura Otago Museum Dunedin') },
+      { name: 'Toitū Otago Settlers Museum', note: '無料の歴史博物館。ダニーデン駅すぐ横で雨宿りにも最高', webUrl: 'https://www.dunedinnz.com/visit/see-and-do/culture/museums', mapUrl: gm('Toitu Otago Settlers Museum Dunedin') },
       { name: 'Dunedin Public Art Gallery', note: 'オクタゴン広場すぐの無料美術館', mapUrl: gm('Dunedin Public Art Gallery') }
     ]
   },
@@ -195,8 +251,8 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Fiordland National Park Visitor Centre', note: '無料展示＆絶景情報。雨でもフィヨルドの成り立ちが学べる', mapUrl: gm('Fiordland National Park Visitor Centre Te Anau') },
-      { name: 'Sandfly Café / Miles Better Pies', note: '温かいパイとフラットホワイトでひと休み', mapUrl: gm('Miles Better Pies Te Anau') }
+      { name: 'Fiordland National Park Visitor Centre', note: '無料展示＆絶景情報。雨でもフィヨルドの成り立ちが学べる', webUrl: 'https://www.doc.govt.nz/footer-links/contact-us/visitor-centres/fiordland-national-park-visitor-centre/', mapUrl: gm('Fiordland National Park Visitor Centre Te Anau') },
+      { name: 'Sandfly Café / Miles Better Pies', note: '温かい焼きたてパイとフラットホワイトでひと休み', webUrl: 'https://southlandnz.com/listing/miles-better-pies/181/', mapUrl: gm('Miles Better Pies Te Anau') }
     ]
   },
   arrowtown: {
@@ -229,9 +285,9 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Lakes District Museum（アロータウン）', note: 'ゴールドラッシュ歴史展示＆屋内ギャラリー', mapUrl: gm('Lakes District Museum Arrowtown') },
+      { name: 'Lakes District Museum（アロータウン）', note: 'ゴールドラッシュ歴史展示＆屋内ギャラリー', webUrl: 'https://www.lakesdistrictmuseum.nz/', mapUrl: gm('Lakes District Museum Arrowtown') },
       { name: 'O\'Connells Shopping Centre（QT中心部）', note: '屋内モールでお土産＆フードコート巡り', mapUrl: gm('OConnells Queenstown') },
-      { name: 'Puzzling World（ワナカ）', note: '錯覚アート＆屋内パズルルームは雨でも大爆笑！', mapUrl: gm('Puzzling World Wanaka') }
+      { name: 'Puzzling World（ワナカ）', note: '錯覚アート＆屋内パズルルームは雨でも大爆笑！', webUrl: 'https://www.wanaka.co.nz/explore/puzzling-world/', mapUrl: gm('Puzzling World Wanaka') }
     ]
   },
   mackenzie: {
@@ -258,9 +314,9 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Aoraki/Mount Cook Visitor Centre（無料）', note: 'ヒラリー卿や登山史の充実展示＋巨大窓から山岳ビュー', mapUrl: gm('Aoraki Mount Cook National Park Visitor Centre') },
-      { name: 'Dark Sky Project Experience（テカポ）', note: '曇りや雨でも星空とマオリ天文学を没入体験できる屋内施設', mapUrl: gm('Dark Sky Project Lake Tekapo') },
-      { name: 'Governors Bush Walk（アオラキ）', note: '森の中なので小雨や強風でも比較的歩きやすい1時間ループ', mapUrl: gm('Governors Bush Walk Mount Cook') }
+      { name: 'Aoraki/Mount Cook Visitor Centre（無料）', note: 'ヒラリー卿や登山史の充実展示＋巨大窓から山岳ビュー', webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/', mapUrl: gm('Aoraki Mount Cook National Park Visitor Centre') },
+      { name: 'Dark Sky Project Experience（テカポ）', note: '曇りや雨でも星空とマオリ天文学を没入体験できる屋内施設', webUrl: 'https://www.darkskyproject.co.nz/experiences/', mapUrl: gm('Dark Sky Project Lake Tekapo') },
+      { name: 'Governors Bush Walk（アオラキ）', note: '森の中なので小雨や強風でも比較的歩きやすい1時間ループ', webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/governors-bush-walk/', mapUrl: gm('Governors Bush Walk Mount Cook') }
     ]
   },
   akaroa: {
@@ -281,7 +337,7 @@ export const AREA_SIDENOTES = {
       }
     ],
     rainyBackups: [
-      { name: 'Barrys Bay Traditional Cheese', note: '屋内チーズ試食＆ガラス越し見学（火曜は製造日！）', mapUrl: gm('Barrys Bay Traditional Cheese') },
+      { name: 'Barrys Bay Traditional Cheese', note: '屋内チーズ試食＆ガラス越し見学（火曜は製造日！）', webUrl: 'https://barrysbaycheese.co.nz/', mapUrl: gm('Barrys Bay Traditional Cheese') },
       { name: 'Akaroa Museum', note: 'フランス人入植の歴史がわかる可愛い地元博物館', mapUrl: gm('Akaroa Museum') },
       { name: 'Rue Lavaud ＆ Beach Rd 雑貨・ギャラリー巡り', note: 'Lava GalleryやBlue Pearl Galleryなど個性派ショップが軒を連ねる', mapUrl: gm('Lava Gallery Akaroa') }
     ]
@@ -298,72 +354,90 @@ export const TRIP_MISSIONS = [
         id: 'm_whitebait',
         emoji: '🐟',
         title: 'ホワイトベイト・フリッター',
-        desc: '透き通る稚魚をふわふわ卵で焼いたNZ名物！レモンを絞って。',
+        desc: '透き通った小さな稚魚（シラスに似た高級ご当地魚）を、つなぎ少なめのふわふわ卵で焼き上げたNZ南島名物！フレッシュレモンを絞って頬張るのが定番。',
         where: 'ダニーデン(Best Café) / クライストチャーチ / アカロア',
+        webUrl: 'https://bestcafe.co.nz/',
+        webLabel: '名店 Best Café を見る',
         mapUrl: gm('Best Cafe Dunedin')
       },
       {
         id: 'm_fairlie_pie',
         emoji: '🥧',
         title: 'Fairlie Bakehouse の名物パイ',
-        desc: 'NZ全国から行列ができる伝説のベーカリー！ポークベリー＆アップルやサーモン＆ベーコンが鉄板。',
+        desc: 'NZ全国からわざわざ買いに来る行列必至の伝説ベーカリー！カリカリ豚皮が乗った「ポークベリー＆アップル」や濃厚な「サーモン＆ベーコン」など毎朝焼き立てがずらり。',
         where: 'Day 12 朝（Fairlie Bakehouse）',
+        webUrl: 'https://www.fairliebakehouse.co.nz/',
+        webLabel: '公式サイト・メニューを見る',
         mapUrl: gm('Fairlie Bakehouse')
       },
       {
         id: 'm_realfruit',
         emoji: '🍒',
         title: 'リアルフルーツ・アイスクリーム',
-        desc: '旬のチェリーやベリーをその場でバニラアイスとブレンドする夏のNZ最強スイーツ！',
+        desc: '旬真っ盛りのセントラル・オタゴ産チェリーやベリーを、その場で専用マシンにかけてバニラアイスとブレンドする夏のNZ最強スイーツ！果樹園直営店が絶品。',
         where: 'Day 11（Mrs Jones\' Fruit Stall）',
+        webUrl: 'https://suncrestorchard.co.nz/mrs-jones-fruit-stall/',
+        webLabel: 'Mrs Jones\' 公式を見る',
         mapUrl: gm('Mrs Jones Fruit Stall Cromwell')
       },
       {
         id: 'm_hokeypokey',
         emoji: '🍦',
         title: 'ホーキーポーキー・アイス',
-        desc: 'バニラにカリカリのハニーコム（キャラメル粒）がたっぷり入った国民的フレーバー。',
+        desc: '濃厚なNZミルクのバニラアイスに、カリカリ＆ほろ苦いハニーコム（キャラメル粒）がたっぷり混ぜ込まれた国民的フレーバー！子どもから大人までハマる味。',
         where: 'Rollickin Gelato / Deep South / Patagonia',
+        webUrl: 'https://www.rollickin.co.nz/',
+        webLabel: 'Rollickin Gelato 公式',
         mapUrl: gm('Rollickin Gelato Cafe Christchurch')
       },
       {
         id: 'm_mussels',
         emoji: '🦪',
         title: 'グリーンリップド・マッスル',
-        desc: '縁が鮮やかな緑色のNZ特産ムール貝。ぷりぷり大粒を白ワイン蒸しやガーリックバターで！',
-        where: 'テアナウ / アカロア / クライストチャーチ',
+        desc: '殻の縁が鮮やかなエメラルドグリーンをしたNZ固有の大粒ムール貝！身がぷりぷりで甘みが強く、白ワイン蒸しやガーリックバター、チャウダーで堪能しよう。',
+        where: 'テアナウ / アカロア(Bully Hayes等) / クライストチャーチ',
+        webUrl: 'https://www.bullyhayes.co.nz/',
+        webLabel: 'Bully Hayes 公式を見る',
         mapUrl: gm('Bully Hayes Restaurant Akaroa')
       },
       {
         id: 'm_cheeseroll',
         emoji: '🧀',
         title: 'サウスランド・チーズロール',
-        desc: '「南島のお寿司」と呼ばれる名物！濃厚チーズソースを巻いてカリッと焼いたご当地パン。',
+        desc: '地元で「南島のお寿司（Southland Sushi）」の愛称で親しまれるソウルフード！濃厚チェダーチーズソースを食パンでくるっと巻いて表面をカリッと焼いたご当地パン。',
         where: 'ダニーデン〜テアナウのカフェ＆ベーカリー',
+        webUrl: 'https://southlandnz.com/listing/miles-better-pies/181/',
+        webLabel: 'Miles Better Pies 詳細',
         mapUrl: gm('Miles Better Pies Te Anau')
       },
       {
         id: 'm_flatwhite',
         emoji: '☕',
         title: '本場のフラットホワイト',
-        desc: 'NZ発祥のきめ細かいスチームミルク×エスプレッソ。カフェ巡りの定番！',
+        desc: 'NZ発祥のカフェ定番ドリンク！カフェラテよりミルクの泡がきめ細かく、エスプレッソのコクとミルクの甘さが絶妙。名物チューブ配送カフェ C1 Espresso もおすすめ。',
         where: 'C1 Espresso / Provisions / Astro Café',
+        webUrl: 'https://www.c1espresso.co.nz/',
+        webLabel: 'C1 Espresso 公式を見る',
         mapUrl: gm('C1 Espresso Christchurch')
       },
       {
         id: 'm_lp',
         emoji: '🍋',
         title: 'L&P（ご当地レモンソーダ）＆ Whittaker\'s チョコ',
-        desc: '「World Famous in New Zealand」のレトロ炭酸＆スーパーで買える極上NZ板チョコ。',
+        desc: '「World Famous in New Zealand」が合言葉の甘酸っぱいレトロ炭酸 L&P と、1896年創業の極上NZ板チョコ Whittaker\'s（ピーナッツやホーキーポーキー味が人気！）。',
         where: '各地のFreshChoice / Four Square / New World',
+        webUrl: 'https://www.whittakers.co.nz/',
+        webLabel: 'Whittaker\'s 公式サイト',
         mapUrl: gm('FreshChoice City Market Christchurch')
       },
       {
         id: 'm_cheese',
         emoji: '🧈',
         title: 'Barrys Bay 熟成チーズ食べ比べ',
-        desc: '1895年創業の老舗工場で、製造風景を見ながらお気に入りチーズを発見！',
+        desc: '1895年創業の老舗チーズ工場！バンクス半島の生乳で作るチェダーやゴーダ、マースダムを試食しながら、ガラス越しに製造風景を見学してお気に入りを見つけよう。',
         where: 'Day 13（Barrys Bay Traditional Cheese）',
+        webUrl: 'https://barrysbaycheese.co.nz/',
+        webLabel: 'Barrys Bay 公式を見る',
         mapUrl: gm('Barrys Bay Traditional Cheese')
       }
     ]
@@ -376,56 +450,70 @@ export const TRIP_MISSIONS = [
         id: 'm_pounamu',
         emoji: '💚',
         title: 'お気に入りの「翡翠（ポウナム）」を見つける',
-        desc: 'コル・ヘイマタウ・ツイストなど意味を知って選ぶと楽しさ倍増！（贈られると縁起が良い♪）',
-        where: 'Arrowtown / QT The Jade Factory / Kura Gallery',
-        mapUrl: gm('The Jade Factory Queenstown')
+        desc: '南島西海岸で採れる神聖な緑の石。コル（成長）・ヘイマタウ（旅の安全）・ツイスト（家族の絆）などモチーフの意味を知って選ぶと楽しさ倍増！贈り合うと縁起◎。',
+        where: 'Arrowtown Stonework / QT Kura Gallery',
+        webUrl: 'https://kuragallery.co.nz/',
+        webLabel: 'Kura Gallery 公式を見る',
+        mapUrl: gm('Kura Gallery Queenstown')
       },
       {
         id: 'm_milkyway',
         emoji: '🌌',
         title: '肉眼で天の川＆南十字星を見る',
-        desc: '1/3〜1/4は月明かり10〜17%のほぼ新月！フェアリーの宿の裏庭が最高の特等席。',
-        where: 'Day 11–12 夜（フェアリー）',
+        desc: '1/3〜1/4は月明かり10〜17%のほぼ新月＆国際ダークスカイ保護区！フェアリーの宿の裏庭に出て目を慣らすと、天の川の濃い帯や大小マゼラン雲まで肉眼でくっきり。',
+        where: 'Day 11–12 夜（フェアリー・マッケンジー星空保護区）',
+        webUrl: 'https://www.darkskyproject.co.nz/',
+        webLabel: 'Dark Sky Project 公式',
         mapUrl: gm('Fairlie New Zealand')
       },
       {
         id: 'm_dolphin',
         emoji: '🐬',
         title: '世界最小のヘクターズ・イルカに出会う',
-        desc: '丸い背びれが特徴のNZ固有の希少なイルカをクルーズで探そう！',
+        desc: '体長約1.4m、丸い背びれが特徴のNZ固有＆絶滅危惧種の希少なイルカ！アカロア湾の火山カルデラを巡るクルーズで、船のすぐそばを泳ぐ姿を探そう。',
         where: 'Day 14（Black Cat Cruises Akaroa）',
+        webUrl: 'https://www.blackcat.co.nz/akaroa-harbour-nature-cruise/',
+        webLabel: 'Black Cat クルーズ公式',
         mapUrl: gm('Black Cat Cruises Akaroa')
       },
       {
         id: 'm_alpaca',
         emoji: '🦙',
         title: 'もふもふアルパカとハグ＆記念撮影',
-        desc: 'アカロア湾を見下ろす丘の上で、愛嬌たっぷりのアルパカに餌やり！',
+        desc: 'アカロア湾を見下ろす絶景の丘の上で、人懐っこくふわふわなアルパカたちに手から直接エサやり＆頬ずり記念撮影！ショップには上質アルパカニットも。',
         where: 'Day 13（Shamarra Alpaca Farm）',
+        webUrl: 'https://www.shamarra-alpacas.co.nz/',
+        webLabel: 'Shamarra Alpacas 公式',
         mapUrl: gm('Shamarra Alpacas Akaroa')
       },
       {
         id: 'm_moss',
         emoji: '🌿',
         title: 'もののけ姫みたいな「苔の森」を歩く',
-        desc: 'レインボーリーチ吊り橋の先、緑の絨毯に包まれたブナの原生林へ！',
+        desc: 'レインボーリーチ吊り橋を渡った先に広がる、木々も地面もフカフカの緑の苔とシダに覆われた幻想的なブナの原生林！平坦で歩きやすく家族みんなで感動体験。',
         where: 'Day 5 or Day 7（Rainbow Reach Swingbridge）',
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
+        webLabel: 'DOC公式コース案内',
         mapUrl: gm('Rainbow Reach Swingbridge Te Anau')
       },
       {
         id: 'm_penguins',
         emoji: '🐧',
         title: '本物のペンギンに会う（南極センター）',
-        desc: '保護されたリトルブルーペンギンたちを間近で観察！家族アイコンのモデル♪',
+        desc: '空港すぐの南極体験施設！保護されたリトルブルーペンギン（世界最小のペンギン・家族アイコンのモデル♪）の観察に加え、雪上車乗車や氷点下ストーム体験も！',
         where: 'Day 1（International Antarctic Centre）',
+        webUrl: 'https://www.iceberg.co.nz/',
+        webLabel: '南極センター公式サイト',
         mapUrl: gm('International Antarctic Centre Christchurch')
       },
       {
         id: 'm_oneline',
         emoji: '🚗',
         title: 'NZ名物「1車線橋」を華麗にクリア',
-        desc: '赤い小矢印は譲る、大きい矢印は優先！家族みんなで看板コールしよう。',
-        where: '南島ドライブのあちこち！',
+        desc: '南島ドライブの名物・車1台幅の橋！進行方向が赤い小矢印なら譲る、大きい矢印なら優先。助手席や後部座席のみんなで看板コールして盛り上がろう！',
+        where: '南島ドライブのあちこち！（NZ辞典に図解あり）',
+        webUrl: 'https://www.nzta.govt.nz/roadcode/general-road-code/about-driving/giving-way/one-lane-bridges/',
+        webLabel: 'NZ交通局の公式ルール解説',
         mapUrl: gm('Lindis Pass Viewpoint New Zealand')
       }
     ]

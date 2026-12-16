@@ -69,8 +69,9 @@ export const DAYS_PART_1 = [
         time: '18:00',
         title: 'O.G.B でクリスマスイブ・ディナー【予約済】',
         type: 'booked',
-        desc: '1913年築のクラシカルな旧政府庁舎を改装した雰囲気抜群のバー＆レストラン。旅の幕開けに乾杯！',
-        mapUrl: gm('OGB Bar Christchurch')
+        desc: '1913年築のクラシカルな旧政府庁舎を改装した雰囲気抜群のバー＆レストラン。大聖堂広場すぐそばで、グリル料理やシェアプレート、クラシックな空間を味わいながら旅の幕開けに乾杯！',
+        mapUrl: gm('OGB Bar Christchurch'),
+        webUrl: 'https://www.ogb.co.nz/'
       },
       {
         time: '21:00–22:00',
@@ -90,15 +91,17 @@ export const DAYS_PART_1 = [
             id: 'd1_lunch_cook',
             name: 'Cook \'N\' With Gas Café',
             tag: 'おしゃれカフェ',
-            desc: '歴史的な木造邸宅の素敵なカフェ（9:00–15:00・当日朝に営業確認）。',
-            mapUrl: gm('Cook N With Gas Christchurch')
+            desc: '1999年創業、歴史的な木造邸宅の温かみあるカフェ！自家製バーガー、ブランチプレート、本格コーヒーが評判（9:00–15:00・当日朝に営業確認）。',
+            mapUrl: gm('Cook N With Gas Christchurch'),
+            webUrl: 'https://cooknwithgas.nz/'
           },
           {
             id: 'd1_lunch_riverside',
             name: 'Riverside Market',
             tag: 'フードホール',
-            desc: '地元ベーカリー、フィッシュ＆チップス、ピザ、スイーツまで各自好きなものを選べて安心！',
-            mapUrl: gm('Riverside Market Christchurch')
+            desc: '40軒以上の専門店が集まる屋内マーケット！地元ベーカリー、フィッシュ＆チップス、焼きたてピザ、ジェラートまで家族5人それぞれ好きなものを選べて安心。',
+            mapUrl: gm('Riverside Market Christchurch'),
+            webUrl: 'https://riverside.nz/'
           }
         ]
       }
@@ -138,8 +141,9 @@ export const DAYS_PART_1 = [
         time: '10:00',
         title: '紙の大聖堂（Cardboard Cathedral）',
         type: 'spot',
-        desc: '日本人建築家・坂茂氏による、紙管とステンドグラスの美しい仮設大聖堂。クリスマス礼拝の雰囲気も素敵です。',
-        mapUrl: gm('Cardboard Cathedral Christchurch')
+        desc: '日本人建築家・坂茂氏による、98本の強化紙管と三角形のステンドグラスが美しい復興の象徴。光が差し込む空間とクリスマス礼拝の雰囲気が素敵です。',
+        mapUrl: gm('Cardboard Cathedral Christchurch'),
+        webUrl: 'https://www.cardboardcathedral.org.nz/'
       },
       {
         time: '12:00頃',
@@ -152,8 +156,9 @@ export const DAYS_PART_1 = [
         time: '13:25集合 / 13:40発',
         title: 'Punting on the Avon（エイボン川パンティング）【予約済】',
         type: 'booked',
-        desc: 'エドワード朝衣装の船頭さんが操る平底舟で、しだれ柳の揺れる植物園の中を優雅にクルーズ！',
-        mapUrl: gm('Antigua Boat Sheds Christchurch')
+        desc: 'エドワード朝衣装の船頭さんが長い竿で操る平底舟に乗り、しだれ柳や鴨が泳ぐ植物園のエイボン川を約30分間ゆったり巡る名物クルーズ！',
+        mapUrl: gm('Antigua Boat Sheds Christchurch'),
+        webUrl: 'https://www.christchurchattractions.nz/punting/'
       },
       {
         time: '14:30–17:30',
@@ -169,8 +174,9 @@ export const DAYS_PART_1 = [
         time: '19:30',
         title: 'The Hoi Polloi でクリスマスディナー【予約済】',
         type: 'booked',
-        desc: 'クリスマス当日の特別な夜をゆっくり堪能！',
-        mapUrl: gm('The Hoi Polloi Christchurch')
+        desc: 'カンタベリー産の新鮮な地元食材を使ったモダン・ビストロ料理で、夏のクリスマス当日の特別な夜を家族みんなでゆっくり堪能！',
+        mapUrl: gm('The Hoi Polloi Christchurch'),
+        webUrl: 'https://thehoipolloi.co.nz/'
       },
       {
         time: '21:30頃〜',
@@ -244,7 +250,8 @@ export const DAYS_PART_1 = [
         time: '09:30–13:30',
         title: 'Christchurch Tram & Gondola Combo【予約済】＋ Port Hills 展望ウォーク',
         type: 'booked',
-        desc: 'レトロな路面電車で市内をぐるっと巡り、車でゴンドラへ！山頂からはリトルトン港・太平洋・カンタベリー平原を一望する絶景クレーターリムを少し歩こう。',
+        desc: 'レトロな路面電車（全18駅乗り降り自由）で市内を巡り、車でゴンドラへ！標高約500mの山頂からはリトルトン港・太平洋・サザンアルプスを一望する360度絶景が広がります。',
+        webUrl: 'https://www.christchurchattractions.nz/christchurch-gondola/',
         links: [
           { label: 'Christchurch Tram（乗り場）', mapUrl: gm('Christchurch Tram Cathedral Junction') },
           { label: 'Christchurch Gondola', mapUrl: gm('Christchurch Gondola') },
@@ -282,15 +289,17 @@ export const DAYS_PART_1 = [
             id: 'd3_lunch_redrock',
             name: 'Red Rock Cafe（ゴンドラ山頂）',
             tag: '絶景カフェ',
-            desc: '360度パノラマを眺めながらパイやサンドイッチで軽めランチ。',
-            mapUrl: gm('Red Rock Cafe Christchurch Gondola')
+            desc: 'ゴンドラ山頂駅に併設された絶景カフェ！海と山並みの360度パノラマを眺めながら、パイやサンドイッチ、フラットホワイトで気軽にランチ。',
+            mapUrl: gm('Red Rock Cafe Christchurch Gondola'),
+            webUrl: 'https://www.christchurchattractions.nz/christchurch-gondola/'
           },
           {
             id: 'd3_lunch_riverside',
             name: 'Riverside Market（市内中心部）',
             tag: '選択肢豊富',
-            desc: 'シーフード、ベーカリー、ハンバーガー、ホワイトベイト・フリッター探しにも◎！',
-            mapUrl: gm('Riverside Market Christchurch')
+            desc: 'シーフード、焼きたてベーカリー、グルメバーガー、ホワイトベイト・フリッター探しにも◎！食べたいものが分かれても全員満足できる屋内フードホール。',
+            mapUrl: gm('Riverside Market Christchurch'),
+            webUrl: 'https://riverside.nz/dine-drink'
           }
         ]
       },
@@ -302,15 +311,17 @@ export const DAYS_PART_1 = [
             id: 'd3_act_willowbank',
             name: 'Willowbank Wildlife Reserve（キウイ鑑賞＆動物ふれあい）',
             tag: '国鳥キウイ',
-            desc: '暗室で本物のキウイをほぼ確実に見られる自然公園！ワラビーやウナギへの餌やりも楽しい（車で約20分）。',
-            mapUrl: gm('Willowbank Wildlife Reserve Christchurch')
+            desc: 'NZ固有の「ビッグ5」（国鳥キウイ、ケア、カカ、タカヘ、古代爬虫類トゥアタラ）に会える自然公園！ガラスなしの暗室でキウイ鑑賞＆ワラビーや大ウナギへの餌やりも楽しい（車で約20分）。',
+            mapUrl: gm('Willowbank Wildlife Reserve Christchurch'),
+            webUrl: 'https://willowbank.co.nz/'
           },
           {
             id: 'd3_act_quakecity',
             name: 'Quake City（地震＆復興ミュージアム）',
             tag: '学び＆屋内',
-            desc: '紙の大聖堂や街の復興ストーリーがぐっと深まるコンパクトな展示館。中心部徒歩圏。',
-            mapUrl: gm('Quake City Christchurch')
+            desc: 'カンタベリー博物館が運営する地震と復興の体験型ミュージアム。大聖堂の尖塔の実物展示や液状化実験など、紙の大聖堂とセットで見ると街の物語がぐっと深まります。',
+            mapUrl: gm('Quake City Christchurch'),
+            webUrl: 'https://quakecity.co.nz/'
           },
           {
             id: 'd3_act_chill',
@@ -329,22 +340,25 @@ export const DAYS_PART_1 = [
             id: 'd3_cafe_rollickin',
             name: 'Rollickin Gelato Cafe（New Regent St）',
             tag: '名物ジェラート',
-            desc: '行列のできる大人気ジェラート！ホーキーポーキー系や焼き菓子トッピングが最高。',
-            mapUrl: gm('Rollickin Gelato Cafe 35 New Regent Street Christchurch')
+            desc: 'パステルカラーの可愛い通りにある行列必至の地元No.1ジェラート店！毎日店内で作る濃厚ジェラート＆ホーキーポーキーやブラウニー乗せが最高。',
+            mapUrl: gm('Rollickin Gelato Cafe 35 New Regent Street Christchurch'),
+            webUrl: 'https://www.rollickin.co.nz/'
           },
           {
             id: 'd3_cafe_quad',
             name: 'Quad Eatery & Grace Patisserie',
             tag: '極上パティスリー',
-            desc: 'クロワッサンやタルトが宝石みたいに美しいおしゃれカフェ（Worcester Blvd）。',
-            mapUrl: gm('Grace Patisserie Christchurch')
+            desc: 'アートセンター内にある宝石みたいなフランス菓子店！サクサクのクロワッサン、季節のプチガトー、マカロンと本格コーヒーで優雅なティータイム。',
+            mapUrl: gm('Grace Patisserie Christchurch'),
+            webUrl: 'https://www.gracepatisserie.nz/'
           },
           {
             id: 'd3_cafe_c1',
             name: 'C1 Espresso（名物チューブ配送カフェ！）',
             tag: 'エンタメ系',
-            desc: 'ミニバーガーやポテトが天井のエアチューブを「シュッ！」と飛んでテーブルに届くユニークなカフェ！',
-            mapUrl: gm('C1 Espresso Christchurch')
+            desc: '1932年築の旧郵便局を改装した名物カフェ！注文したスライダーバーガーやカーリーポテトが天井のエアチューブを「シュッ！」と飛んでテーブルに届く仕掛けに大盛り上がり。',
+            mapUrl: gm('C1 Espresso Christchurch'),
+            webUrl: 'https://www.c1espresso.co.nz/'
           },
           {
             id: 'd3_cafe_sumner',
@@ -364,29 +378,33 @@ export const DAYS_PART_1 = [
             id: 'd3_din_riverside',
             name: 'Riverside Market（最有力・22:00まで営業）',
             tag: 'イチオシ',
-            desc: '家族それぞれが「今日は軽め」「がっつりフィッシュ＆チップス」「ピザ」と自由に選べる！',
-            mapUrl: gm('Riverside Market Christchurch')
+            desc: '2階テラスや川沿い席も開放的！家族それぞれが「今日は軽め」「揚げたてフィッシュ＆チップス」「本格ピザ」と自由に選べて、昨日のご馳走明けにぴったり。',
+            mapUrl: gm('Riverside Market Christchurch'),
+            webUrl: 'https://riverside.nz/dine-drink'
           },
           {
             id: 'd3_din_pomeroys',
             name: 'Pomeroy\'s Old Brewery Inn',
             tag: '英国風ガストロパブ',
-            desc: 'クラフトビールと絶品パブ料理（ステーキ、フィッシュ＆チップス、パイなど）の名店。',
-            mapUrl: gm('Pomeroys Old Brewery Inn Christchurch')
+            desc: '旧醸造所の歴史ある空間で30種以上のクラフトビールと絶品パブ料理（ステーキ、フィッシュ＆チップス、手作りパイなど）が楽しめる地元の名店。',
+            mapUrl: gm('Pomeroys Old Brewery Inn Christchurch'),
+            webUrl: 'https://neatplaces.co.nz/places/christchurch/eat-drink/pomeroys-old-brewery-inn'
           },
           {
             id: 'd3_din_fiddlesticks',
             name: 'Fiddlesticks Restaurant & Bar',
             tag: 'モダン洋食',
-            desc: 'アートセンター向かいの人気ビストロ。シーフードやシェアプレートが美味しい。',
-            mapUrl: gm('Fiddlesticks Restaurant and Bar Christchurch')
+            desc: 'アートセンター向かいの洗練された人気ビストロ！地元産シーフード、グリル料理、みんなで取り分けやすいシェアプレートが美味しい。',
+            mapUrl: gm('Fiddlesticks Restaurant and Bar Christchurch'),
+            webUrl: 'https://fiddlesticksbar.co.nz/'
           },
           {
             id: 'd3_din_curators',
             name: 'Curator\'s House（植物園内）',
             tag: 'スパニッシュタパス',
-            desc: '歴史ある洋館で楽しむ本格タパス＆パエリア。雰囲気抜群！',
-            mapUrl: gm('Curators House Restaurant Christchurch')
+            desc: 'クライストチャーチ植物園の緑に囲まれた1920年築チューダー様式の洋館レストラン！魚介たっぷりのパエリアやスパニッシュ・タパスを庭のテラスで。',
+            mapUrl: gm('Curators House Restaurant Christchurch'),
+            webUrl: 'https://www.curatorshouse.co.nz/'
           }
         ]
       }
@@ -435,8 +453,9 @@ export const DAYS_PART_1 = [
         time: '12:45–13:45',
         title: 'モエラキ・ボルダーズ（Moeraki Boulders）★干潮 12:42！',
         type: 'activity',
-        desc: 'まさに完璧な干潮タイミング！6,000万年かけて海底で育った直径2m超の不思議なまん丸巨石が砂浜に転がる絶景。',
-        mapUrl: gm('Moeraki Boulders Beach')
+        desc: 'まさに完璧な干潮タイミング！6,000万年かけて海底で育った直径2m超の不思議なまん丸巨石が砂浜に転がる世界有数の奇岩海岸。亀の甲羅みたいな模様や割れた石の断面も間近に観察できます。',
+        mapUrl: gm('Moeraki Boulders Beach'),
+        webUrl: 'https://www.newzealand.com/int/feature/moeraki-boulders/'
       },
       {
         time: '15:00–18:00',
@@ -468,8 +487,9 @@ export const DAYS_PART_1 = [
             id: 'd4_spot_station',
             name: 'ダニーデン駅（Dunedin Railway Station）',
             tag: '定番・写真映え',
-            desc: '「ジンジャーブレッド・ジョージ」と呼ばれるNZで最も美しい駅舎。モザイク床も必見！',
-            mapUrl: gm('Dunedin Railway Station')
+            desc: '1906年完成、黒い玄武岩と白い石灰岩の対比が美しいNZ屈指の名建築！ロイヤル・ドルトン製の72万枚のモザイク床やステンドグラス、美しい前庭も必見。',
+            mapUrl: gm('Dunedin Railway Station'),
+            webUrl: 'https://www.dunedinnz.com/insiders/dunedin-railway-station'
           },
           {
             id: 'd4_spot_baldwin',
@@ -482,15 +502,17 @@ export const DAYS_PART_1 = [
             id: 'd4_spot_tunnel',
             name: 'トンネル・ビーチ・トラック（2026年10月再オープン！）',
             tag: '絶景海岸',
-            desc: '1870年代に手掘りされた岩のトンネルを抜けると秘密の砂浜＆海食アーチが現れる！（往復約1時間・急坂あり）',
-            mapUrl: gm('Tunnel Beach Track Dunedin')
+            desc: '1870年代に手掘りされた岩のトンネルを抜けると、断崖と海食アーチに囲まれた秘密の砂浜が現れる絶景ウォーク！（往復約1時間・帰りはしっかり上り坂）。',
+            mapUrl: gm('Tunnel Beach Track Dunedin'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/dunedin-area/things-to-do/tunnel-beach-walk/'
           },
           {
             id: 'd4_spot_museum',
             name: 'Tūhura Otago Museum（入場無料・翡翠展示◎）',
             tag: '文化＆翡翠',
-            desc: '南島のマオリ文化と美しい翡翠（ポウナム）コレクションが見応え抜群！',
-            mapUrl: gm('Tuhura Otago Museum Dunedin')
+            desc: '入場無料とは思えない充実度！南島マオリの貴重な翡翠（ポウナム）コレクション、絶滅巨鳥モアの骨格、自然史ギャラリーが見応え抜群（有料で蝶の熱帯館や科学館も）。',
+            mapUrl: gm('Tuhura Otago Museum Dunedin'),
+            webUrl: 'https://otagomuseum.nz/'
           }
         ]
       },
@@ -502,22 +524,25 @@ export const DAYS_PART_1 = [
             id: 'd4_din_bestcafe',
             name: 'Best Café（老舗シーフード＆ホワイトベイト！）',
             tag: 'ホワイトベイト名店',
-            desc: '1932年創業のレトロなシーフード食堂！念願のホワイトベイト・フリッターやブルーコッドが絶品。',
-            mapUrl: gm('Best Cafe Dunedin')
+            desc: '1932年創業、地元民に愛され続けるレトロな老舗シーフード食堂！名物のホワイトベイト・フリッターや南島特産の肉厚白身魚「ブルーコッド」が絶品。',
+            mapUrl: gm('Best Cafe Dunedin'),
+            webUrl: 'https://bestcafe.co.nz/'
           },
           {
             id: 'd4_din_speights',
             name: 'Speight\'s Ale House（老舗ビール醸造所レストラン）',
             tag: 'ボリューム洋食',
-            desc: 'ダニーデンの誇りSpeight\'sのレンガ造りパブ。ステーキ、パイ、シーフードチャウダーが人気。',
-            mapUrl: gm('Speights Ale House Dunedin')
+            desc: '1876年創業の老舗醸造所併設のレンガ造りレストラン！豪快なステーキ、ビーフパイ、濃厚シーフードチャウダーなど家族みんなが喜ぶ王道メニュー。',
+            mapUrl: gm('Speights Ale House Dunedin'),
+            webUrl: 'https://www.thealehouse.co.nz/'
           },
           {
             id: 'd4_din_etrusco',
             name: 'Etrusco at the Savoy（本格イタリアン）',
             tag: 'ピザ＆パスタ',
-            desc: '歴史的な元ダンスホールの広々とした店内で食べる絶品ピザ＆パスタ！ティーンにも大好評。',
-            mapUrl: gm('Etrusco at the Savoy Dunedin')
+            desc: '歴史的な元ダンスホール（Savoyビル）の華やかで広々とした店内で楽しむ本格トスカーナ料理！窯焼きピザ＆手打ちパスタがティーンにも大好評。',
+            mapUrl: gm('Etrusco at the Savoy Dunedin'),
+            webUrl: 'https://www.etrusco.co.nz/'
           }
         ]
       }
@@ -570,8 +595,9 @@ export const DAYS_PART_1 = [
         time: '17:25集合 / 17:45発',
         title: 'テアナウ土ボタル洞窟（日本語ツアー）【予約済】',
         type: 'booked',
-        desc: '高速艇でテアナウ湖を渡り、真っ暗な鍾乳洞の奥を小舟で滑る幻想体験（〜20:00頃終了）。洞窟内はひんやりするので上着を忘れずに！',
-        mapUrl: gm('RealNZ Visitor Centre Te Anau')
+        desc: '双胴船でテアナウ湖を横断し、地下滝が流れる若い鍾乳洞の奥を真っ暗な小舟で進む幻想体験（約2時間15分・〜20:00頃終了）。頭上いっぱいの青い光は息をのむ美しさ！',
+        mapUrl: gm('RealNZ Visitor Centre Te Anau'),
+        webUrl: 'https://www.realnz.com/en/experiences/glowworm-caves/te-anau-glowworm-caves/'
       },
       {
         time: '20:10頃',
@@ -591,21 +617,24 @@ export const DAYS_PART_1 = [
             name: 'Rainbow Reach Swingbridge 苔の森ハイク（ケプラー・トラック一部）',
             tag: 'イチオシ・苔の森',
             desc: 'テアナウ中心部から車で15分！吊り橋を渡った瞬間に広がる「一面フカフカの苔とシダに覆われたブナの原生林」。往復1〜1.5時間で平坦＆歩きやすく絶景！',
-            mapUrl: gm('Rainbow Reach Swingbridge Te Anau')
+            mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/'
           },
           {
             id: 'd5_act_bird',
             name: 'Punanga Manu o Te Anau（テアナウ鳥類保護区・無料）',
             tag: '希少なタカヘ',
-            desc: '一度は絶滅したと思われていた幻の飛べない鳥「タカヘ」を間近で見られる保護区！湖畔散歩にも◎。',
-            mapUrl: gm('Te Anau Bird Sanctuary')
+            desc: '一度は絶滅したと思われていた幻の飛べない鳥「タカヘ」やNZ固有の野鳥を湖畔の散歩道沿いで観察できる保護区！入場無料。',
+            mapUrl: gm('Te Anau Bird Sanctuary'),
+            webUrl: 'https://www.doc.govt.nz/teanaubirdsanctuary'
           },
           {
             id: 'd5_act_lake',
             name: 'テアナウ湖畔チル ＆ DOCビジターセンター見学',
             tag: 'ゆったり',
-            desc: '明日の大冒険に備えて、湖畔のカフェや無料展示でのんびり過ごす。',
-            mapUrl: gm('Fiordland National Park Visitor Centre Te Anau')
+            desc: '明日のミルフォード大冒険に備えて、フィヨルド国立公園の自然・動物展示（無料）や湖畔のカフェでのんびり過ごすプラン。',
+            mapUrl: gm('Fiordland National Park Visitor Centre Te Anau'),
+            webUrl: 'https://www.doc.govt.nz/footer-links/contact-us/visitor-centres/fiordland-national-park-visitor-centre/'
           }
         ]
       },
@@ -624,22 +653,25 @@ export const DAYS_PART_1 = [
             id: 'd5_din_redcliff',
             name: 'The Redcliff Restaurant & Bar',
             tag: '名店ビストロ',
-            desc: '地元のベニソン（鹿肉）やシーフード、ステーキが評判の温かみある名店（予約推奨・20時台OKか確認）。',
-            mapUrl: gm('The Redcliff Cafe Te Anau')
+            desc: '映画『ロード・オブ・ザ・リング』撮影隊も通った温かみある名店！フィヨルドランド産の鹿肉（ベニソン）、新鮮シーフード、ステーキが絶品（予約推奨）。',
+            mapUrl: gm('The Redcliff Cafe Te Anau'),
+            webUrl: 'https://theredcliff.co.nz/'
           },
           {
             id: 'd5_din_moose',
             name: 'The Moose Bar & Restaurant（湖畔）',
             tag: 'カジュアル洋食',
-            desc: '土ボタル乗り場すぐ近く！バーガー、ステーキ、フィッシュ＆チップス、ピザなど家族みんなで入りやすい。',
-            mapUrl: gm('The Moose Bar and Restaurant Te Anau')
+            desc: 'テアナウ湖の目の前＆土ボタル乗り場すぐ近く！バーガー、ステーキ、フィッシュ＆チップス、キッズメニューまで揃って家族みんなで入りやすい。',
+            mapUrl: gm('The Moose Bar and Restaurant Te Anau'),
+            webUrl: 'https://southlandnz.com/listing/the-moose-bar-%26-restaurant/668/'
           },
           {
             id: 'd5_din_ranch',
             name: 'The Ranch Cafe Bar & Grill',
             tag: 'パブ＆グリル',
-            desc: 'ボリューム満点のグリル＆キッズフレンドリーな洋食メニューが豊富。',
-            mapUrl: gm('The Ranch Bar and Grill Te Anau')
+            desc: '街の中心部にある1994年創業の陽気なグリル＆バー！ボリューム満点のステーキ・バーガー・シェアプレートが豊富で夜遅めでも入りやすい。',
+            mapUrl: gm('The Ranch Bar and Grill Te Anau'),
+            webUrl: 'https://theranchbar.co.nz/'
           }
         ]
       }
@@ -672,7 +704,8 @@ export const DAYS_PART_1 = [
         time: '07:50集合 / 08:00発',
         title: 'Milford Sound Cruise & Track Walk 終日ツアー【予約済】',
         type: 'booked',
-        desc: 'DOCビジターセンター集合！ガラスルーフの大型バスで、ミラーレイク、ホマートンネル、チャズム滝など絶景スポットを巡りながらフィヨルドへ。',
+        desc: 'DOCビジターセンター集合！ガラスルーフの大型バスで、鏡のようなミラーレイク、岩山を貫くホマートンネル、大迫力の滝々を巡り、世界遺産フィヨルドのクルーズ＆トレイル散策を満喫。',
+        webUrl: 'https://www.realnz.com/en/experiences/day-cruises/milford-sound-signature-cruise/',
         links: [
           { label: '集合：DOCビジターセンター', mapUrl: gm('Fiordland National Park Visitor Centre Te Anau') },
           { label: 'Mirror Lakes（途中立ち寄り）', mapUrl: gm('Mirror Lakes Fiordland') },
@@ -697,8 +730,9 @@ export const DAYS_PART_1 = [
         time: '19:45',
         title: 'The Fat Duck でディナー【予約済】',
         type: 'booked',
-        desc: 'テアナウで予約必須の大人気ガストロパブ！地元の新鮮素材を使った絶品洋食で乾杯しよう。',
-        mapUrl: gm('The Fat Duck Te Anau')
+        desc: 'テアナウで常に満席の大人気ガストロパブ！サウスランドの旬食材を使った洗練された洋食と温かいおもてなしで、ミルフォード帰りの夜に乾杯しよう。',
+        mapUrl: gm('The Fat Duck Te Anau'),
+        webUrl: 'https://www.thefatduck.co.nz/'
       }
     ],
     voteGroups: [],
@@ -729,8 +763,9 @@ export const DAYS_PART_1 = [
         time: '10:20集合 / 10:30–12:00',
         title: 'Woodstone Farm Tour（羊の毛刈り＆牧羊犬ショー）【予約済】',
         type: 'booked',
-        desc: 'ニュージーランドらしさ満点！賢いシープドッグが羊の群れを自在に操る圧巻のショー＆毛刈り体験（1.5時間）。',
-        mapUrl: gm('Woodstone Farm Te Anau Mossburn Highway')
+        desc: '100エーカーの本物の牧場でNZらしさ満点の体験！賢いシープドッグが羊の群れを自在に操る圧巻のショー、プロの毛刈り実演、動物たちとのふれあいを楽しめます（1.5時間）。',
+        mapUrl: gm('Woodstone Farm Te Anau Mossburn Highway'),
+        webUrl: 'https://woodstonefarm.nz/'
       },
       {
         time: '12:15–15:30',
@@ -780,15 +815,17 @@ export const DAYS_PART_1 = [
             id: 'd7_det_rainbow',
             name: 'Rainbow Reach 苔の森ハイク（※Day 5で行かなかった場合）',
             tag: '苔の森',
-            desc: '朝早め（08:00頃）か牧場後に立ち寄れる苔の原生林。急ぐ旅じゃないのでマイペースでOK！',
-            mapUrl: gm('Rainbow Reach Swingbridge Te Anau')
+            desc: '朝早め（08:00頃）か牧場後に立ち寄れる苔の原生林。吊り橋の先に広がる神秘の森をマイペースで散歩！',
+            mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/'
           },
           {
             id: 'd7_det_ayrburn',
             name: 'Ayrburn（歴史的農園を改装した超おしゃれ複合ビレッジ）',
             tag: '話題のスポット',
-            desc: 'アロータウンから車で5分！美しい庭園、ジェラート屋、ベーカリー、ワインバーが並ぶ大人気スポット。',
-            mapUrl: gm('Ayrburn Arrowtown')
+            desc: 'アロータウンから車で5分！1864年開拓の石造り農園を再生した大人気ビレッジ。美しい庭園、手作りジェラート店「The Dairy」、ベーカリー、ダイニングが勢ぞろい。',
+            mapUrl: gm('Ayrburn Arrowtown'),
+            webUrl: 'https://ayrburn.com/experience-ayrburn'
           },
           {
             id: 'd7_det_lakehayes',
@@ -801,8 +838,9 @@ export const DAYS_PART_1 = [
             id: 'd7_det_goldpan',
             name: 'アロー川で「砂金採り」体験（Lakes District Museum でパン貸出）',
             tag: '子ども大興奮',
-            desc: '博物館で砂金採り用の皿を借りて、本物の金が採れたアロー川で運試し！',
-            mapUrl: gm('Lakes District Museum Arrowtown')
+            desc: '歴史博物館で砂金採り用の皿（パン）を借りて、1860年代にゴールドラッシュが起きた本物のアロー川でキラキラの砂金探しにチャレンジ！',
+            mapUrl: gm('Lakes District Museum Arrowtown'),
+            webUrl: 'https://www.lakesdistrictmuseum.nz/'
           }
         ]
       },
@@ -814,29 +852,33 @@ export const DAYS_PART_1 = [
             id: 'd7_din_forktap',
             name: 'The Fork & Tap（ガーデンパブ＆洋食）',
             tag: '家族に人気',
-            desc: '広い中庭が最高に気持ちいい地元人気パブ！バーガー、ステーキ、ピザ、クラフトビール◎。',
-            mapUrl: gm('The Fork and Tap Arrowtown')
+            desc: '築150年の歴史的建物＆開放的な芝生ガーデンが気持ちいい人気パブ！サクサクのフィッシュ＆チップス、ポークベリーバーガー、サラダ、地元クラフトビールが充実。',
+            mapUrl: gm('The Fork and Tap Arrowtown'),
+            webUrl: 'https://www.theforkandtap.co.nz/'
           },
           {
             id: 'd7_din_postmasters',
             name: 'Postmasters Kitchen + Bar',
             tag: '歴史洋館ビストロ',
-            desc: '1907年築の旧郵便局舎。テラス席で楽しむ地元食材のモダン洋食が絶品！',
-            mapUrl: gm('Postmasters Kitchen and Bar Arrowtown')
+            desc: '1907年築の旧郵便局舎を使った雰囲気抜群のガストロパブ！花咲くテラス席で、地元セントラル・オタゴ産食材を使ったモダン洋食を楽しめます。',
+            mapUrl: gm('Postmasters Kitchen and Bar Arrowtown'),
+            webUrl: 'https://www.postmasters.co.nz/'
           },
           {
             id: 'd7_din_slowcuts',
             name: 'Slow Cuts（絶品ロティサリー＆バーガー）',
             tag: 'カジュアル絶品',
-            desc: 'じっくり焼いたローストチキンやプルドポークバーガーが大評判！気楽に入れる。',
-            mapUrl: gm('Slow Cuts Arrowtown')
+            desc: 'じっくり低温調理したお肉やフライドチキン、絶品グルメバーガーが大評判！テイクアウトもイートインも気楽に楽しめるアロータウンの隠れた名店。',
+            mapUrl: gm('Slow Cuts Arrowtown'),
+            webUrl: 'https://slowcuts.co.nz/'
           },
           {
             id: 'd7_din_aosta',
             name: 'Aosta（北イタリア料理の名店）',
             tag: 'ご褒美ディナー',
-            desc: 'オタゴ産食材×北イタリア料理の洗練レストラン（要事前予約）。',
-            mapUrl: gm('Aosta Arrowtown')
+            desc: '著名シェフ Ben Bayly が手がける、セントラル・オタゴ食材×北イタリア・アオスタ渓谷料理の洗練レストラン！姉妹店 Little Aosta の薪窯ピザも人気（要事前予約）。',
+            mapUrl: gm('Aosta Arrowtown'),
+            webUrl: 'https://aosta.nz/'
           },
           {
             id: 'd7_din_bake',
@@ -875,14 +917,16 @@ export const DAYS_PART_1 = [
         time: '09:00',
         title: 'Arrowtown Bike Hire で自転車ピックアップ【予約済】',
         type: 'booked',
-        desc: 'コテージからすぐ！ヘルメットとルートマップを受け取って、気持ちいい「Arrow River Bridges Trail」へ出発！',
-        mapUrl: gm('Arrowtown Bike Hire')
+        desc: 'コテージからすぐ！ヘルメットとルートマップを受け取って、川沿いの吊り橋が続く絶景サイクリング道「Arrow River Bridges Trail」へ出発！',
+        mapUrl: gm('Arrowtown Bike Hire'),
+        webUrl: 'https://www.arrowtownbikehire.co.nz/'
       },
       {
         time: '09:30–12:00',
         title: '見どころ①：吊り橋連続ルート ＆ カワラウ・バンジー橋！',
         type: 'activity',
-        desc: 'アロー川に架かるいくつもの吊り橋（Southern Discoveries Bridge や Barfoot Bridge 等）を渡り、世界初の商業バンジージャンプ発祥地「Kawarau Gorge Suspension Bridge」へ！飛び降りる人々を橋の上から見学（無料）するだけで大盛り上がり！',
+        desc: 'アロー川に架かるいくつもの吊り橋を渡り、世界初の商業バンジージャンプ発祥地「Kawarau Gorge Suspension Bridge」（高さ43m）へ！飛び降りる人々を展望デッキから無料で見学するだけで大盛り上がり！',
+        webUrl: 'https://www.bungy.co.nz/queenstown/kawarau-bungy-centre/',
         links: [
           { label: 'Arrow River Bridges Trail', mapUrl: gm('Arrow River Bridges Trail Arrowtown') },
           { label: 'Edgar Suspension Bridge', mapUrl: gm('Edgar Suspension Bridge Arrowtown') },
@@ -907,8 +951,9 @@ export const DAYS_PART_1 = [
         time: '19:15',
         title: 'Swiftsure Arrowtown で大晦日ディナー【予約済】',
         type: 'booked',
-        desc: 'Arrow Lane の素敵なレストランで2026年を締めくくるディナー！（※QT中心部は大混雑なので行かず、アロータウンで優雅に年越し♪）',
-        mapUrl: gm('Swiftsure Arrowtown')
+        desc: '人気ワイナリー Man O\' War が手がける Arrow Lane の洗練されたビストロ＆テラスバーで、2026年を締めくくる特別な大晦日ディナー！（※大混雑のQT中心部は避けて優雅に年越し♪）',
+        mapUrl: gm('Swiftsure Arrowtown'),
+        webUrl: 'https://swiftsure.nz/pages/restaurant'
       }
     ],
     voteGroups: [
@@ -921,36 +966,41 @@ export const DAYS_PART_1 = [
             id: 'd8_stop_tavern',
             name: 'Gibbston Tavern（薪窯ピザ＆ビアガーデン）',
             tag: '家族全員◎',
-            desc: 'サイクリストに大人気の開放的ガーデン！焼きたて薪窯ピザ＆ハンバーガーが最高。',
-            mapUrl: gm('Gibbston Tavern')
+            desc: 'サイクリストに一番人気の開放的なキウイスタイル・タバーン！香ばしい焼きたて薪窯ピザ、ハンバーガー、地元ドリンクで家族全員リラックス。',
+            mapUrl: gm('Gibbston Tavern'),
+            webUrl: 'https://www.gibbstontavern.co.nz/'
           },
           {
             id: 'd8_stop_gvwinery',
             name: 'Gibbston Valley Winery & Cheesery（ワイン洞窟＆チーズ工房）',
             tag: 'チーズ＆ワイン',
-            desc: '岩山をくり抜いた巨大ワインセラーと併設チーズ工房が名物！芝生エリアも広々。',
-            mapUrl: gm('Gibbston Valley Winery')
+            desc: '岩山をくり抜いたNZ最大のワイン洞窟と、併設のチーズ工房＆デリが名物の老舗ワイナリー！広々とした芝生テラスでチーズや軽食も楽しめます。',
+            mapUrl: gm('Gibbston Valley Winery'),
+            webUrl: 'https://www.gibbstonvalley.com/'
           },
           {
             id: 'd8_stop_kinross',
             name: 'Kinross Bistro & Cellar Door',
             tag: 'おしゃれ庭園ランチ',
-            desc: '5つの人気ワイナリーの試飲＆本格的な季節ランチが楽しめる緑豊かな庭園ビストロ。',
-            mapUrl: gm('Kinross Gibbston')
+            desc: 'ぶどう畑に囲まれた緑豊かな庭園ビストロ！5つの名門ワイナリーのテイスティングに加え、季節の料理やピザ・シェアプレートで優雅なランチ。',
+            mapUrl: gm('Kinross Gibbston'),
+            webUrl: 'https://kinross.nz/'
           },
           {
             id: 'd8_stop_mtrosa',
             name: 'Mt Rosa Wines（のんびり系）',
             tag: '穴場＆景色◎',
-            desc: '古い羊毛刈り小屋を改装した味のある空間で、プラッター（盛り合わせ）と景色を満喫。',
-            mapUrl: gm('Mt Rosa Wines Gibbston')
+            desc: '少し奥まった穴場の家族経営ワイナリー！古い羊毛刈り小屋を改装した趣あるテラスで、絶景ぶどう畑を眺めながらチーズ等の盛り合わせを満喫。',
+            mapUrl: gm('Mt Rosa Wines Gibbston'),
+            webUrl: 'https://mtrosa.co.nz/'
           },
           {
             id: 'd8_stop_cargo',
-            name: 'Cargo Cellar Door（歴史的教会跡のビア＆ワインガーデン）',
+            name: 'Waitiri Creek / Cargo Cellar Door（ギブストン渓谷の隠れ家）',
             tag: '開放感抜群',
-            desc: '芝生でゴロゴロしながらノンアルドリンクや軽食も楽しめるリラックススポット。',
-            mapUrl: gm('Cargo Cellar Door Waitiri Creek')
+            desc: 'のどかなギブストン・バックロード沿いで、プラッターや軽食、ノンアルドリンクをゆったり楽しめるリラックススポット。',
+            mapUrl: gm('Cargo Cellar Door Waitiri Creek'),
+            webUrl: 'https://www.newzealand.com/in/plan/business/wine-tasting-2/'
           }
         ]
       }

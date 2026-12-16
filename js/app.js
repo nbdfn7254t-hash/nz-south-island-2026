@@ -2,6 +2,8 @@ import { FAMILY_MEMBERS, getMember, renderPenguinSVG } from './penguins.js';
 import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js';
 import {
   ROUTE_HUBS,
+  ROUTE_PATHS,
+  ROUTE_SUBSPOTS,
   AREA_SIDENOTES,
   TRIP_MISSIONS,
   SURVIVAL_DICTIONARY,
@@ -21,6 +23,10 @@ const state = {
   parentData: null,     // decrypted object (in memory only!)
   parentTab: 'horse'    // 'horse' | 'bookings' | 'todos'
 };
+
+let nzMapInstance = null;
+let nzHubMarkers = new Map();
+let nzRouteBounds = null;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -73,6 +79,15 @@ function updateNavActive() {
   });
 }
 
+function destroySouthIslandMap() {
+  if (nzMapInstance) {
+    nzMapInstance.remove();
+    nzMapInstance = null;
+  }
+  nzHubMarkers.clear();
+  nzRouteBounds = null;
+}
+
 function navigateTo(tab, day = null, scrollTop = true) {
   state.tab = tab;
   if (day !== null) {
@@ -87,76 +102,178 @@ function navigateTo(tab, day = null, scrollTop = true) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ---------- Interactive South Island SVG Map ---------- */
-function renderSouthIslandMapSVG() {
-  // Stylized, geographic-inspired South Island outline & Southern Alps
-  const routePoints = ROUTE_HUBS.map(h => `${h.x * 3.6},${h.y * 4.4}`).join(' ');
-  // Return leg Akaroa -> CHC
-  const ch = ROUTE_HUBS[0];
-  const ak = ROUTE_HUBS[ROUTE_HUBS.length - 1];
-
+/* ---------- Interactive Real South Island Map (Leaflet) ---------- */
+function renderHubDetailInner(hub) {
   return `
-    <svg class="nz-map-svg" viewBox="0 0 380 440" role="img" aria-label="ニュージーランド南島ロードトリップ・インタラクティブマップ">
-      <defs>
-        <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#D7E7D8"/>
-          <stop offset="55%" stop-color="#C7DEC9"/>
-          <stop offset="100%" stop-color="#B8D4BC"/>
-        </linearGradient>
-        <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#143228" flood-opacity="0.28"/>
-        </filter>
-      </defs>
+    <div>
+      <div class="hub-tabs-mini">
+        ${ROUTE_HUBS.map(h => `
+          <button type="button" class="hub-mini-btn ${h.id === hub.id ? 'is-active' : ''}" data-select-hub="${h.id}">
+            ${h.order}. ${h.name}
+          </button>
+        `).join('')}
+      </div>
 
-      <!-- Ocean Compass & Labels -->
-      <text x="26" y="72" font-size="10" font-weight="700" fill="#5D8C93" letter-spacing="1.5">TASMAN SEA</text>
-      <text x="234" y="408" font-size="10" font-weight="700" fill="#5D8C93" letter-spacing="1.5">PACIFIC OCEAN</text>
+      <div style="margin-top: 16px;">
+        <div class="hub-title-row">
+          <h3 class="hub-title">${hub.order}. ${hub.name}</h3>
+          <span class="hub-dates">${hub.dates}</span>
+        </div>
+        <p class="hub-tagline">${hub.tagline}</p>
+        <ul class="hub-highlights">
+          ${hub.highlights.map(hl => `<li>✦ ${hl}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
 
-      <!-- South Island Silhouette -->
-      <path d="M235 42
-               L264 56 L284 78 L280 112 L262 152 L254 190
-               L278 214 L274 234 L244 238 L224 276 L210 318
-               L198 356 L166 382 L124 394 L80 390 L46 372
-               L34 342 L48 308 L76 266 L108 228 L142 184
-               L170 138 L194 94 L212 56 Z"
-            fill="url(#landGrad)" stroke="#88B092" stroke-width="2.2" stroke-linejoin="round"/>
-
-      <!-- Stewart Island hint -->
-      <path d="M96 404 L118 408 L112 426 L92 420 Z" fill="#C2DAC5" stroke="#88B092" stroke-width="1.5"/>
-
-      <!-- Southern Alps Ridge -->
-      <path d="M198 112 L182 146 L162 186 L138 226 L112 264 L82 304 L62 338"
-            fill="none" stroke="#F7F5F0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8" opacity="0.85"/>
-      <text x="120" y="176" transform="rotate(-53 120 176)" font-size="8.8" font-weight="700" fill="#466F56" letter-spacing="1.1">SOUTHERN ALPS</text>
-
-      <!-- Route Line (Clockwise South -> West -> Alpine -> Akaroa) -->
-      <polyline points="${routePoints}" fill="none" stroke="#0B6E75" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="${ak.x * 3.6}" y1="${ak.y * 4.4}" x2="${ch.x * 3.6}" y2="${ch.y * 4.4}" stroke="#C85A32" stroke-width="2.6" stroke-dasharray="3 4"/>
-
-      <!-- Interactive Hub Pins (carefully positioned to eliminate all label overlap) -->
-      ${ROUTE_HUBS.map((hub) => {
-        const cx = hub.x * 3.6;
-        const cy = hub.y * 4.4;
-        const active = hub.id === state.selectedHubId;
-        const labelPos = {
-          chc:       { x: cx + 12, y: cy - 16, anchor: 'start', text: 'クライストチャーチ' },
-          dud:       { x: cx + 16, y: cy + 4,  anchor: 'start', text: 'ダニーデン' },
-          teanau:    { x: cx + 15, y: cy + 20, anchor: 'start', text: 'テアナウ' },
-          arrowtown: { x: cx - 15, y: cy - 6,  anchor: 'end',   text: 'アロータウン/QT' },
-          mackenzie: { x: cx - 15, y: cy - 8,  anchor: 'end',   text: 'アオラキ＆テカポ' },
-          akaroa:    { x: cx + 15, y: cy + 16, anchor: 'start', text: 'アカロア' }
-        }[hub.id] || { x: cx + 14, y: cy + 4, anchor: 'start', text: hub.name };
-        return `
-          <g class="map-pin-group" data-select-hub="${hub.id}" tabindex="0" role="button" aria-label="${hub.name}（${hub.dates}）">
-            ${active ? `<circle cx="${cx}" cy="${cy}" r="18" fill="${hub.color}" opacity="0.22"/>` : ''}
-            <circle class="map-pin-circle" cx="${cx}" cy="${cy}" r="${active ? 12.5 : 10}" fill="${hub.color}" stroke="#FFFFFF" stroke-width="2.5" filter="url(#pinShadow)"/>
-            <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">${hub.order}</text>
-            <text x="${labelPos.x}" y="${labelPos.y}" text-anchor="${labelPos.anchor}" font-size="${active ? 11.5 : 10.5}" font-weight="700" fill="${active ? '#183A2C' : '#31493E'}" stroke="#E2F0F1" stroke-width="3" paint-order="stroke">${labelPos.text}</text>
-          </g>
-        `;
-      }).join('')}
-    </svg>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <p class="hub-drive">🚗 ${hub.driveToNext}</p>
+      <div class="hub-day-buttons">
+        ${hub.days.map(dNum => {
+          const dObj = TRIP_DAYS[dNum - 1];
+          return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">Day ${dNum}（${dObj.dateShort}）を開く →</button>`;
+        }).join('')}
+        <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 Googleマップで開く</a>
+      </div>
+    </div>
   `;
+}
+
+function createHubMarkerIcon(hub, active) {
+  const shortLabel = {
+    chc: 'クライストチャーチ',
+    dud: 'ダニーデン',
+    teanau: 'テアナウ',
+    arrowtown: 'アロータウン/QT',
+    mackenzie: 'アオラキ',
+    akaroa: 'アカロア'
+  }[hub.id] || hub.name;
+  const leftSide = hub.id === 'arrowtown' || hub.id === 'mackenzie';
+  return window.L.divIcon({
+    className: 'nz-hub-marker-icon',
+    iconSize: [0, 0],
+    html: `
+      <div class="nz-hub-pin ${active ? 'is-active' : ''} ${leftSide ? 'label-left' : ''}" style="--pin-color:${hub.color};" role="button" aria-label="${hub.name}（${hub.dates}）">
+        <span class="nz-hub-dot">${hub.order}</span>
+        <span class="nz-hub-label">${shortLabel}</span>
+      </div>
+    `
+  });
+}
+
+function updateSelectedHubInOverview(hubId, panMap = false) {
+  state.selectedHubId = hubId;
+  const hub = ROUTE_HUBS.find(h => h.id === hubId) || ROUTE_HUBS[0];
+
+  const detailEl = document.getElementById('map-detail-card');
+  if (detailEl) {
+    detailEl.innerHTML = renderHubDetailInner(hub);
+  }
+
+  if (nzMapInstance && window.L) {
+    for (const h of ROUTE_HUBS) {
+      const marker = nzHubMarkers.get(h.id);
+      if (marker) {
+        const isActive = h.id === hub.id;
+        marker.setIcon(createHubMarkerIcon(h, isActive));
+        marker.setZIndexOffset(isActive ? 1000 : 100);
+      }
+    }
+    if (panMap) {
+      nzMapInstance.panTo([hub.lat, hub.lng], { animate: true, duration: 0.45 });
+    }
+  }
+}
+
+function mountSouthIslandMap() {
+  const mapEl = document.getElementById('nz-leaflet-map');
+  if (!mapEl) return;
+
+  if (!window.L) {
+    mapEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:var(--ink-secondary);font-size:13px;">地図を読み込み中…（オフライン時は右の各エリアボタンから日程を開けます）</div>`;
+    return;
+  }
+
+  destroySouthIslandMap();
+
+  const L = window.L;
+  const map = L.map(mapEl, {
+    scrollWheelZoom: false,
+    zoomControl: true,
+    attributionControl: true
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    subdomains: 'abcd',
+    maxZoom: 16,
+    minZoom: 5
+  }).addTo(map);
+
+  // Main clockwise loop polyline (soft white halo + deep teal line)
+  L.polyline(ROUTE_PATHS.mainLoop, {
+    color: '#FFFFFF',
+    weight: 6.5,
+    opacity: 0.85,
+    lineJoin: 'round'
+  }).addTo(map);
+  const mainLine = L.polyline(ROUTE_PATHS.mainLoop, {
+    color: '#0B6E75',
+    weight: 3.6,
+    opacity: 0.95,
+    lineJoin: 'round'
+  }).addTo(map);
+
+  // Return leg Akaroa -> CHC Airport (terracotta dashed)
+  L.polyline(ROUTE_PATHS.returnLeg, {
+    color: '#C85A32',
+    weight: 3,
+    dashArray: '6 6',
+    opacity: 0.9
+  }).addTo(map);
+
+  // Day-trip excursions (Milford Sound & Wanaka)
+  ROUTE_PATHS.sideTrips.forEach((pts, idx) => {
+    L.polyline(pts, {
+      color: idx === 0 ? '#185A43' : '#B56E2A',
+      weight: 2.6,
+      dashArray: '5 5',
+      opacity: 0.88
+    }).addTo(map);
+  });
+
+  // Sub-spots (Moeraki, Milford Sound, Wanaka, Tekapo & Fairlie)
+  ROUTE_SUBSPOTS.forEach((sp) => {
+    const icon = L.divIcon({
+      className: 'nz-subspot-icon',
+      iconSize: [0, 0],
+      html: `<div class="nz-subspot-pill"><span class="nz-subspot-dot"></span><span>${escapeHtml(sp.name)}</span></div>`
+    });
+    const m = L.marker([sp.lat, sp.lng], { icon, zIndexOffset: 50 }).addTo(map);
+    m.on('click', () => updateSelectedHubInOverview(sp.hubId, false));
+  });
+
+  // 6 Main Hubs
+  ROUTE_HUBS.forEach((hub) => {
+    const isActive = hub.id === state.selectedHubId;
+    const marker = L.marker([hub.lat, hub.lng], {
+      icon: createHubMarkerIcon(hub, isActive),
+      zIndexOffset: isActive ? 1000 : 100
+    }).addTo(map);
+    marker.on('click', () => updateSelectedHubInOverview(hub.id, false));
+    nzHubMarkers.set(hub.id, marker);
+  });
+
+  // Fit bounds neatly to the full South Island route
+  const allPts = [
+    ...ROUTE_PATHS.mainLoop,
+    ...ROUTE_PATHS.sideTrips.flat()
+  ];
+  nzRouteBounds = L.latLngBounds(allPts);
+  map.fitBounds(nzRouteBounds, { padding: [36, 42] });
+
+  nzMapInstance = map;
+  setTimeout(() => map.invalidateSize(), 120);
 }
 
 /* ---------- View 1: Overview & Interactive Map ---------- */
@@ -221,48 +338,28 @@ function renderOverview() {
         <div>
           <p class="section-kicker">INTERACTIVE ROUTE MAP</p>
           <h2 class="section-title">南島グルッと1周ルートマップ</h2>
-          <p class="section-sub">地図上の番号ピンをタップすると、各エリアの見どころ＆該当日のしおりへジャンプできます。</p>
+          <p class="section-sub">本物の南島マップで拡大・移動OK！番号ピンをタップすると、各エリアの見どころ＆該当日のしおりへジャンプできます。</p>
         </div>
       </div>
 
       <div class="map-layout">
         <div class="map-canvas-card">
-          ${renderSouthIslandMapSVG()}
-          <p class="map-legend">① CHC → ② ダニーデン → ③ テアナウ → ④ アロータウン → ⑤ アオラキ/テカポ → ⑥ アカロア → CHC</p>
+          <div class="nz-leaflet-wrap">
+            <div id="nz-leaflet-map" class="nz-leaflet-map" aria-label="ニュージーランド南島ロードトリップ・インタラクティブ地図"></div>
+            <button type="button" class="map-reset-btn" id="reset-map-view-btn">🗺️ 全体表示に戻す</button>
+          </div>
+          <div class="map-legend-row">
+            <span>① CHC → ② ダニーデン → ③ テアナウ → ④ アロータウン → ⑤ アオラキ/テカポ → ⑥ アカロア → CHC</span>
+            <span class="map-legend-keys">
+              <span><span class="legend-line" style="background:#0B6E75;"></span>周回ルート</span>
+              <span><span class="legend-line" style="border-top:2.5px dashed #185A43;height:0;"></span>日帰り寄り道</span>
+              <span><span class="legend-line" style="border-top:2.5px dashed #C85A32;height:0;"></span>最終日帰路</span>
+            </span>
+          </div>
         </div>
 
-        <div class="map-detail-card">
-          <div>
-            <div class="hub-tabs-mini">
-              ${ROUTE_HUBS.map(h => `
-                <button type="button" class="hub-mini-btn ${h.id === hub.id ? 'is-active' : ''}" data-select-hub="${h.id}">
-                  ${h.order}. ${h.name}
-                </button>
-              `).join('')}
-            </div>
-
-            <div style="margin-top: 16px;">
-              <div class="hub-title-row">
-                <h3 class="hub-title">${hub.order}. ${hub.name}</h3>
-                <span class="hub-dates">${hub.dates}</span>
-              </div>
-              <p class="hub-tagline">${hub.tagline}</p>
-              <ul class="hub-highlights">
-                ${hub.highlights.map(hl => `<li>✦ ${hl}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <p class="hub-drive">🚗 ${hub.driveToNext}</p>
-            <div class="hub-day-buttons">
-              ${hub.days.map(dNum => {
-                const dObj = TRIP_DAYS[dNum - 1];
-                return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">Day ${dNum}（${dObj.dateShort}）を開く →</button>`;
-              }).join('')}
-              <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 エリアを地図で見る</a>
-            </div>
-          </div>
+        <div class="map-detail-card" id="map-detail-card">
+          ${renderHubDetailInner(hub)}
         </div>
       </div>
     </section>
@@ -346,10 +443,10 @@ function renderVoteGroup(group) {
                   <h4 class="vote-option-name">${escapeHtml(opt.name)}</h4>
                   <p class="vote-option-desc">${escapeHtml(opt.desc)}</p>
                   <div class="map-links-row">
-                    ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                    ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
                     ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
-                    ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>` : ''}
-                    ${(opt.links || []).map(lk => `<a class="map-chip" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                    ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                    ${(opt.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                   </div>
                 </div>
 
@@ -472,7 +569,7 @@ function renderDayDetail() {
       <div class="day-main-col">
         <!-- Timeline Card -->
         <section class="card">
-          <h2 class="card-title">🕒 タイムライン（🧭でCarPlay車ナビ／📍で場所詳細）</h2>
+          <h2 class="card-title">🕒 タイムライン（🌐でお店・公式／📍で地図／🧭でCarPlay車ナビ）</h2>
           <div class="timeline-list">
             ${day.timeline.map((item) => {
               const badgeHtml = item.type === 'booked'
@@ -482,6 +579,7 @@ function renderDayDetail() {
                 : item.type === 'vote'
                 ? '<span class="timeline-badge badge-vote">家族投票</span>'
                 : '';
+              const primaryHref = item.webUrl || item.mapUrl || '';
 
               return `
                 <article class="timeline-item type-${item.type}">
@@ -495,17 +593,17 @@ function renderDayDetail() {
                       ${badgeHtml}
                     </div>
                     <h3 class="timeline-heading">
-                      ${item.mapUrl
-                        ? `<a href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+                      ${primaryHref
+                        ? `<a href="${primaryHref}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
                         : escapeHtml(item.title)
                       }
                     </h3>
                     <p class="timeline-desc">${escapeHtml(item.desc)}</p>
                     <div class="map-links-row">
-                      ${item.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                      ${item.webUrl ? `<a class="map-chip map-chip-web" href="${item.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(item.webLabel || 'お店・公式を見る')}</a>` : ''}
                       ${item.mapUrl ? `<a class="map-chip" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
-                      ${item.webUrl ? `<a class="map-chip map-chip-web" href="${item.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>` : ''}
-                      ${(item.links || []).map(lk => `<a class="map-chip" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                      ${item.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                      ${(item.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                     </div>
                   </div>
                 </article>
@@ -588,8 +686,9 @@ function renderDayDetail() {
                   </div>
                   <p class="trail-desc">${escapeHtml(tr.desc)}</p>
                   <div class="map-links-row">
-                    <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(tr.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 登山口へナビ</a>
+                    ${tr.webUrl ? `<a class="map-chip map-chip-web" href="${tr.webUrl}" target="_blank" rel="noopener noreferrer">🌐 DOC公式コース詳細</a>` : ''}
                     <a class="map-chip" href="${tr.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>
+                    <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(tr.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 登山口へナビ</a>
                   </div>
                 </div>
               `).join('')}
@@ -651,8 +750,8 @@ function renderDayDetail() {
                 <div>🕒 ${escapeHtml(sp.hours)}</div>
                 <div style="color:var(--ink-secondary); margin:3px 0 6px;">${escapeHtml(sp.note)}</div>
                 <div class="map-links-row">
-                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(sp.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
                   <a class="map-chip" href="${sp.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
+                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(sp.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
                 </div>
               </div>
             `).join('')}
@@ -665,8 +764,9 @@ function renderDayDetail() {
                 <strong>${escapeHtml(rb.name)}</strong>
                 <div style="color:var(--ink-secondary); margin:2px 0 6px;">${escapeHtml(rb.note)}</div>
                 <div class="map-links-row">
-                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(rb.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+                  ${rb.webUrl ? `<a class="map-chip map-chip-web" href="${rb.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式・詳細</a>` : ''}
                   <a class="map-chip" href="${rb.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
+                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(rb.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
                 </div>
               </div>
             `).join('')}
@@ -680,7 +780,6 @@ function renderDayDetail() {
 /* ---------- View 3: Family Votes Summary & Cloud Sync ---------- */
 function renderVotesSummary() {
   const apiUrl = store.getApiUrl();
-  const activeM = getMember(store.activeMember);
 
   // Count total options & per-member votes
   const allGroups = [];
@@ -693,7 +792,7 @@ function renderVotesSummary() {
   }
 
   const syncLabel = !apiUrl
-    ? '💾 この端末に保存中（LINEコピーまたはスプレッドシート連携で全員共有OK）'
+    ? '💾 この端末に保存中（下のスプレッドシート設定で家族5人のスマホとリアルタイム同期できます）'
     : store.syncStatus === 'syncing'
     ? '🔄 Googleスプレッドシートと同期中…'
     : store.syncStatus === 'synced'
@@ -706,9 +805,8 @@ function renderVotesSummary() {
         <div>
           <p class="section-kicker">FAMILY VOTING BOARD</p>
           <h1 class="section-title">🗳️ みんなの希望・投票まとめ</h1>
-          <p class="section-sub">空き枠アクティビティとランチ・ディナー候補（全${allGroups.length}グループ / ${totalOptions}候補）の人気ランキングを一望できます。</p>
+          <p class="section-sub">空き枠アクティビティとランチ・ディナー候補（全${allGroups.length}グループ / ${totalOptions}候補）の内容・公式リンクを見ながらそのまま投票できます。</p>
         </div>
-        <button type="button" class="btn btn-primary" id="copy-line-votes-btn">📋 ${activeM.shortName}の投票をLINE用にコピー</button>
       </div>
 
       <!-- Member Progress Strip -->
@@ -765,27 +863,41 @@ function renderVotesSummary() {
               <div>
                 <span class="area-tag">Day ${day.day}（${day.dateShort} · ${day.areaShort}）</span>
                 <h3 style="margin:4px 0 0; font-family:var(--font-serif); font-size:17px; color:var(--forest);">${escapeHtml(group.title)}</h3>
+                ${group.note ? `<p style="margin:4px 0 0; font-size:12.5px; color:var(--ink-muted);">${escapeHtml(group.note)}</p>` : ''}
               </div>
-              <button type="button" class="btn btn-outline btn-sm" data-go-day="${day.day}">Day ${day.day} で投票する →</button>
+              <button type="button" class="btn btn-outline btn-sm" data-go-day="${day.day}">Day ${day.day} のしおりを見る →</button>
             </div>
 
             ${sorted.map((opt) => {
               const voters = store.getVoters(opt.id);
               const comments = store.getAllComments(opt.id);
               const isTop = topVotes > 0 && voters.length === topVotes;
+              const titleHref = opt.webUrl || opt.mapUrl || '';
               return `
                 <div class="summary-rank-row ${isTop ? 'is-top' : ''}">
-                  <div style="min-width:0; flex:1;">
-                    <div style="font-weight:700; font-size:14px; color:var(--ink);">
-                      ${isTop ? '👑 ' : ''}<a href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(opt.name)} 📍</a>
+                  <div class="summary-rank-info">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                      ${opt.tag ? `<span class="vote-option-tag" style="margin-bottom:0;">${escapeHtml(opt.tag)}</span>` : ''}
+                      <div style="font-weight:700; font-size:14.5px; color:var(--ink);">
+                        ${isTop ? '👑 ' : ''}${titleHref
+                          ? `<a href="${titleHref}" target="_blank" rel="noopener noreferrer">${escapeHtml(opt.name)}</a>`
+                          : escapeHtml(opt.name)
+                        }
+                      </div>
+                    </div>
+                    ${opt.desc ? `<p class="summary-rank-desc">${escapeHtml(opt.desc)}</p>` : ''}
+                    <div class="map-links-row">
+                      ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
+                      ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
+                      ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ</a>` : ''}
                     </div>
                     ${comments.length ? `
-                      <div style="font-size:12px; color:var(--ink-secondary); margin-top:3px;">
+                      <div style="font-size:12px; color:var(--ink-secondary); margin-top:6px;">
                         ${comments.map(c => `💬${getMember(c.memberId).shortName}「${escapeHtml(c.text)}」`).join(' / ')}
                       </div>
                     ` : ''}
                   </div>
-                  <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="summary-rank-actions">
                     <div class="voter-badges">
                       ${voters.map(vid => renderPenguinSVG(vid, 24)).join('')}
                     </div>
@@ -816,7 +928,7 @@ function renderMissions() {
         <div>
           <p class="section-kicker">NZ TRIP-WIDE MISSIONS &amp; STAMP CARD</p>
           <h1 class="section-title">🏅 NZ旅全体ミッション＆グルメスタンプ帳</h1>
-          <p class="section-sub">15日間のどこかで達成したらスタンプを押そう！（ラム肉・アジア料理なしの厳選リスト）</p>
+          <p class="section-sub">15日間のどこかで達成したらスタンプを押そう！お店やスポットの公式ページで事前に内容もチェックできます（ラム肉・アジア料理なしの厳選リスト）。</p>
         </div>
       </div>
 
@@ -846,12 +958,21 @@ function renderMissions() {
                         ${stamped ? '✨ 達成スタンプ済！' : '○ 未達成'}
                       </button>
                     </div>
-                    <h3 style="margin:8px 0 5px; font-size:15.5px; color:var(--forest);">${escapeHtml(it.title)}</h3>
-                    <p style="margin:0 0 8px; font-size:13px; color:var(--ink-secondary);">${escapeHtml(it.desc)}</p>
+                    <h3 style="margin:8px 0 5px; font-size:15.5px; color:var(--forest);">
+                      ${it.webUrl
+                        ? `<a href="${it.webUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>`
+                        : escapeHtml(it.title)
+                      }
+                    </h3>
+                    <p style="margin:0 0 8px; font-size:13px; color:var(--ink-secondary); line-height:1.6;">${escapeHtml(it.desc)}</p>
                   </div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-top:8px; border-top:1px dashed var(--border);">
+                  <div style="display:flex; flex-direction:column; gap:7px; padding-top:8px; border-top:1px dashed var(--border);">
                     <span style="font-size:11.5px; color:var(--ink-muted);">📍 ${escapeHtml(it.where)}</span>
-                    <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">地図で見る</a>
+                    <div class="map-links-row">
+                      ${it.webUrl ? `<a class="map-chip map-chip-web" href="${it.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(it.webLabel || '公式サイトを見る')}</a>` : ''}
+                      <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
+                      <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(it.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ</a>
+                    </div>
                   </div>
                 </article>
               `;
@@ -938,7 +1059,7 @@ function renderParentModal() {
         ここには<strong>確定予約番号・宿泊先の詳細住所・保護者メモ・出発前ToDo</strong>が <strong>AES-256-GCM で暗号化</strong>されて入っています（ソースコード上にも平文はありません）。
       </p>
       <form id="parent-unlock-form" style="display:flex; flex-wrap:wrap; gap:8px;">
-        <input type="password" id="parent-pass-input" class="text-input" placeholder="親専用パスコードを入力" autocomplete="off" required />
+        <input type="password" id="parent-pass-input" class="text-input" placeholder="親専用パスコードを入力" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required />
         <button type="submit" class="btn btn-primary">🔓 復号して開く</button>
       </form>
       <div id="parent-unlock-error" class="vault-error"></div>
@@ -972,9 +1093,9 @@ function renderParentModal() {
           <div style="color:var(--accent); font-weight:700; margin:4px 0;">📧 交渉状況：${escapeHtml(op.emailStatus)}</div>
           <p style="margin:4px 0 8px; color:var(--ink-secondary);">${escapeHtml(op.details)}</p>
           <div class="map-links-row">
-            <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(op.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
-            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
             <a class="map-chip map-chip-web" href="${op.url}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>
+            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
+            <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(op.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
           </div>
         </div>
       `).join('')}
@@ -998,8 +1119,8 @@ function renderParentModal() {
               <div style="color:var(--ink-secondary); margin:3px 0 8px;">📝 ${escapeHtml(it.note)}</div>
               ${navHref ? `
                 <div class="map-links-row">
-                  <a class="map-chip map-chip-nav" href="${navHref}" target="_blank" rel="noopener noreferrer">🧭 正確な住所へCarPlayナビ</a>
                   <a class="map-chip" href="${mapHref}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
+                  <a class="map-chip map-chip-nav" href="${navHref}" target="_blank" rel="noopener noreferrer">🧭 正確な住所へCarPlayナビ</a>
                 </div>
               ` : ''}
             </div>
@@ -1034,8 +1155,11 @@ function renderApp() {
   const main = document.getElementById('app-main');
   if (!main) return;
 
+  destroySouthIslandMap();
+
   if (state.tab === 'overview') {
     main.innerHTML = renderOverview();
+    mountSouthIslandMap();
   } else if (state.tab === 'days') {
     main.innerHTML = renderDayDetail();
     // Scroll active day pill into view smoothly
@@ -1094,11 +1218,18 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  // Select map hub
+  // Select map hub smoothly without destroying map
   const hubBtn = target.closest('[data-select-hub]');
   if (hubBtn) {
-    state.selectedHubId = hubBtn.dataset.selectHub;
-    renderApp();
+    updateSelectedHubInOverview(hubBtn.dataset.selectHub, true);
+    return;
+  }
+
+  // Reset Leaflet map view to full South Island route
+  if (target.closest('#reset-map-view-btn')) {
+    if (nzMapInstance && nzRouteBounds) {
+      nzMapInstance.fitBounds(nzRouteBounds, { padding: [36, 42], animate: true });
+    }
     return;
   }
 
@@ -1173,18 +1304,6 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  // Copy LINE share text
-  if (target.closest('#copy-line-votes-btn')) {
-    const text = store.generateLineShareText(TRIP_DAYS);
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('📋 LINE用の希望リストをコピーしました！');
-    } catch {
-      window.prompt('下のテキストをコピーしてLINEに貼り付けてね！', text);
-    }
-    return;
-  }
-
   // Save Apps Script API URL
   if (target.closest('#save-api-url-btn')) {
     const inp = document.getElementById('vote-api-url-input');
@@ -1253,8 +1372,7 @@ document.addEventListener('keydown', (e) => {
     closeModal('parent-modal');
   }
   if (e.key === 'Enter' && e.target.matches('[data-select-hub]')) {
-    state.selectedHubId = e.target.dataset.selectHub;
-    renderApp();
+    updateSelectedHubInOverview(e.target.dataset.selectHub, true);
   }
 });
 
@@ -1276,6 +1394,12 @@ function parseHash() {
 window.addEventListener('hashchange', () => {
   parseHash();
   renderApp();
+});
+
+window.addEventListener('load', () => {
+  if (state.tab === 'overview' && !nzMapInstance && window.L) {
+    mountSouthIslandMap();
+  }
 });
 
 store.subscribe(() => renderApp());

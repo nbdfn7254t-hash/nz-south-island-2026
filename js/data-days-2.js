@@ -108,15 +108,17 @@ export const DAYS_PART_2 = [
             id: 'd9_act_gardens',
             name: 'Queenstown Gardens 湖畔半島ウォーク（無料）',
             tag: '絶景＆無料',
-            desc: '中心部から歩いてすぐの緑豊かな半島！リマーカブルズ山脈と青い湖を眺めながらのんびり散策。',
-            mapUrl: gm('Queenstown Gardens')
+            desc: '中心部から歩いてすぐの緑豊かな半島！バラ園や大樹の小道を歩きながら、リマーカブルズ山脈とワカティプ湖の絶景を無料で満喫。',
+            mapUrl: gm('Queenstown Gardens'),
+            webUrl: 'https://www.queenstownnz.co.nz/listing/queenstown-gardens-trail/9100/'
           },
           {
             id: 'd9_act_kiwi',
             name: 'Kiwi Park Queenstown（ゴンドラ麓の鳥類園）',
             tag: 'キウイ＆野生鳥',
-            desc: 'ゴンドラ乗り場のすぐ隣。クライストチャーチでWillowbankに行かなかった場合のキウイ鑑賞にぴったり！',
-            mapUrl: gm('Kiwi Park Queenstown')
+            desc: 'ゴンドラ乗り場すぐ横の自然保護園！キウイ鑑賞保証＆20種以上のNZ固有の野鳥やトゥアタラに出会える（日本語オーディオガイドあり）。',
+            mapUrl: gm('Kiwi Park Queenstown'),
+            webUrl: 'https://kiwibird.co.nz/'
           },
           {
             id: 'd9_act_shoponly',
@@ -135,36 +137,41 @@ export const DAYS_PART_2 = [
             id: 'd9_din_flame',
             name: 'Flame Bar & Grill（湖畔の絶品ポークリブ＆ステーキ）',
             tag: 'がっつり肉系',
-            desc: '南アフリカ流グリルで焼くホロホロのポークリブとステーキが超有名！（予約推奨）',
-            mapUrl: gm('Flame Bar and Grill Queenstown')
+            desc: 'Steamer Wharf 湖畔の超人気ステーキハウス！秘伝の南アフリカ流BBQソースで香ばしく焼き上げるホロホロのポークリブと肉厚ステーキが絶品（予約推奨）。',
+            mapUrl: gm('Flame Bar and Grill Queenstown'),
+            webUrl: 'https://www.flamegrill.co.nz/'
           },
           {
             id: 'd9_din_ferg',
             name: 'Fergburger（伝説の超巨大グルメバーガー！）',
             tag: 'QT名物',
-            desc: '行列必至の超名店！テイクアウトして湖畔の芝生（Queenstown Bay Beach）で夕日を見ながら食べるのが最高。',
-            mapUrl: gm('Fergburger Queenstown')
+            desc: '世界中からファンが並ぶクイーンズタウン名物！顔ほどの大きさの焼きたてバンズ×NZビーフの絶品バーガーをテイクアウトして湖畔の芝生で頬張るのも最高。',
+            mapUrl: gm('Fergburger Queenstown'),
+            webUrl: 'https://www.fergburger.com/'
           },
           {
             id: 'd9_din_public',
             name: 'Public Kitchen & Bar（Steamer Wharf 湖畔）',
             tag: '湖畔おしゃれ',
-            desc: '湖の目の前！NZ産牛肉・シーフード・シェアプレートが充実していて家族全員で楽しみやすい。',
-            mapUrl: gm('Public Kitchen and Bar Queenstown')
+            desc: 'ワカティプ湖の目の前にテラス席が広がる人気店！手打ちパスタ、NZ産シーフード＆グリル、シェアプレートが充実して家族全員で楽しみやすい。',
+            mapUrl: gm('Public Kitchen and Bar Queenstown'),
+            webUrl: 'https://www.publickitchen.co.nz/'
           },
           {
             id: 'd9_din_rata',
-            name: 'Rata（ミシュラン星シェフのNZモダン料理）',
+            name: 'Rata（有名シェフのNZモダン料理）',
             tag: '特別感◎',
-            desc: 'ジョシュ・エメット監修の人気ダイニング。落ち着いた中庭の雰囲気も抜群（要予約）。',
-            mapUrl: gm('Rata Dining Queenstown')
+            desc: 'NZを代表するシェフ、ジョシュ・エメット監修の受賞歴多数ダイニング！南部産食材を活かした華やかな料理と落ち着いた中庭の雰囲気が抜群（要予約）。',
+            mapUrl: gm('Rata Dining Queenstown'),
+            webUrl: 'https://www.ratarestaurant.com/'
           },
           {
             id: 'd9_din_arrowtown',
             name: '早めにアロータウンへ戻って地元ディナー（Fork & Tap 等）',
             tag: '混雑回避',
-            desc: '元旦夜のQTの賑わいを避け、落ち着いたアロータウンでゆっくりご飯！',
-            mapUrl: gm('The Fork and Tap Arrowtown')
+            desc: '元旦夜のQTの賑わいを避け、落ち着いたアロータウンのガーデンパブ等でゆっくりご飯！',
+            mapUrl: gm('The Fork and Tap Arrowtown'),
+            webUrl: 'https://www.theforkandtap.co.nz/'
           }
         ]
       }
@@ -207,8 +214,9 @@ export const DAYS_PART_2 = [
         time: '10:00–11:15',
         title: 'Wānaka Lavender Farm（メイン！1月初旬は満開ピーク💜）',
         type: 'activity',
-        desc: '一面紫色のラベンダー畑と雪山のコントラストが夢みたい！アルパカやミニチュアホースもいて、ラベンダー・ハニーアイスも絶品。',
-        mapUrl: gm('Wanaka Lavender Farm')
+        desc: '1月初旬はちょうど満開のベストシーズン！一面紫色のラベンダー畑と雪山のコントラストが夢みたい。人懐っこいアルパカやミニチュアホースとのふれあい、名物ラベンダー＆ハニーアイスも絶品！',
+        mapUrl: gm('Wanaka Lavender Farm'),
+        webUrl: 'https://www.wanakalavenderfarm.com/'
       },
       {
         time: '11:30–13:15',
@@ -221,8 +229,9 @@ export const DAYS_PART_2 = [
         time: '13:50集合 / 14:00–17:00',
         title: 'Wildwire Wanaka Level 1（滝の横を登るヴィア・フェラータ）【予約済】',
         type: 'booked',
-        desc: 'ハーネスを装着して、流れ落ちる滝のすぐ横の岩壁＆吊り橋を登る一生忘れられない大冒険！Google Maps は「WILDWIRE, TWIN FALLS」で検索！',
-        mapUrl: gm('Wildwire Wanaka Twin Falls')
+        desc: 'ハーネス＆安全ケーブルを装着し、轟音を立てて流れ落ちる滝のすぐ横の岩壁・鉄梯子・ワイヤー吊り橋をガイド付きで登る世界唯一無二の大冒険！Google Maps は「WILDWIRE, TWIN FALLS」。',
+        mapUrl: gm('Wildwire Wanaka Twin Falls'),
+        webUrl: 'https://www.wildwire.co.nz/'
       },
       {
         time: '17:15–18:30',
@@ -238,8 +247,9 @@ export const DAYS_PART_2 = [
         time: '19:00',
         title: 'Bistro Gentil でワナカ・ディナー【予約済】',
         type: 'booked',
-        desc: '湖と山を望むワナカ屈指のフレンチ・ビストロ！冒険のご褒美ディナーの後、クラウンレンジ経由でアロータウンへ帰還。',
-        mapUrl: gm('Bistro Gentil Wanaka')
+        desc: '自家菜園のハーブやセントラル・オタゴの旬食材を使うワナカ屈指のフレンチ・ビストロ！湖と山並みを望む空間で滝登りのご褒美ディナーを満喫。',
+        mapUrl: gm('Bistro Gentil Wanaka'),
+        webUrl: 'https://bistrogentil.co.nz/'
       }
     ],
     voteGroups: [
@@ -251,22 +261,25 @@ export const DAYS_PART_2 = [
             id: 'd10_act_puzzling',
             name: 'Puzzling World（錯覚アート＆巨大迷路）',
             tag: '爆笑トリック写真',
-            desc: '傾いた部屋や遠近法エイムズの部屋で家族写真が最高に盛り上がる！雨でもOK。',
-            mapUrl: gm('Puzzling World Wanaka')
+            desc: '世界初の立体巨大迷路と6つの錯覚ルーム！傾いた部屋や身長が変わるエイムズの部屋で爆笑の家族写真が撮れます。屋内中心なので雨天でも◎。',
+            mapUrl: gm('Puzzling World Wanaka'),
+            webUrl: 'https://www.wanaka.co.nz/explore/puzzling-world/'
           },
           {
             id: 'd10_act_hook',
             name: 'Hook Wanaka（湖からサーモン釣り＆その場で調理）',
             tag: '体験型ランチにも',
-            desc: '清流の池でサーモンを釣って、その場でスモークやグリルにして食べられるユニーク施設！',
-            mapUrl: gm('Hook Wanaka')
+            desc: 'アルプスの湧き水池でキングサーモンを自分で釣って、その場でスモークやグリル、フィッシュ＆チップスにして食べられる大人気「Lake to Plate」体験！',
+            mapUrl: gm('Hook Wanaka'),
+            webUrl: 'https://hookwanaka.nz/'
           },
           {
             id: 'd10_act_mtiron',
             name: 'Mt Iron Track（ワナカ湖一望の45分プチ登山）',
             tag: '絶景ビュー',
-            desc: '体力に余裕があれば！ただし午後にWildwireがあるので無理せず♪',
-            mapUrl: gm('Mount Iron Track Wanaka')
+            desc: '氷河に削られた岩山を登り、山頂からワナカ湖とサザンアルプスを360度見渡す定番ウォーク！午後にWildwireがあるので体力と相談して♪',
+            mapUrl: gm('Mount Iron Track Wanaka'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/things-to-do/mount-iron-track/'
           }
         ]
       },
@@ -278,22 +291,25 @@ export const DAYS_PART_2 = [
             id: 'd10_lun_bigfig',
             name: 'Big Fig Wanaka（地中海風スローフード・超人気！）',
             tag: 'イチオシ・早い',
-            desc: 'カウンターで好きな温菜・サラダを3種盛ってもらうスタイル！待ち時間ゼロで驚くほど美味しい。',
-            mapUrl: gm('Big Fig Wanaka')
+            desc: '湖畔すぐ！彩り豊かな温菜やサラダをショーケースから好きな組み合わせで盛ってもらう大人気店。提供スピードが爆速なのでWildwire前のランチに最強！',
+            mapUrl: gm('Big Fig Wanaka'),
+            webUrl: 'https://www.bigfig.co.nz/'
           },
           {
             id: 'd10_lun_federal',
             name: 'Federal Diner（おしゃれローカル・ブランチ）',
             tag: '人気カフェ',
-            desc: '地元民にも旅行者にも愛される活気あるカフェ。パンやエッグベネディクトが絶品。',
-            mapUrl: gm('Federal Diner Wanaka')
+            desc: '路地裏に佇む2010年創業のワナカ名物カフェ！名物の焼きたてスコーン、エッグベネディクト、自家製パンと本格コーヒーが大人気。',
+            mapUrl: gm('Federal Diner Wanaka'),
+            webUrl: 'https://www.federaldiner.co.nz/'
           },
           {
             id: 'd10_lun_pata',
             name: 'Patagonia Chocolates Wanaka ＋ ベーカリー軽食',
             tag: '湖畔チル',
-            desc: 'Wildwire前なので軽めにパン＋湖畔でジェラート＆ホットチョコ！',
-            mapUrl: gm('Patagonia Chocolates Wanaka')
+            desc: 'Wildwire前なので重くなりすぎないよう軽食＋ワナカ湖を眺めながら名物手作りチョコ＆濃厚ジェラート・チュロスを楽しむプラン！',
+            mapUrl: gm('Patagonia Chocolates Wanaka'),
+            webUrl: 'https://www.patagoniachocolates.co.nz/'
           }
         ]
       }
@@ -329,7 +345,8 @@ export const DAYS_PART_2 = [
         crowd: '中（分散しやすい）',
         parking: '有料（Tasman Valley 1日上限 20 NZD）',
         desc: '氷河が溶けてできた氷山浮かぶタスマン湖とNZ最大のタスマン氷河を一望！Glacier Explorers の代わりに大満足できるイチオシコース。',
-        mapUrl: gm('Tasman Glacier Viewpoint Track')
+        mapUrl: gm('Tasman Glacier Viewpoint Track'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/'
       },
       {
         id: 'trail_redtarns',
@@ -339,7 +356,8 @@ export const DAYS_PART_2 = [
         crowd: '少ない（超穴場！）',
         parking: '無料（村内駐車場利用OK）',
         desc: 'アオラキ山頂を正面に見据え、山頂の小さな池（ターン）に山が鏡張りになる穴場名コース！混雑回避したいならここ！',
-        mapUrl: gm('Red Tarns Track Mount Cook')
+        mapUrl: gm('Red Tarns Track Mount Cook'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/red-tarns-track/'
       },
       {
         id: 'trail_keapoint',
@@ -349,7 +367,8 @@ export const DAYS_PART_2 = [
         crowd: '少なめ',
         parking: '無料（村内から）or 有料（White Horse Hill）',
         desc: 'ミューラー氷河湖と切り立つセフトン山の氷壁が目の前！歩きやすく家族全員でサクッと絶景。',
-        mapUrl: gm('Kea Point Track Mount Cook')
+        mapUrl: gm('Kea Point Track Mount Cook'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/kea-point-track/'
       },
       {
         id: 'trail_govbush',
@@ -359,7 +378,8 @@ export const DAYS_PART_2 = [
         crowd: '非常に少ない',
         parking: '無料（村内駐車場）',
         desc: '銀ブナの森に囲まれた静かな周回トレイル。アオラキは風が強い日も多いので、風よけになる嬉しい選択肢！',
-        mapUrl: gm('Governors Bush Walk Mount Cook')
+        mapUrl: gm('Governors Bush Walk Mount Cook'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/governors-bush-walk/'
       },
       {
         id: 'trail_hooker',
@@ -369,7 +389,8 @@ export const DAYS_PART_2 = [
         crowd: '大混雑（※14:30以降は空き始める！）',
         parking: '有料（White Horse Hill 1日上限 25 NZD）',
         desc: 'アオラキ一番人気の王道平坦ルート。真昼は大混雑するため、歩くならランチ後の14:30〜が快適！',
-        mapUrl: gm('Hooker Valley Track Mount Cook')
+        mapUrl: gm('Hooker Valley Track Mount Cook'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/hooker-valley-track/'
       },
       {
         id: 'trail_sealy',
@@ -379,7 +400,8 @@ export const DAYS_PART_2 = [
         crowd: '中',
         parking: '有料（White Horse Hill）',
         desc: '「天国への階段」と呼ばれる2,200段の急登！体力自慢なら圧巻のパノラマが待っています。',
-        mapUrl: gm('Sealy Tarns Track Mount Cook')
+        mapUrl: gm('Sealy Tarns Track Mount Cook'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/sealy-tarns-track/'
       }
     ],
     timeline: [
@@ -394,8 +416,9 @@ export const DAYS_PART_2 = [
         time: '09:30–10:15',
         title: '【メイン立ち寄り】Mrs Jones\' Fruit Stall（クロムウェル）',
         type: 'activity',
-        desc: '8:30–18:00営業。1月初旬はセントラル・オタゴ産チェリー🍒＆白桃のど真ん中ベストシーズン！バラ園を眺めながら食べる「リアルフルーツ・アイスクリーム」は絶対必食！',
-        mapUrl: gm('Mrs Jones Fruit Stall Cromwell')
+        desc: '8:30–18:00営業。果樹園直営の超人気フルーツ直売所！1月初旬はセントラル・オタゴ産チェリー🍒・ネクタリン・白桃のど真ん中ベストシーズン。英国式バラ園を眺めながら、旬フルーツをその場でブレンドする名物「リアルフルーツ・アイスクリーム」を味わおう！',
+        mapUrl: gm('Mrs Jones Fruit Stall Cromwell'),
+        webUrl: 'https://suncrestorchard.co.nz/mrs-jones-fruit-stall/'
       },
       {
         time: '10:30–12:30',
@@ -411,7 +434,8 @@ export const DAYS_PART_2 = [
         time: '12:45–13:45',
         title: '【ランチメイン】The Old Mountaineers\' Cafe（日曜営業！）',
         type: 'meal',
-        desc: '9:30–17:30営業。アオラキ正面の特等席カフェ！村の無料DOC駐車場が使えて便利（※満席・混雑時の予備：Sir Edmund Hillary Café）。',
+        desc: '9:30–17:30営業。エベレスト初登頂のヒラリー卿が開業式を行った歴史ある絶景カフェ！大きな窓からアオラキを正面に眺めながら、手作りバーガーやピザ、スープ＆有機コーヒーでランチ（村の無料DOC駐車場が使えて便利）。',
+        webUrl: 'https://www.mackenzienz.com/visit/old-mountaineers-cafe-bar-and-restaurant/',
         links: [
           { label: 'The Old Mountaineers\' Cafe', mapUrl: gm('The Old Mountaineers Cafe Mount Cook') },
           { label: '予備：Sir Edmund Hillary Café', mapUrl: gm('Sir Edmund Hillary Cafe Mount Cook') }
@@ -465,22 +489,25 @@ export const DAYS_PART_2 = [
             id: 'd11_db_cromwell',
             name: 'Cromwell Heritage Precinct（湖畔の歴史集落）',
             tag: 'レトロ散歩',
-            desc: 'ダム建設で沈む前の古い町並みを移築した可愛らしい通り。Mrs Jonesから車5分。',
-            mapUrl: gm('Cromwell Heritage Precinct')
+            desc: '1860年代ゴールドラッシュ期の建物をダム湖畔に移築保存した可愛い歴史エリア！アートギャラリーやカフェが並び、Mrs Jonesから車5分。',
+            mapUrl: gm('Cromwell Heritage Precinct'),
+            webUrl: 'https://www.cromwellheritageprecinct.co.nz/about/'
           },
           {
             id: 'd11_db_claycliffs',
             name: 'Omarama Clay Cliffs（奇岩の渓谷・未舗装寄り道）',
             tag: '秘境（10 NZD/台）',
-            desc: '100万年前の地層が削られた圧巻の尖塔群！往復40分の寄り道＋砂利道あり。',
-            mapUrl: gm('Omarama Clay Cliffs')
+            desc: '100万年前の氷河堆積物が雨風に削られてできた圧巻の尖塔＆狭い渓谷！まるで異世界のような絶景（往復約40分の寄り道＋未舗装路あり）。',
+            mapUrl: gm('Omarama Clay Cliffs'),
+            webUrl: 'https://waitakinz.com/explore/clay-cliffs'
           },
           {
             id: 'd11_db_salmon',
             name: 'Mt Cook Alpine Salmon（プカキ湖畔） or High Country Salmon',
             tag: 'おやつサーモン',
-            desc: '氷河の水で育ったぷりぷりのサーモンを少量つまみ食いしたいならここ！（9:00–17:00）',
-            mapUrl: gm('Mt Cook Alpine Salmon Lake Pukaki')
+            desc: '氷河の冷たい雪解け水で育った脂のり抜群のフレッシュ・キングサーモンを、青いプカキ湖の目の前でお刺身パックでつまみ食い！（9:00–17:00）',
+            mapUrl: gm('Mt Cook Alpine Salmon Lake Pukaki'),
+            webUrl: 'https://alpinesalmon.co.nz/visit-us/'
           }
         ]
       },
@@ -492,43 +519,49 @@ export const DAYS_PART_2 = [
             id: 'd11_hk_tasman',
             name: '① Blue Lakes & Tasman Glacier View（氷河＆氷山湖）',
             tag: 'イチオシ・40分〜1.5h',
-            desc: 'NZ最大のタスマン氷河と氷山浮かぶ湖を間近に望む大迫力コース！',
-            mapUrl: gm('Tasman Glacier Viewpoint Track')
+            desc: 'NZ最大のタスマン氷河と氷山が浮かぶ湖を間近に望む大迫力コース！石段を登った展望台からの眺めは圧巻。',
+            mapUrl: gm('Tasman Glacier Viewpoint Track'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/'
           },
           {
             id: 'd11_hk_redtarns',
             name: '② Red Tarns Track（静かな絶景池・駐車無料）',
             tag: '混雑回避◎・1.5〜2h',
-            desc: '人が少なく、池に映るアオラキの逆さ富士ならぬ逆さアオラキが見られる穴場！',
-            mapUrl: gm('Red Tarns Track Mount Cook')
+            desc: '人が少なく、風のない日は山頂の小さな池に映る「逆さアオラキ」が見られる穴場！村の無料駐車場から出発OK。',
+            mapUrl: gm('Red Tarns Track Mount Cook'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/red-tarns-track/'
           },
           {
             id: 'd11_hk_keapoint',
             name: '③ Kea Point Track（平坦1時間・氷壁ビュー）',
             tag: 'サクッと絶景',
-            desc: '負担少なく氷河湖と迫力の山壁が見られる優等生コース。',
-            mapUrl: gm('Kea Point Track Mount Cook')
+            desc: '急坂が少なく歩きやすいのに、ミューラー氷河湖とセフトン山の切り立つ氷壁が迫る大満足の1時間コース。',
+            mapUrl: gm('Kea Point Track Mount Cook'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/kea-point-track/'
           },
           {
             id: 'd11_hk_govbush',
             name: '④ Governors Bush Walk（森のループ・強風時◎）',
             tag: '穏やか・駐車無料',
-            desc: '風が強い日でも森に守られて気持ちよく歩ける1時間コース。',
-            mapUrl: gm('Governors Bush Walk Mount Cook')
+            desc: '銀ブナの原生林に囲まれて鳥の声を聞きながら歩く1時間ループ。強風や小雨の日でも安心の救世主コース！',
+            mapUrl: gm('Governors Bush Walk Mount Cook'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/governors-bush-walk/'
           },
           {
             id: 'd11_hk_hooker',
             name: '⑤ Hooker Valley Track（王道3時間・14:30〜狙い）',
             tag: '王道フラット',
-            desc: '3つの吊り橋を渡る超定番。混雑が引く午後遅めなら歩きやすい！',
-            mapUrl: gm('Hooker Valley Track Mount Cook')
+            desc: '3つの吊り橋を渡り、氷河湖の真正面にそびえるアオラキを目指すNZ屈指の定番フラットコース。14:30以降は空き始めて快適！',
+            mapUrl: gm('Hooker Valley Track Mount Cook'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/hooker-valley-track/'
           },
           {
             id: 'd11_hk_sealy',
             name: '⑥ Sealy Tarns Track（2,200段チャレンジ！）',
             tag: '体力勝負・3〜4h',
-            desc: '登り切った者だけが見られる圧巻の天空ビュー！',
-            mapUrl: gm('Sealy Tarns Track Mount Cook')
+            desc: '「天国への階段」と呼ばれる2,200段の急登！登り切った人だけが見られるフッカー谷と氷河の大パノラマ。',
+            mapUrl: gm('Sealy Tarns Track Mount Cook'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/sealy-tarns-track/'
           }
         ]
       }
@@ -560,8 +593,10 @@ export const DAYS_PART_2 = [
         time: '08:30頃',
         title: '【必食】Fairlie Bakehouse で焼きたて名物パイ！',
         type: 'meal',
-        desc: '6:00–16:30営業。NZ中からわざわざ買いに来る超有名パイ専門店！ポークベリー＆アップルソース、サーモン＆ベーコンが鉄板。',
-        mapUrl: gm('Fairlie Bakehouse')
+        desc: '毎日 6:00–16:30 営業。NZ全土から行列ができる伝説のグルメパイ専門店！カリカリの豚皮クラックリングが乗った名物「ポークベリー＆アップルソース」、濃厚クリーミーな「サーモン＆ベーコン」、王道「ステーキ＆チーズ」など毎朝店内で焼き上げる絶品パイがずらり。人気味は昼前に売り切れることもあるので朝イチ訪問がベスト！',
+        mapUrl: gm('Fairlie Bakehouse'),
+        webUrl: 'https://www.fairliebakehouse.co.nz/',
+        webLabel: '公式サイト・メニューを見る'
       },
       {
         time: '09:30頃',
@@ -605,7 +640,8 @@ export const DAYS_PART_2 = [
             id: 'd12_act_discgolf',
             name: 'Tekapo Family 9 フリスビーゴルフ（コース無料！）',
             tag: '家族対抗戦◎',
-            desc: 'テカポ湖のほとりの森で楽しむ9ホールのディスクゴルフ！ディスクは Kiwi Treasures や Lakes Edge で安くレンタル可能。',
+            desc: 'テカポ湖畔の松林に設けられた初心者・家族向け9ホールコース！専用ゴールをめがけてフリスビーを投げる爽快スポーツ（コース無料・ディスクは街で安くレンタルOK）。',
+            webUrl: 'https://www.vorticadiscgolf.co.nz/lake-tekapo-family-nine',
             links: [
               { label: 'コース場所', mapUrl: gm('Lake Tekapo Disc Golf Course') },
               { label: 'レンタル：Kiwi Treasures', mapUrl: gm('Kiwi Treasures Lake Tekapo') }
@@ -616,36 +652,41 @@ export const DAYS_PART_2 = [
             id: 'd12_act_mtjohn',
             name: 'Mt John 山頂展望台 ＆ Astro Café（360度ターコイズ絶景！）',
             tag: 'イチオシ絶景',
-            desc: '車で山頂まで登れる（道路9:00–16:00・通行料14 NZD/台、カフェ10:00–15:00）。「宇宙に一番近いカフェ」からの眺めは一生モノ！',
-            mapUrl: gm('Astro Cafe Mount John Lake Tekapo')
+            desc: '車で標高1,029mの天文台山頂まで登れる絶景スポット（道路9:00–16:00・通行料14 NZD/台、カフェ10:00–15:00）。全面ガラス張りの「宇宙に一番近いカフェ」から青いテカポ湖を一望！',
+            mapUrl: gm('Astro Cafe Mount John Lake Tekapo'),
+            webUrl: 'https://www.darkskyproject.co.nz/dine/astro-cafe/'
           },
           {
             id: 'd12_act_church',
             name: '善き羊飼いの教会（Church of the Good Shepherd）＆湖畔散歩',
             tag: '定番＆ルピナス探し',
-            desc: '石造りの可愛い教会と牧羊犬の像。1月初旬でも運が良ければ湖畔や川沿いに名残りのルピナスに出会えるかも！',
-            mapUrl: gm('Church of the Good Shepherd Lake Tekapo')
+            desc: '1935年築の石造りの可愛い教会と牧羊犬のブロンズ像。祭壇の窓からターコイズ湖と雪山が額縁のように広がります。1月初旬は湖畔に名残りのルピナスも！',
+            mapUrl: gm('Church of the Good Shepherd Lake Tekapo'),
+            webUrl: 'https://www.mackenzienz.com/visit/church-of-the-good-shepherd/'
           },
           {
             id: 'd12_act_cowans',
             name: 'Cowans Hill Walkway（湖を見下ろす45分ウォーク）',
             tag: '静かな展望',
-            desc: '人が少なく、テカポ湖と町全体を見渡せる気持ちいい丘のトレイル。',
-            mapUrl: gm('Cowans Hill Walkway Lake Tekapo')
+            desc: '観光客が少なく、テカポ湖のミルキーブルーと周囲の山々を静かに見渡せる気持ちいい丘のハイキング道。',
+            mapUrl: gm('Cowans Hill Walkway Lake Tekapo'),
+            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/lake-tekapo-area/things-to-do/cowans-hill-track/'
           },
           {
             id: 'd12_act_paddle',
             name: 'Paddle Tekapo（カヤック / SUP 体験）',
             tag: '湖の上で遊ぶ',
-            desc: '晴れて風のない日なら、あのミルキーブルーの湖面を直接漕ぎ出す爽快体験！',
-            mapUrl: gm('Paddle Tekapo Lake Tekapo')
+            desc: '晴れて風のない日なら、あのミルキー・ターコイズの湖面へカヤックやSUPで直接漕ぎ出す爽快アクティビティ！',
+            mapUrl: gm('Paddle Tekapo Lake Tekapo'),
+            webUrl: 'https://www.mackenzienz.com/visit/paddle-tekapo/'
           },
           {
             id: 'd12_act_darksky',
             name: 'Dark Sky Project Experience（屋内・雨天バックアップ◎）',
             tag: '星空エンタメ',
-            desc: 'マオリ天文学と宇宙科学を没入映像＆巨大望遠鏡で見学できる屋内体験（約45分）。',
-            mapUrl: gm('Dark Sky Project Lake Tekapo')
+            desc: 'マオリ天文学と最新の宇宙科学を迫力の没入映像＆125年前の巨大な歴史的望遠鏡で見学できる屋内体験（約45分・昼間や曇天時にも◎）。',
+            mapUrl: gm('Dark Sky Project Lake Tekapo'),
+            webUrl: 'https://www.darkskyproject.co.nz/experiences/'
           }
         ]
       },
@@ -657,22 +698,25 @@ export const DAYS_PART_2 = [
             id: 'd12_din_mackenzies',
             name: 'Mackenzies Cafe Bar & Grill（熱々ストーン・グリル！）',
             tag: '盛り上がる洋食',
-            desc: '熱した火山石の上で自分好みの焼き加減に焼くステーキ＆シーフードが大人気！',
-            mapUrl: gm('Mackenzies Cafe Bar and Grill Lake Tekapo')
+            desc: '湖と山を望む人気店！熱々の火山石プレートの上で、ステーキやサーモンを自分好みの焼き加減にジュージュー焼くストーン・グリルが家族で大盛り上がり。',
+            mapUrl: gm('Mackenzies Cafe Bar and Grill Lake Tekapo'),
+            webUrl: 'https://mackenziescafebarandgrill.co.nz/'
           },
           {
             id: 'd12_din_bluelake',
             name: 'Blue Lake Eatery & Bar',
             tag: 'カジュアル洋食',
-            desc: 'ハンバーガー、ピザ、フィッシュ＆チップスなど家族みんなで選びやすい定番店。',
-            mapUrl: gm('Blue Lake Eatery and Bar Lake Tekapo')
+            desc: 'テカポ村中心部のアットホームな定番レストラン！グルメバーガー、ピザ、フィッシュ＆チップス、デザートまで家族みんなで選びやすい。',
+            mapUrl: gm('Blue Lake Eatery and Bar Lake Tekapo'),
+            webUrl: 'https://bluelake.kiwi/'
           },
           {
             id: 'd12_din_darksky',
             name: 'Dark Sky Diner（湖畔の全面ガラス張りダイニング）',
             tag: '絶景レストラン',
-            desc: 'テカポ湖を真正面に望む開放的レストラン。夕暮れの湖を見ながらの食事は格別。',
-            mapUrl: gm('Dark Sky Diner Lake Tekapo')
+            desc: 'テカポ湖を真正面に望む開放的な全面ガラス張りレストラン！地元マッケンジー産の旬食材を使った洋食と夕暮れの湖ビューが格別。',
+            mapUrl: gm('Dark Sky Diner Lake Tekapo'),
+            webUrl: 'https://www.darkskyproject.co.nz/dine/'
           },
           {
             id: 'd12_din_fairlie',
@@ -718,7 +762,8 @@ export const DAYS_PART_2 = [
         time: '09:45–10:45',
         title: 'Barker\'s Foodstore & Eatery（ブランチ＆名物ジャム試食）＋ チーズ店',
         type: 'meal',
-        desc: 'NZ定番ブランド Barker\'s の本店カフェ＆試食コーナー！徒歩1分の The Geraldine Cheese Co. も鹿ミルクチーズやKāpitiアイスがあってオプショナルで立ち寄りOK。',
+        desc: '1969年創業のNZ定番フルーツブランド Barker\'s の本店カフェ＆巨大試食バー！フルーツソースやチャツネをたっぷり使ったブランチ＆お土産探しに最高（徒歩1分にチーズ専門店もあり）。',
+        webUrl: 'https://www.barkersfoodstore.nz/',
         links: [
           { label: 'Barker\'s Foodstore & Eatery', mapUrl: gm('Barkers Foodstore and Eatery Geraldine') },
           { label: 'オプショナル：The Geraldine Cheese Co.', mapUrl: gm('The Geraldine Cheese Company') }
@@ -728,15 +773,17 @@ export const DAYS_PART_2 = [
         time: '12:50集合 / 13:00–14:00',
         title: 'Shamarra Alpaca Farm Tours【予約済】',
         type: 'booked',
-        desc: 'アカロア湾を見下ろす絶景の丘で、ふわふわ愛嬌たっぷりのアルパカたちに餌やり＆記念撮影！',
-        mapUrl: gm('Shamarra Alpacas Akaroa')
+        desc: 'アカロア湾の絶景を見下ろす丘の牧場で、100頭以上のふわふわアルパカたちとハグ＆手から直接エサやり＆記念撮影！上質なアルパカニットショップも併設。',
+        mapUrl: gm('Shamarra Alpacas Akaroa'),
+        webUrl: 'https://www.shamarra-alpacas.co.nz/'
       },
       {
         time: '14:15–14:45',
         title: '【メインチーズ】Barrys Bay Traditional Cheese（火曜は製造日！）',
         type: 'activity',
-        desc: '1895年創業、雰囲気抜群の老舗チーズ工場！火曜日は実際にチーズを作っている日なので、大きなガラス越しに職人技を見ながらテイスティング＆お土産購入ができます。',
-        mapUrl: gm('Barrys Bay Traditional Cheese')
+        desc: '1895年創業、バンクス半島の新鮮な生乳だけで手作りする老舗チーズ工場！火曜日は実際の製造日に当たるため、大きなガラス越しに職人技を見ながら熟成チェダーやゴーダ等の試食＆お土産購入ができます。',
+        mapUrl: gm('Barrys Bay Traditional Cheese'),
+        webUrl: 'https://barrysbaycheese.co.nz/'
       },
       {
         time: '15:00頃',
@@ -785,8 +832,9 @@ export const DAYS_PART_2 = [
             id: 'd13_pm_giants',
             name: 'The Giant\'s House（カラフルなモザイク彫刻庭園・16:00閉園）',
             tag: 'アート映え',
-            desc: 'ガウディの世界みたいなモザイクアートが庭いっぱいに広がるアカロア名物スポット！行くなら15:00直後にサクッと。',
-            mapUrl: gm('The Giants House Akaroa')
+            desc: 'アーティスト Josie Martin が手がけた、ガウディの世界のようにカラフルなモザイク彫刻＆花々があふれるアカロア名物庭園！行くなら15:00直後にサクッと。',
+            mapUrl: gm('The Giants House Akaroa'),
+            webUrl: 'https://www.thegiantshouse.co.nz/'
           }
         ]
       },
@@ -799,15 +847,17 @@ export const DAYS_PART_2 = [
             id: 'd13_din_bully',
             name: 'Bully Hayes Restaurant & Bar（海辺の王道ダイニング）',
             tag: '火曜営業・海見え',
-            desc: 'アカロア湾を望む人気店！グリーンリップド・マッスル、シーフードチャウダー、ステーキ、ピザまで幅広く家族全員◎。',
-            mapUrl: gm('Bully Hayes Restaurant Akaroa')
+            desc: 'アカロア湾の目の前にある王道ウォーターフロント店！名物グリーンリップド・マッスル、濃厚シーフードチャウダー、ステーキ、ピザまで幅広く家族全員◎。',
+            mapUrl: gm('Bully Hayes Restaurant Akaroa'),
+            webUrl: 'https://www.bullyhayes.co.nz/'
           },
           {
             id: 'd13_din_aihe',
             name: 'Aihe Restaurant & Bar（モダンNZビストロ）',
             tag: 'おしゃれ洋食',
-            desc: '店名はマオリ語で「ヘクターズ・イルカ」！地元バンクス半島の新鮮魚介とグリルが絶品。',
-            mapUrl: gm('Aihe Restaurant Akaroa')
+            desc: '店名はマオリ語で「ヘクターズ・イルカ」！海辺のスタイリッシュな空間で、クラシックな欧州料理にモダンなひねりを加えた地元魚介＆グリルが絶品。',
+            mapUrl: gm('Aihe Restaurant Akaroa'),
+            webUrl: 'https://www.aiherestaurant.co.nz/'
           },
           {
             id: 'd13_din_kaimoana',
@@ -880,8 +930,9 @@ export const DAYS_PART_2 = [
         time: '10:30集合 / 10:45–12:45',
         title: 'Black Cat Cruises アカロア・イルカクルーズ【予約済】',
         type: 'booked',
-        desc: '火山カルデラの絶壁に囲まれた海へ出航！世界最小でNZ固有の希少な「ヘクターズ・イルカ」やオットセイ、海鳥を探そう！',
-        mapUrl: gm('Black Cat Cruises Akaroa')
+        desc: '火山カルデラの絶壁に囲まれたアカロア湾へ出航（約2時間）！世界最小＆NZ固有の希少な「ヘクターズ・イルカ」やオットセイ、海食洞、リトルペンギンを間近に探す大人気エコクルーズ。',
+        mapUrl: gm('Black Cat Cruises Akaroa'),
+        webUrl: 'https://www.blackcat.co.nz/akaroa-harbour-nature-cruise/'
       },
       {
         time: '12:55–13:40',
@@ -894,8 +945,9 @@ export const DAYS_PART_2 = [
         time: '14:00–15:30',
         title: 'Fishermans Bay Garden（海を見下ろす天空の秘密花園）【予約済】',
         type: 'booked',
-        desc: '太平洋の断崖に広がる圧巻のプライベートガーデン！⚠️ 現地現金 50 NZD のみ（18歳未満無料・紅茶/コーヒー付）。',
-        mapUrl: gm('Fishermans Bay Garden Akaroa')
+        desc: '太平洋の断崖絶壁の上に広がる花と緑のプライベートガーデン！海を見下ろす絶景ベンチで紅茶・コーヒーをいただきながらゆったり散策（⚠️現地現金 50 NZD のみ・18歳未満無料）。',
+        mapUrl: gm('Fishermans Bay Garden Akaroa'),
+        webUrl: 'https://www.fishermansbay.nz/'
       },
       {
         time: '15:50–17:15',
@@ -908,8 +960,9 @@ export const DAYS_PART_2 = [
         time: '18:30（⚠️時間厳守！）',
         title: 'Ma Maison で旅の最後の晩餐【予約済】',
         type: 'booked',
-        desc: '海辺の絶品フレンチ・NZ料理で15日間の思い出を語り合おう！（※15分遅刻で自動キャンセルになるため18:20到着目標！）',
-        mapUrl: gm('Ma Maison Akaroa')
+        desc: '穏やかな海辺に佇むアカロア屈指のフレンチ×NZシーフード名店！開放的な窓から夕暮れの湾を眺めながら、15日間の思い出を語り合う最後の晩餐（※15分遅刻で自動キャンセル注意・18:20到着目標）。',
+        mapUrl: gm('Ma Maison Akaroa'),
+        webUrl: 'https://www.mamaison.co.nz/'
       }
     ],
     voteGroups: [
@@ -921,29 +974,33 @@ export const DAYS_PART_2 = [
             id: 'd14_lun_common',
             name: 'The Common（おしゃれローカル・カフェ）',
             tag: 'イチオシ',
-            desc: '丁寧に作られたサンドイッチ、サラダ、コーヒーが評判！クルーズ後にちょうどいい軽さ。',
-            mapUrl: gm('The Common Akaroa')
+            desc: '緑あふれるガーデン席が気持ちいい人気カフェ＆デリ！手作りのサンドイッチ、新鮮サラダ、焼き菓子、コーヒーが評判でクルーズ後のランチにぴったり。',
+            mapUrl: gm('The Common Akaroa'),
+            webUrl: 'https://thecommon.nz/'
           },
           {
             id: 'd14_lun_crater',
             name: 'Crater Cafe（桟橋すぐ・早い！）',
             tag: '桟橋すぐ',
-            desc: 'Black Cat 乗り場からすぐ近くで移動ロスゼロ！パイやバーガー、焼き菓子が充実。',
-            mapUrl: gm('Crater Cafe Akaroa')
+            desc: 'Black Cat クルーズ乗り場からすぐ近くで移動ロスゼロ！サクッと食べられるパイ、バーガー、スムージーや焼き菓子が充実。',
+            mapUrl: gm('Crater Cafe Akaroa'),
+            webUrl: 'https://www.cratercafe.co.nz/'
           },
           {
             id: 'd14_lun_escargot',
             name: 'L\'Escargot Rouge（フランス風カフェ）',
             tag: 'フレンチ気分',
-            desc: 'キッシュやガレット、フランス風サンドイッチでアカロア気分満点！',
-            mapUrl: gm('LEscargot Rouge Akaroa')
+            desc: '海沿い Beach Rd の可愛いフレンチ・デリカフェ！バター香るクロワッサン、クロックムッシュ、キッシュ、Kāpitiアイスでアカロア気分満点。',
+            mapUrl: gm('LEscargot Rouge Akaroa'),
+            webUrl: 'https://akaroa.com/directory/lescargot-rouge-deli-cafe/'
           },
           {
             id: 'd14_lun_brasserie',
             name: 'The Brasserie Akaroa（庭園テラス）',
             tag: 'ゆったり',
-            desc: '緑のテラス席が心地よい人気ビストロ。シーフードチャウダーも◎。',
-            mapUrl: gm('The Brasserie Akaroa')
+            desc: '花と緑に包まれた静かなガーデンテラスが心地よい人気ビストロ！名物シーフードチャウダーや地元食材のランチが評判。',
+            mapUrl: gm('The Brasserie Akaroa'),
+            webUrl: 'https://www.thebrasserie.co.nz/'
           }
         ]
       }

@@ -1,8 +1,8 @@
-// Family Voting Engine: Instant localStorage + Optional Real-Time Google Sheets (Apps Script) Sync + LINE Share Export
-import { FAMILY_MEMBERS, getMember } from './penguins.js';
+// Family Voting Engine: Instant localStorage + Optional Real-Time Google Sheets (Apps Script) Sync
+import { FAMILY_MEMBERS } from './penguins.js';
 
 // ▼ Google Apps Script のウェブアプリURLをここに貼ると、全家族のスマホで自動リアルタイム同期されます！
-// （空のままでもブラウザから設定＆ローカル保存＋LINE共有コピーで即利用可能）
+// （空のままでもブラウザから設定＆ローカル保存で即利用可能）
 export const DEFAULT_VOTE_API_URL = '';
 
 const STORAGE_KEYS = {
@@ -224,42 +224,5 @@ export class FamilyVoteStore {
       this.syncStatus = 'error';
     }
     this.notify();
-  }
-
-  generateLineShareText(daysData, memberId = this.activeMember) {
-    const member = getMember(memberId);
-    const lines = [
-      `🐧 ${member.name}のNZ南島 希望リスト！`,
-      '━━━━━━━━━━━━━━━━'
-    ];
-    let pickCount = 0;
-
-    for (const day of daysData) {
-      const dayPicks = [];
-      for (const group of (day.voteGroups || [])) {
-        const chosen = [];
-        for (const opt of group.options) {
-          const voted = this.hasVoted(opt.id, memberId);
-          const comment = this.getComment(opt.id, memberId);
-          if (voted || comment) {
-            pickCount++;
-            const cText = comment ? `（💬${comment}）` : '';
-            chosen.push(`・${opt.name}${voted ? ' 👍' : ''}${cText}`);
-          }
-        }
-        if (chosen.length) {
-          dayPicks.push(`【${group.title}】\n${chosen.join('\n')}`);
-        }
-      }
-      if (dayPicks.length) {
-        lines.push(`\n📅 Day ${day.day}（${day.dateShort} ${day.areaShort}）`);
-        lines.push(dayPicks.join('\n'));
-      }
-    }
-
-    if (pickCount === 0) {
-      lines.push('\nまだ投票がありません！気になるスポットの「👍行きたい」を押してね！');
-    }
-    return lines.join('\n');
   }
 }
