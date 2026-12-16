@@ -140,22 +140,22 @@ function renderHubDetailInner(hub) {
 }
 
 function createHubMarkerIcon(hub, active) {
-  const shortLabel = {
-    chc: 'クライストチャーチ',
-    dud: 'ダニーデン',
-    teanau: 'テアナウ',
-    arrowtown: 'アロータウン/QT',
-    mackenzie: 'アオラキ',
-    akaroa: 'アカロア'
-  }[hub.id] || hub.name;
-  const leftSide = hub.id === 'arrowtown' || hub.id === 'mackenzie';
+  const cfg = {
+    chc:       { text: 'クライストチャーチ', pos: 'label-top' },
+    dud:       { text: 'ダニーデン',         pos: '' },
+    teanau:    { text: 'テアナウ',           pos: 'label-bottom' },
+    arrowtown: { text: 'アロータウン',       pos: 'label-top' },
+    mackenzie: { text: 'アオラキ',           pos: 'label-left' },
+    akaroa:    { text: 'アカロア',           pos: 'label-bottom' }
+  }[hub.id] || { text: hub.name, pos: '' };
+
   return window.L.divIcon({
     className: 'nz-hub-marker-icon',
     iconSize: [0, 0],
     html: `
-      <div class="nz-hub-pin ${active ? 'is-active' : ''} ${leftSide ? 'label-left' : ''}" style="--pin-color:${hub.color};" role="button" aria-label="${hub.name}（${hub.dates}）">
+      <div class="nz-hub-pin ${active ? 'is-active' : ''} ${cfg.pos}" style="--pin-color:${hub.color};" role="button" aria-label="${hub.name}（${hub.dates}）">
         <span class="nz-hub-dot">${hub.order}</span>
-        <span class="nz-hub-label">${shortLabel}</span>
+        <span class="nz-hub-label">${cfg.text}</span>
       </div>
     `
   });
@@ -203,24 +203,44 @@ function mountSouthIslandMap() {
     attributionControl: true
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 16,
-    minZoom: 5
-  }).addTo(map);
+  // Esri World Topographic Map: rich Southern Alps terrain, turquoise lakes & crisp coastlines (no API key required)
+  const topoLayer = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, USGS, FAO, NPS, NRCAN, GeoBase, IGN',
+      maxZoom: 16,
+      minZoom: 5
+    }
+  );
+  const osmFallback = L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 16,
+      minZoom: 5
+    }
+  );
+  let fallbackActivated = false;
+  topoLayer.on('tileerror', () => {
+    if (!fallbackActivated) {
+      fallbackActivated = true;
+      map.removeLayer(topoLayer);
+      osmFallback.addTo(map);
+    }
+  });
+  topoLayer.addTo(map);
 
   // Main clockwise loop polyline (soft white halo + deep teal line)
   L.polyline(ROUTE_PATHS.mainLoop, {
     color: '#FFFFFF',
     weight: 6.5,
-    opacity: 0.85,
+    opacity: 0.9,
     lineJoin: 'round'
   }).addTo(map);
-  const mainLine = L.polyline(ROUTE_PATHS.mainLoop, {
+  L.polyline(ROUTE_PATHS.mainLoop, {
     color: '#0B6E75',
     weight: 3.6,
-    opacity: 0.95,
+    opacity: 0.96,
     lineJoin: 'round'
   }).addTo(map);
 
@@ -229,7 +249,7 @@ function mountSouthIslandMap() {
     color: '#C85A32',
     weight: 3,
     dashArray: '6 6',
-    opacity: 0.9
+    opacity: 0.92
   }).addTo(map);
 
   // Day-trip excursions (Milford Sound & Wanaka)
@@ -238,18 +258,23 @@ function mountSouthIslandMap() {
       color: idx === 0 ? '#185A43' : '#B56E2A',
       weight: 2.6,
       dashArray: '5 5',
-      opacity: 0.88
+      opacity: 0.9
     }).addTo(map);
   });
 
-  // Sub-spots (Moeraki, Milford Sound, Wanaka, Tekapo & Fairlie)
+  // Sub-spots (Moeraki, Milford Sound, Wanaka, Tekapo & Fairlie) — clean dots with hover/tap tooltip so overview stays uncluttered
   ROUTE_SUBSPOTS.forEach((sp) => {
     const icon = L.divIcon({
       className: 'nz-subspot-icon',
       iconSize: [0, 0],
-      html: `<div class="nz-subspot-pill"><span class="nz-subspot-dot"></span><span>${escapeHtml(sp.name)}</span></div>`
+      html: `<div class="nz-subspot-dot-only" title="${escapeHtml(sp.name)}"></div>`
     });
     const m = L.marker([sp.lat, sp.lng], { icon, zIndexOffset: 50 }).addTo(map);
+    m.bindTooltip(`${sp.name}（Day ${sp.day}）`, {
+      direction: 'top',
+      offset: [0, -6],
+      className: 'nz-subspot-tooltip'
+    });
     m.on('click', () => updateSelectedHubInOverview(sp.hubId, false));
   });
 
@@ -264,13 +289,16 @@ function mountSouthIslandMap() {
     nzHubMarkers.set(hub.id, marker);
   });
 
-  // Fit bounds neatly to the full South Island route
+  // Fit bounds neatly to the full South Island route with comfortable margins for labels
   const allPts = [
     ...ROUTE_PATHS.mainLoop,
     ...ROUTE_PATHS.sideTrips.flat()
   ];
   nzRouteBounds = L.latLngBounds(allPts);
-  map.fitBounds(nzRouteBounds, { padding: [36, 42] });
+  map.fitBounds(nzRouteBounds, {
+    paddingTopLeft: [44, 54],
+    paddingBottomRight: [56, 46]
+  });
 
   nzMapInstance = map;
   setTimeout(() => map.invalidateSize(), 120);
@@ -1228,7 +1256,11 @@ document.addEventListener('click', async (e) => {
   // Reset Leaflet map view to full South Island route
   if (target.closest('#reset-map-view-btn')) {
     if (nzMapInstance && nzRouteBounds) {
-      nzMapInstance.fitBounds(nzRouteBounds, { padding: [36, 42], animate: true });
+      nzMapInstance.fitBounds(nzRouteBounds, {
+        paddingTopLeft: [44, 54],
+        paddingBottomRight: [56, 46],
+        animate: true
+      });
     }
     return;
   }
