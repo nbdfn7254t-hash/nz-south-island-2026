@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember, renderPenguinSVG } from './penguins.js';
-import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js?v=20261216c';
+import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js?v=20261216d';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -10,7 +10,7 @@ import {
   ONE_LANE_BRIDGE_SVG,
   gm,
   gmNav
-} from './data-extras.js?v=20261216c';
+} from './data-extras.js?v=20261216d';
 import { FamilyVoteStore } from './voting.js';
 import { decryptParentVault } from './parent-vault.js';
 
@@ -19,6 +19,7 @@ const store = new FamilyVoteStore();
 const state = {
   tab: 'overview',      // 'overview' | 'days' | 'votes' | 'missions' | 'survival'
   day: 1,               // 1..15
+  dayRouteOpen: false,  // expandable route map & travel time panel on Day Detail
   selectedHubId: 'chc', // ROUTE_HUBS id
   parentData: null,     // decrypted object (in memory only!)
   parentTab: 'horse'    // 'horse' | 'bookings' | 'todos'
@@ -27,6 +28,8 @@ const state = {
 let nzMapInstance = null;
 let nzHubMarkers = new Map();
 let nzRouteBounds = null;
+let dayMapInstance = null;
+let dayRouteBounds = null;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -88,11 +91,24 @@ function destroySouthIslandMap() {
   nzRouteBounds = null;
 }
 
+function destroyDayRouteMap() {
+  if (dayMapInstance) {
+    dayMapInstance.remove();
+    dayMapInstance = null;
+  }
+  dayRouteBounds = null;
+}
+
 function navigateTo(tab, day = null, scrollTop = true) {
+  const prevTab = state.tab;
+  const prevDay = state.day;
   state.tab = tab;
   if (day !== null) {
     const n = Number(day);
     if (n >= 1 && n <= TRIP_DAYS.length) state.day = n;
+  }
+  if (state.tab !== prevTab || state.day !== prevDay) {
+    state.dayRouteOpen = false;
   }
   const nextHash = tab === 'days' ? `#day-${state.day}` : `#${tab}`;
   if (window.location.hash !== nextHash) {
@@ -302,6 +318,117 @@ function mountSouthIslandMap() {
 
   nzMapInstance = map;
   setTimeout(() => map.invalidateSize(), 120);
+}
+
+/* ---------- Interactive Daily Route Map (Leaflet inside expandable drawer) ---------- */
+function mountDayRouteMap(day) {
+  const mapEl = document.getElementById('day-route-map');
+  const route = day?.driveRouteDetail;
+  if (!mapEl || !route) return;
+
+  if (!window.L) {
+    mapEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:18px;text-align:center;color:var(--ink-secondary);font-size:12.5px;">地図を読み込み中…（下のボタンからGoogleマップでも開けます）</div>`;
+    return;
+  }
+
+  destroyDayRouteMap();
+
+  const L = window.L;
+  const map = L.map(mapEl, {
+    scrollWheelZoom: false,
+    zoomControl: true,
+    attributionControl: true
+  });
+
+  const topoLayer = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 16,
+      minZoom: 5
+    }
+  );
+  const osmFallback = L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 16,
+      minZoom: 5
+    }
+  );
+  let fallbackActivated = false;
+  topoLayer.on('tileerror', () => {
+    if (!fallbackActivated) {
+      fallbackActivated = true;
+      map.removeLayer(topoLayer);
+      osmFallback.addTo(map);
+    }
+  });
+  topoLayer.addTo(map);
+
+  const linePts = route.path && route.path.length >= 2
+    ? route.path
+    : route.points.map((p) => [p.lat, p.lng]);
+
+  const routeColor = route.mode === 'bus'
+    ? '#185A43'
+    : route.mode === 'bike'
+    ? '#B56E2A'
+    : '#0B6E75';
+
+  if (linePts.length >= 2) {
+    L.polyline(linePts, {
+      color: '#FFFFFF',
+      weight: 6.5,
+      opacity: 0.92,
+      lineJoin: 'round'
+    }).addTo(map);
+    const lineOpts = {
+      color: routeColor,
+      weight: 3.6,
+      opacity: 0.96,
+      lineJoin: 'round'
+    };
+    if (route.mode !== 'car') lineOpts.dashArray = '6 6';
+    L.polyline(linePts, lineOpts).addTo(map);
+  }
+
+  route.points.forEach((pt, idx) => {
+    const isStart = idx === 0;
+    const isEnd = idx === route.points.length - 1 && route.points.length > 1;
+    const pinClass = isStart ? 'is-start' : isEnd ? 'is-end' : '';
+    const icon = L.divIcon({
+      className: 'day-stop-pin-icon',
+      iconSize: [0, 0],
+      html: `<div class="day-stop-pin ${pinClass}" title="${escapeHtml(pt.name)}">${idx + 1}</div>`
+    });
+    const marker = L.marker([pt.lat, pt.lng], {
+      icon,
+      zIndexOffset: isStart || isEnd ? 500 : 200
+    }).addTo(map);
+    marker.bindTooltip(`${idx + 1}. ${pt.name}`, {
+      direction: 'top',
+      offset: [0, -12],
+      className: 'nz-subspot-tooltip'
+    });
+    marker.bindPopup(`<strong>${idx + 1}. ${escapeHtml(pt.name)}</strong>`);
+  });
+
+  const allPts = [
+    ...linePts,
+    ...route.points.map((p) => [p.lat, p.lng])
+  ];
+  const bounds = L.latLngBounds(allPts);
+  dayRouteBounds = bounds;
+  map.fitBounds(bounds, { padding: [34, 34], maxZoom: 14 });
+
+  dayMapInstance = map;
+  setTimeout(() => {
+    if (dayMapInstance === map) {
+      map.invalidateSize();
+      map.fitBounds(bounds, { padding: [34, 34], maxZoom: 14 });
+    }
+  }, 80);
 }
 
 /* ---------- View 1: Overview & Interactive Map ---------- */
@@ -581,15 +708,65 @@ function renderDayDetail() {
         </div>
       </div>
 
-      ${day.driveRouteUrl ? `
-        <div class="carplay-route-bar">
-          <div class="carplay-route-text">
-            <strong>📱 Apple CarPlay / Googleマップ 1タップ経路</strong>
-            <span>${escapeHtml(day.driveRouteLabel)}</span>
+      ${day.driveRouteDetail ? (() => {
+        const rt = day.driveRouteDetail;
+        const isOpen = state.dayRouteOpen;
+        return `
+          <div class="day-route-card ${isOpen ? 'is-open' : ''}">
+            <div class="day-route-header" data-toggle-day-route>
+              <div class="day-route-summary">
+                <div class="day-route-title-row">
+                  <span class="day-route-mode">${escapeHtml(rt.modeLabel)}</span>
+                  <span class="day-route-total-pill">⏱️ ${escapeHtml(rt.totalTime)}${rt.totalKm ? ` · ${escapeHtml(rt.totalKm)}` : ''}</span>
+                </div>
+                <div class="day-route-label">${escapeHtml(rt.label)}</div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm day-route-toggle-btn"
+                id="toggle-day-route-btn"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                aria-controls="day-route-drawer"
+              >${isOpen ? '▲ 地図と移動時間を閉じる' : '🗺️ 地図と移動時間を見る ▼'}</button>
+            </div>
+
+            <div class="day-route-drawer" id="day-route-drawer" ${isOpen ? '' : 'hidden'}>
+              <div class="day-route-grid">
+                <div class="day-route-map-wrap">
+                  <div id="day-route-map" class="day-route-map" aria-label="Day ${day.day} の移動ルート地図"></div>
+                  <button type="button" class="map-reset-btn" id="reset-day-map-btn">🗺️ 全体</button>
+                </div>
+
+                <div class="day-route-legs-panel">
+                  <div class="day-route-legs-head">
+                    <span>⏱️ 区間ごとの移動時間目安</span>
+                    <span>${escapeHtml(rt.totalTime)}</span>
+                  </div>
+                  <ol class="day-route-legs">
+                    ${rt.legs.map((leg) => `
+                      <li class="day-leg-item">
+                        <div class="day-leg-top">
+                          <span class="day-leg-path">${escapeHtml(leg.from)} → ${escapeHtml(leg.to)}</span>
+                          <span class="day-leg-metrics">
+                            <span class="day-leg-time">${escapeHtml(leg.duration)}</span>
+                            ${leg.distance ? `<span class="day-leg-dist">${escapeHtml(leg.distance)}</span>` : ''}
+                          </span>
+                        </div>
+                        ${leg.note ? `<div class="day-leg-note">${escapeHtml(leg.note)}</div>` : ''}
+                      </li>
+                    `).join('')}
+                  </ol>
+                </div>
+              </div>
+
+              <div class="day-route-footer">
+                <span class="day-route-footer-hint">番号ピンをタップで地点名を表示・地図は拡大移動OK</span>
+                ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップ / CarPlay でナビ開始 ↗</a>` : ''}
+              </div>
+            </div>
           </div>
-          <a class="btn btn-primary btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 今日の全ルートを開く</a>
-        </div>
-      ` : ''}
+        `;
+      })() : ''}
     </section>
 
     <div class="day-layout">
@@ -1184,12 +1361,16 @@ function renderApp() {
   if (!main) return;
 
   destroySouthIslandMap();
+  destroyDayRouteMap();
 
   if (state.tab === 'overview') {
     main.innerHTML = renderOverview();
     mountSouthIslandMap();
   } else if (state.tab === 'days') {
     main.innerHTML = renderDayDetail();
+    if (state.dayRouteOpen) {
+      mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
+    }
     // Scroll active day pill into view smoothly
     const pill = document.getElementById(`day-pill-${state.day}`);
     if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -1259,6 +1440,38 @@ document.addEventListener('click', async (e) => {
       nzMapInstance.fitBounds(nzRouteBounds, {
         paddingTopLeft: [44, 54],
         paddingBottomRight: [56, 46],
+        animate: true
+      });
+    }
+    return;
+  }
+
+  // Toggle expandable daily route map & travel time panel in place (no full page re-render)
+  if (target.closest('[data-toggle-day-route]')) {
+    state.dayRouteOpen = !state.dayRouteOpen;
+    const card = target.closest('.day-route-card');
+    const drawer = document.getElementById('day-route-drawer');
+    const btn = document.getElementById('toggle-day-route-btn');
+    if (card) card.classList.toggle('is-open', state.dayRouteOpen);
+    if (drawer) drawer.hidden = !state.dayRouteOpen;
+    if (btn) {
+      btn.setAttribute('aria-expanded', state.dayRouteOpen ? 'true' : 'false');
+      btn.textContent = state.dayRouteOpen ? '▲ 地図と移動時間を閉じる' : '🗺️ 地図と移動時間を見る ▼';
+    }
+    if (state.dayRouteOpen) {
+      mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
+    } else {
+      destroyDayRouteMap();
+    }
+    return;
+  }
+
+  // Reset daily route Leaflet map view
+  if (target.closest('#reset-day-map-btn')) {
+    if (dayMapInstance && dayRouteBounds) {
+      dayMapInstance.fitBounds(dayRouteBounds, {
+        padding: [34, 34],
+        maxZoom: 14,
         animate: true
       });
     }
@@ -1424,6 +1637,7 @@ function parseHash() {
 }
 
 window.addEventListener('hashchange', () => {
+  state.dayRouteOpen = false;
   parseHash();
   renderApp();
 });
@@ -1431,6 +1645,8 @@ window.addEventListener('hashchange', () => {
 window.addEventListener('load', () => {
   if (state.tab === 'overview' && !nzMapInstance && window.L) {
     mountSouthIslandMap();
+  } else if (state.tab === 'days' && state.dayRouteOpen && !dayMapInstance && window.L) {
+    mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
   }
 });
 

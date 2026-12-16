@@ -1,74 +1,260 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216c';
-import { DAYS_PART_2 } from './data-days-2.js';
-import { gmRoute } from './data-extras.js?v=20261216c';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216d';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216d';
+import { gmRoute } from './data-extras.js?v=20261216d';
 
-// One-tap multi-stop driving routes for Google Maps / Apple CarPlay (privacy-safe public waypoints)
+// One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
   1: {
-    label: '空港 → スーパー → 中心部ルート',
+    mode: 'car',
+    modeLabel: '🚗 今日の移動ルート',
+    totalTime: '計 約25分',
+    totalKm: '約12 km',
+    label: '空港＆南極センター → スーパー → 市内中心部',
     stops: [
       'Christchurch International Airport',
       'FreshChoice City Market 71 Lichfield Street Christchurch',
       'Cathedral Square Christchurch'
+    ],
+    points: [
+      { name: 'CHC空港・南極センター', lat: -43.4894, lng: 172.5322 },
+      { name: 'FreshChoice（買出し）', lat: -43.5345, lng: 172.6368 },
+      { name: '市内中心部（大聖堂広場）', lat: -43.5310, lng: 172.6366 }
+    ],
+    legs: [
+      { from: '① 空港・南極センター', to: '② FreshChoice（25日分買出し）', duration: '約18分', distance: '10.5 km', note: '南極センターは空港から徒歩すぐ' },
+      { from: '② FreshChoice', to: '③ 市内中心部ホテル周辺', duration: '約4分', distance: '1.0 km', note: '夕方は徒歩で街散策＆O.G.Bへ' }
     ]
   },
   2: {
-    label: '市内 → 紙の大聖堂 → 舟下り → Sumner → イルミ',
+    mode: 'car',
+    modeLabel: '🚗 今日の移動ルート',
+    totalTime: '計 約1時間05分',
+    totalKm: '約46 km',
+    label: '市内 → 紙の大聖堂 → 舟下り → Sumner Beach ⇄ イルミ',
     stops: [
       'Cathedral Square Christchurch',
       'Cardboard Cathedral Christchurch',
       'Antigua Boat Sheds Christchurch',
       'Cave Rock Sumner Beach Christchurch',
       '650 Shands Road Christchurch'
+    ],
+    points: [
+      { name: '市内中心部', lat: -43.5310, lng: 172.6366 },
+      { name: '紙の大聖堂', lat: -43.5315, lng: 172.6428 },
+      { name: 'パンティング乗場', lat: -43.5335, lng: 172.6292 },
+      { name: 'Sumner Beach', lat: -43.5698, lng: 172.7623 },
+      { name: '650 Shands Rd（イルミ）', lat: -43.5754, lng: 172.4901 }
+    ],
+    legs: [
+      { from: '① 市内中心部', to: '② 紙の大聖堂', duration: '徒歩約7分 / 車3分', distance: '0.8 km' },
+      { from: '② 紙の大聖堂', to: '③ パンティング乗場', duration: '約5分', distance: '1.5 km', note: '植物園内も歩いてすぐ' },
+      { from: '③ 市内中心部', to: '④ Sumner Beach（往復）', duration: '往復 約40分', distance: '24 km', note: '海沿いの気持ちいいドライブ' },
+      { from: '⑤ 夕食後・市内', to: '⑥ 650 Shands Rd（イルミ）', duration: '片道 約18分', distance: '15 km', note: '21:30頃〜ライト巡り' }
     ]
   },
   3: {
-    label: '市内 ⇄ ゴンドラ → Riverside Market',
+    mode: 'car',
+    modeLabel: '🚗 今日の移動ルート',
+    totalTime: '計 約30分',
+    totalKm: '約20 km',
+    label: '市内中心部 ⇄ ゴンドラ山麓駅 → Riverside Market',
     stops: [
       'Cathedral Square Christchurch',
       'Christchurch Gondola',
       'Riverside Market Christchurch'
+    ],
+    points: [
+      { name: '市内中心部（トラム）', lat: -43.5310, lng: 172.6366 },
+      { name: 'Christchurch Gondola', lat: -43.5724, lng: 172.7073 },
+      { name: 'Riverside Market', lat: -43.5333, lng: 172.6344 }
+    ],
+    legs: [
+      { from: '① 市内中心部', to: '② Christchurch Gondola', duration: '約15分', distance: '10 km', note: '午前はレトロトラムで市内周遊' },
+      { from: '② ゴンドラ山麓駅', to: '③ Riverside Market（中心部）', duration: '約15分', distance: '10 km', note: 'Willowbankへ行く場合は車で約20分' }
     ]
   },
   4: {
-    label: 'CHC → オアマル → モエラキ奇岩 → ダニーデン',
+    mode: 'car',
+    modeLabel: '🚗 今日の長距離ドライブ',
+    totalTime: '計 約4時間40分',
+    totalKm: '約360 km',
+    label: 'クライストチャーチ → オアマル → モエラキ奇岩 → ダニーデン',
     stops: [
       'Cathedral Square Christchurch',
       'Fat Kiwi Cafe Oamaru',
       'Moeraki Boulders Beach',
       'Dunedin Railway Station',
       'Roslyn Dunedin New Zealand'
+    ],
+    points: [
+      { name: 'クライストチャーチ', lat: -43.5310, lng: 172.6366 },
+      { name: 'オアマル（ランチ）', lat: -45.0975, lng: 170.9708 },
+      { name: 'モエラキ奇岩', lat: -45.3452, lng: 170.8261 },
+      { name: 'ダニーデン駅', lat: -45.8752, lng: 170.5089 },
+      { name: 'ロスリン地区（宿）', lat: -45.8648, lng: 170.4892 }
+    ],
+    path: [
+      [-43.5310, 172.6366],
+      [-43.9040, 171.7500], // Ashburton
+      [-44.3970, 171.2540], // Timaru
+      [-45.0975, 170.9708], // Oamaru
+      [-45.3452, 170.8261], // Moeraki
+      [-45.4830, 170.7150], // Palmerston
+      [-45.8752, 170.5089], // Dunedin Station
+      [-45.8648, 170.4892]  // Roslyn
+    ],
+    legs: [
+      { from: '① クライストチャーチ', to: '② オアマル（Fat Kiwi Cafe）', duration: '約3時間05分', distance: '248 km', note: '途中ティマル周辺でトイレ休憩◎' },
+      { from: '② オアマル', to: '③ モエラキ・ボルダーズ', duration: '約30分', distance: '38 km', note: '★12:42干潮ドンピシャ狙い！' },
+      { from: '③ モエラキ奇岩', to: '④ ダニーデン駅', duration: '約55分', distance: '72 km' },
+      { from: '④ ダニーデン中心部', to: '⑤ ロスリン地区（宿）', duration: '約8分', distance: '3 km' }
     ]
   },
   5: {
-    label: 'ダニーデン → テアナウ → 苔の森 → 土ボタル集合場所',
+    mode: 'car',
+    modeLabel: '🚗 今日のドライブ',
+    totalTime: '計 約4時間05分',
+    totalKm: '約315 km',
+    label: 'ダニーデン → テアナウ → 苔の森 → 土ボタル乗場',
     stops: [
       'Roslyn Dunedin New Zealand',
       'FreshChoice Te Anau',
       'Rainbow Reach Swingbridge Te Anau',
       'RealNZ Visitor Centre Te Anau'
+    ],
+    points: [
+      { name: 'ダニーデン', lat: -45.8648, lng: 170.4892 },
+      { name: 'FreshChoice テアナウ', lat: -45.4150, lng: 167.7186 },
+      { name: 'Rainbow Reach 苔の森', lat: -45.4956, lng: 167.6484 },
+      { name: 'RealNZ 土ボタル乗場', lat: -45.4143, lng: 167.7145 }
+    ],
+    path: [
+      [-45.8648, 170.4892],
+      [-46.2350, 169.7440], // Balclutha
+      [-46.1010, 168.9440], // Gore
+      [-45.7410, 168.4420], // Lumsden
+      [-45.6760, 168.2480], // Mossburn
+      [-45.4150, 167.7186], // Te Anau
+      [-45.4956, 167.6484], // Rainbow Reach
+      [-45.4143, 167.7145]  // RealNZ
+    ],
+    legs: [
+      { from: '① ダニーデン', to: '② FreshChoice テアナウ', duration: '約3時間35分', distance: '290 km', note: 'GoreやLumsdenで小休憩。翌日ミルフォード弁当調達！' },
+      { from: '② テアナウ中心部', to: '③ Rainbow Reach（苔の森）', duration: '約15分', distance: '12 km', note: '第一候補！難しければDay 7予備枠へ' },
+      { from: '③ Rainbow Reach', to: '④ RealNZ 乗場（17:25集合）', duration: '約15分', distance: '12 km' }
+    ]
+  },
+  6: {
+    mode: 'bus',
+    modeLabel: '🚌 専用バス送迎ルート（運転お休み！）',
+    totalTime: '片道 約2時間（観光停車込み 終日約11時間）',
+    totalKm: '往復 約240 km',
+    label: 'テアナウ ⇄ ミラーレイク ⇄ ホマートンネル ⇄ ミルフォード・サウンド',
+    stops: [
+      'Fiordland National Park Visitor Centre Te Anau',
+      'Mirror Lakes Fiordland',
+      'Milford Sound Wharf'
+    ],
+    points: [
+      { name: '集合：DOCビジターセンター', lat: -45.4201, lng: 167.7146 },
+      { name: 'Mirror Lakes', lat: -45.0282, lng: 168.0093 },
+      { name: 'ホマートンネル', lat: -44.7644, lng: 167.9889 },
+      { name: 'ミルフォード・サウンド', lat: -44.6716, lng: 167.9255 }
+    ],
+    legs: [
+      { from: '① DOCビジターセンター（08:00発）', to: '② Mirror Lakes', duration: '約50分', distance: '56 km', note: '絶景ハイウェイを大型ガラスルーフバスで北上' },
+      { from: '② Mirror Lakes', to: '③ ホマートンネル', duration: '約45分', distance: '44 km', note: '岩山を貫く長さ1.2kmのトンネル' },
+      { from: '③ ホマートンネル', to: '④ ミルフォード・サウンド桟橋', duration: '約25分', distance: '18 km', note: 'クルーズ＆ショートウォーク後、19:00頃テアナウ帰着' }
     ]
   },
   7: {
-    label: 'テアナウ → Woodstone牧場 → Lake Hayes → アロータウン',
+    mode: 'car',
+    modeLabel: '🚗 今日のドライブ',
+    totalTime: '計 約2時間30分',
+    totalKm: '約185 km',
+    label: 'テアナウ → Woodstone牧場 → デビルズ・ステアケース → アロータウン',
     stops: [
       'Te Anau New Zealand',
       'Woodstone Farm Te Anau Mossburn Highway',
       'Lake Hayes New Zealand',
       'Buckingham Street Arrowtown'
+    ],
+    points: [
+      { name: 'テアナウ', lat: -45.4145, lng: 167.7180 },
+      { name: 'Woodstone 牧場', lat: -45.4235, lng: 167.7850 },
+      { name: "Devil's Staircase 展望", lat: -45.1880, lng: 168.7580 },
+      { name: 'Lake Hayes', lat: -44.9776, lng: 168.8108 },
+      { name: 'アロータウン中心部', lat: -44.9410, lng: 168.8360 }
+    ],
+    path: [
+      [-45.4145, 167.7180],
+      [-45.4235, 167.7850],
+      [-45.6760, 168.2480], // Mossburn
+      [-45.5050, 168.5740], // Athol
+      [-45.3320, 168.7160], // Kingston
+      [-45.1880, 168.7580], // Devil's Staircase
+      [-45.0150, 168.7440], // Frankton
+      [-44.9776, 168.8108], // Lake Hayes
+      [-44.9410, 168.8360]  // Arrowtown
+    ],
+    legs: [
+      { from: '① テアナウ', to: '② Woodstone Farm（10:20集合）', duration: '約10分', distance: '7 km', note: '※Day 5未訪問なら朝イチRainbow Reach（往復+30分）' },
+      { from: '② Woodstone Farm', to: "③ Devil's Staircase 展望", duration: '約1時間30分', distance: '120 km', note: 'ワカティプ湖畔の絶景ロード！' },
+      { from: "③ Devil's Staircase", to: '④ Lake Hayes', duration: '約40分', distance: '52 km' },
+      { from: '④ Lake Hayes', to: '⑤ アロータウン（4連泊）', duration: '約8分', distance: '6 km' }
+    ]
+  },
+  8: {
+    mode: 'bike',
+    modeLabel: '🚲 サイクリング＆シャトルルート（車お休み！）',
+    totalTime: '自転車 のんびり3〜4時間 ＋ シャトル20分',
+    totalKm: '自転車 約16〜20 km',
+    label: 'アロータウン → 吊り橋ルート → カワラウ橋 → ギブストン渓谷 → シャトル帰還',
+    stops: [
+      'Arrowtown Bike Hire',
+      'AJ Hackett Bungy Kawarau Bridge',
+      'Gibbston Valley Winery'
+    ],
+    points: [
+      { name: 'Arrowtown Bike Hire', lat: -44.9415, lng: 168.8358 },
+      { name: 'カワラウ・バンジー橋', lat: -45.0085, lng: 168.8980 },
+      { name: 'ギブストン渓谷ワイナリー群', lat: -45.0218, lng: 168.9485 }
+    ],
+    legs: [
+      { from: '① Arrowtown Bike Hire（09:00発）', to: '② カワラウ・バンジー橋', duration: '自転車 約45〜60分', distance: '約8 km', note: 'アロー川の吊り橋が連続する爽快トレイル！' },
+      { from: '② カワラウ・バンジー橋', to: '③ ギブストン渓谷（ランチ＆散策）', duration: '自転車 約30〜45分', distance: '約7 km', note: 'ぶどう畑の間を気持ちよく走行' },
+      { from: '③ ギブストン渓谷（16:30発）', to: '① アロータウン帰還', duration: 'シャトル 約20分', distance: '約14 km', note: '上り坂は漕がずに専用シャトルで楽々帰還！' }
     ]
   },
   9: {
-    label: '【車Alt用】アロータウン → QT無料駐車場 → Frankton',
+    mode: 'bus',
+    modeLabel: '🚌 直通バス / 🚗 車Alt ルート',
+    totalTime: '片道 約21〜30分（車 約25分）',
+    totalKm: '片道 約20 km',
+    label: 'アロータウン ⇄ クイーンズタウン中心部（車Alt時は Frankton 寄り道可）',
     stops: [
       'Buckingham Street Arrowtown',
       'Boundary Street Car Park Queenstown',
       'Five Mile Shopping Centre Frankton',
       'Buckingham Street Arrowtown'
+    ],
+    points: [
+      { name: 'アロータウン（Ramshaw Ln）', lat: -44.9417, lng: 168.8342 },
+      { name: 'Frankton モール（車Alt）', lat: -45.0150, lng: 168.7440 },
+      { name: 'クイーンズタウン中心部', lat: -45.0312, lng: 168.6626 }
+    ],
+    legs: [
+      { from: '① アロータウン', to: '③ クイーンズタウン中心部（往路）', duration: 'バス 21〜30分 / 車 25分', distance: '20 km', note: 'Orbus Route 4 は約1時間おき運行' },
+      { from: '③ クイーンズタウン中心部', to: '② Frankton モール（車Alt帰り道）', duration: '約12分', distance: '8 km', note: 'スーパー New World や大型モールあり' },
+      { from: '② Frankton', to: '① アロータウン', duration: '約15分', distance: '12 km' }
     ]
   },
   10: {
-    label: 'アロータウン → 峠 → ラベンダー → Wildwire → ワナカツリー → 夕食',
+    mode: 'car',
+    modeLabel: '🚗 今日のワナカ往復ドライブ',
+    totalTime: '計 約2時間50分',
+    totalKm: '約165 km',
+    label: 'アロータウン → クラウンレンジ峠 → ラベンダー → Wildwire → ワナカツリー → 帰還',
     stops: [
       'Buckingham Street Arrowtown',
       'Crown Range Summit Lookout',
@@ -76,10 +262,37 @@ const DAILY_DRIVE_ROUTES = {
       'Wildwire Wanaka Twin Falls',
       'That Wanaka Tree',
       'Bistro Gentil Wanaka'
+    ],
+    points: [
+      { name: 'アロータウン', lat: -44.9410, lng: 168.8360 },
+      { name: 'クラウンレンジ峠展望台', lat: -44.9803, lng: 168.9380 },
+      { name: 'Wānaka Lavender Farm', lat: -44.7068, lng: 169.1726 },
+      { name: 'Wildwire 滝登り', lat: -44.5446, lng: 169.0056 },
+      { name: '#ThatWanakaTree / 夕食', lat: -44.6992, lng: 169.1180 }
+    ],
+    path: [
+      [-44.9410, 168.8360],
+      [-44.9803, 168.9380], // Crown Range Summit
+      [-44.8780, 169.0050], // Cardrona
+      [-44.7068, 169.1726], // Lavender Farm
+      [-44.6992, 169.1180], // Wanaka town
+      [-44.5446, 169.0056], // Wildwire Twin Falls
+      [-44.6992, 169.1180]  // Back to ThatWanakaTree & Bistro Gentil
+    ],
+    legs: [
+      { from: '① アロータウン', to: '② クラウンレンジ峠展望台', duration: '約20分', distance: '16 km', note: '標高1,121m・NZ最高地点の幹線道路！' },
+      { from: '② クラウンレンジ峠', to: '③ Wānaka Lavender Farm', duration: '約40分', distance: '42 km', note: 'Cardrona Hotel通過・1月初旬満開ピーク💜' },
+      { from: '③ ワナカ中心部', to: '④ Wildwire Twin Falls（13:50集合）', duration: '約25分', distance: '22 km', note: '13:15出発厳守！' },
+      { from: '④ Wildwire', to: '⑤ #ThatWanakaTree ＆ Bistro Gentil', duration: '約22分', distance: '19 km', note: '夕暮れのベストタイム！' },
+      { from: '⑤ ワナカ（夕食後）', to: '① アロータウン帰還', duration: '約1時間05分', distance: '65 km', note: 'クラウンレンジ峠経由で帰還' }
     ]
   },
   11: {
-    label: 'アロータウン → 果樹園 → 展望台 → アオラキ → フェアリー',
+    mode: 'car',
+    modeLabel: '🚗 今日の絶景アルプス・ドライブ',
+    totalTime: '計 約4時間15分',
+    totalKm: '約315 km',
+    label: 'アロータウン → 果樹園 → リンディス峠 → プカキ湖 → アオラキ → フェアリー',
     stops: [
       'Buckingham Street Arrowtown',
       'Mrs Jones Fruit Stall Cromwell',
@@ -87,42 +300,150 @@ const DAILY_DRIVE_ROUTES = {
       'Peters Lookout Lake Pukaki',
       'The Old Mountaineers Cafe Mount Cook',
       'Fairlie New Zealand'
+    ],
+    points: [
+      { name: 'アロータウン', lat: -44.9410, lng: 168.8360 },
+      { name: "Mrs Jones' 果樹園", lat: -45.0445, lng: 169.1740 },
+      { name: 'リンディス峠展望台', lat: -44.5880, lng: 169.6440 },
+      { name: "Peter's Lookout", lat: -44.0793, lng: 170.1190 },
+      { name: 'アオラキ（Mt Cook）', lat: -43.7347, lng: 170.0962 },
+      { name: 'フェアリー（宿）', lat: -44.1010, lng: 170.8290 }
+    ],
+    path: [
+      [-44.9410, 168.8360],
+      [-45.0218, 168.9485], // Gibbston
+      [-45.0445, 169.1740], // Mrs Jones
+      [-44.8350, 169.4120], // Tarras
+      [-44.5880, 169.6440], // Lindis Pass
+      [-44.4910, 169.9700], // Omarama
+      [-44.2580, 170.0980], // Twizel
+      [-44.1810, 170.1570], // Pukaki South
+      [-44.0793, 170.1190], // Peter's Lookout
+      [-43.7347, 170.0962], // Aoraki
+      [-44.1810, 170.1570], // Back to Pukaki South
+      [-44.0046, 170.4771], // Lake Tekapo
+      [-44.1010, 170.8290]  // Fairlie
+    ],
+    legs: [
+      { from: '① アロータウン', to: "② Mrs Jones' 果樹園（クロムウェル）", duration: '約35分', distance: '42 km', note: '旬チェリー＆リアルフルーツアイス！' },
+      { from: "② Mrs Jones'", to: '③ リンディス峠展望台', duration: '約50分', distance: '68 km', note: '黄金のタソック草原峠' },
+      { from: '③ リンディス峠', to: "④ Peter's Lookout（プカキ湖）", duration: '約55分', distance: '76 km', note: 'ターコイズ湖×雪山の絵画ビュー' },
+      { from: "④ Peter's Lookout", to: '⑤ アオラキ（昼食＆ハイキング）', duration: '約30分', distance: '38 km' },
+      { from: '⑤ アオラキ', to: '⑥ フェアリー（宿・星空特等席）', duration: '約1時間25分', distance: '115 km', note: '途中テカポのスーパー（21時迄）で夕飯調達も◎' }
     ]
   },
   12: {
-    label: 'フェアリー → パイ店 → バークスパス → Mt John → 教会',
+    mode: 'car',
+    modeLabel: '🚗 今日のテカポ往復ドライブ',
+    totalTime: '計 約1時間20分',
+    totalKm: '約98 km',
+    label: 'フェアリー → パイ店 → バークスパス → Mt John → 教会 → フェアリー',
     stops: [
       'Fairlie New Zealand',
       'Fairlie Bakehouse',
       'Burkes Pass New Zealand',
       'Astro Cafe Mount John Lake Tekapo',
       'Church of the Good Shepherd Lake Tekapo'
+    ],
+    points: [
+      { name: 'フェアリー＆パイ店', lat: -44.1010, lng: 170.8290 },
+      { name: 'バークス・パス', lat: -44.0933, lng: 170.6050 },
+      { name: 'Mt John 山頂カフェ', lat: -43.9854, lng: 170.4648 },
+      { name: '善き羊飼いの教会', lat: -44.0033, lng: 170.4824 }
+    ],
+    legs: [
+      { from: '① フェアリー（Fairlie Bakehouse）', to: '② バークス・パス', duration: '約15分', distance: '21 km', note: '朝イチで焼きたて名物パイ購入！' },
+      { from: '② バークス・パス', to: '③ Mt John 山頂 / Astro Café', duration: '約22分', distance: '24 km', note: '山頂道路は9:00–16:00開放' },
+      { from: '③ Mt John 山頂', to: '④ 善き羊飼いの教会・テカポ湖畔', duration: '約12分', distance: '8 km', note: 'フリスビーゴルフも湖畔すぐ' },
+      { from: '④ テカポ湖畔', to: '① フェアリー（宿）へ戻る', duration: '約32分', distance: '43 km', note: '22:15〜裏庭で月10%の天の川鑑賞！' }
     ]
   },
   13: {
-    label: 'フェアリー → ジェラルディン → アルパカ → チーズ工場 → アカロア',
+    mode: 'car',
+    modeLabel: '🚗 今日のバンクス半島ドライブ',
+    totalTime: '計 約3時間35分',
+    totalKm: '約255 km',
+    label: 'フェアリー → ジェラルディン → アルパカ牧場 → チーズ工場 → アカロア',
     stops: [
       'Fairlie New Zealand',
       'Barkers Foodstore and Eatery Geraldine',
       'Shamarra Alpacas Akaroa',
       'Barrys Bay Traditional Cheese',
       'Akaroa New Zealand'
+    ],
+    points: [
+      { name: 'フェアリー', lat: -44.1010, lng: 170.8290 },
+      { name: "Barker's（ジェラルディン）", lat: -44.0928, lng: 171.2452 },
+      { name: 'Shamarra アルパカ牧場', lat: -43.8165, lng: 172.9006 },
+      { name: 'Barrys Bay チーズ工場', lat: -43.7662, lng: 172.9125 },
+      { name: 'アカロア中心部', lat: -43.8035, lng: 172.9685 }
+    ],
+    path: [
+      [-44.1010, 170.8290],
+      [-44.0928, 171.2452], // Geraldine
+      [-43.9040, 171.7500], // Ashburton
+      [-43.7550, 172.0230], // Rakaia
+      [-43.6400, 172.4850], // Lincoln
+      [-43.7700, 172.7890], // Little River
+      [-43.7490, 172.8720], // Hilltop
+      [-43.8165, 172.9006], // Shamarra
+      [-43.7662, 172.9125], // Barrys Bay
+      [-43.8035, 172.9685]  // Akaroa
+    ],
+    legs: [
+      { from: '① フェアリー（09:00発）', to: "② Barker's（ジェラルディン）", duration: '約35分', distance: '43 km', note: 'ジャム試食＆ブランチ休憩' },
+      { from: '② ジェラルディン', to: '③ Shamarra アルパカ（12:50集合）', duration: '約2時間35分', distance: '192 km', note: '10:45頃出発で余裕到着！' },
+      { from: '③ Shamarra アルパカ', to: '④ Barrys Bay チーズ工場', duration: '約12分', distance: '9 km', note: '火曜はチーズ製造日！' },
+      { from: '④ Barrys Bay', to: '⑤ アカロア（2連泊）', duration: '約12分', distance: '11 km' }
     ]
   },
   14: {
-    label: 'アカロア ⇄ Fishermans Bay Garden 往復',
+    mode: 'car',
+    modeLabel: '🚗 今日のドライブ（庭園往復）',
+    totalTime: '往復 約40分',
+    totalKm: '約26 km',
+    label: 'アカロア中心部 ⇄ Fishermans Bay Garden 往復',
     stops: [
       'Akaroa New Zealand',
       'Fishermans Bay Garden Akaroa',
       'Akaroa New Zealand'
+    ],
+    points: [
+      { name: 'アカロア中心部・イルカ桟橋', lat: -43.8058, lng: 172.9680 },
+      { name: 'Fishermans Bay Garden', lat: -43.8355, lng: 173.0638 }
+    ],
+    legs: [
+      { from: '① アカロア中心部', to: '② Fishermans Bay Garden（14:00）', duration: '約20分', distance: '13 km', note: '絶景の峠＆海沿いワインディング（現金50 NZD必須！）' },
+      { from: '② Fishermans Bay Garden', to: '① アカロア中心部（お土産巡り）', duration: '約20分', distance: '13 km', note: '15:50街着→17:00閉店前にお土産コンプリート！' }
     ]
   },
   15: {
-    label: 'アカロア → 空港手前給油 → レンタカー返却',
+    mode: 'car',
+    modeLabel: '🚗 帰国日ドライブ（空港へ）',
+    totalTime: '計 約1時間35分',
+    totalKm: '約88 km',
+    label: 'アカロア → 空港手前給油 → クライストチャーチ空港返却',
     stops: [
       'Akaroa New Zealand',
       'Z Sawyers Arms Road Christchurch',
       'Christchurch Airport Rental Car Return'
+    ],
+    points: [
+      { name: 'アカロア中心部', lat: -43.8035, lng: 172.9685 },
+      { name: 'Z Sawyers Arms（給油）', lat: -43.4810, lng: 172.5675 },
+      { name: 'CHC空港 レンタカー返却', lat: -43.4894, lng: 172.5322 }
+    ],
+    path: [
+      [-43.8035, 172.9685],
+      [-43.7662, 172.9125], // Barrys Bay
+      [-43.7700, 172.7890], // Little River
+      [-43.6580, 172.5560], // Tai Tapu
+      [-43.4810, 172.5675], // Z Sawyers Arms
+      [-43.4894, 172.5322]  // CHC Airport
+    ],
+    legs: [
+      { from: '① アカロア（07:30目標発）', to: '② Z Sawyers Arms（満タン給油）', duration: '約1時間25分', distance: '83 km', note: 'バンクス半島の峠道はカーブ多めなので早め出発が安心' },
+      { from: '② ガソリンスタンド', to: '③ CHC空港 レンタカー返却（09:30頃）', duration: '約7分', distance: '4.5 km', note: '12:05 成田直行便へ余裕チェックイン✈️' }
     ]
   }
 };
@@ -130,7 +451,12 @@ const DAILY_DRIVE_ROUTES = {
 export const TRIP_DAYS = [...DAYS_PART_1, ...DAYS_PART_2].map((d) => {
   const route = DAILY_DRIVE_ROUTES[d.day];
   return route
-    ? { ...d, driveRouteUrl: gmRoute(route.stops), driveRouteLabel: route.label }
+    ? {
+        ...d,
+        driveRouteUrl: gmRoute(route.stops),
+        driveRouteLabel: route.label,
+        driveRouteDetail: route
+      }
     : d;
 });
 
