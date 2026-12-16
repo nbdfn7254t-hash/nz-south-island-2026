@@ -1,0 +1,1288 @@
+import { FAMILY_MEMBERS, getMember, renderPenguinSVG } from './penguins.js';
+import { TRIP_DAYS, TRIP_SUMMARY } from './data-trip.js';
+import {
+  ROUTE_HUBS,
+  AREA_SIDENOTES,
+  TRIP_MISSIONS,
+  SURVIVAL_DICTIONARY,
+  ONE_LANE_BRIDGE_SVG,
+  gm,
+  gmNav
+} from './data-extras.js';
+import { FamilyVoteStore } from './voting.js';
+import { decryptParentVault } from './parent-vault.js';
+
+const store = new FamilyVoteStore();
+
+const state = {
+  tab: 'overview',      // 'overview' | 'days' | 'votes' | 'missions' | 'survival'
+  day: 1,               // 1..15
+  selectedHubId: 'chc', // ROUTE_HUBS id
+  parentData: null,     // decrypted object (in memory only!)
+  parentTab: 'horse'    // 'horse' | 'bookings' | 'todos'
+};
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatBold(str) {
+  return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+// Convert any Google Maps search URL into a direct driving-navigation URL for Apple CarPlay / Google Maps app
+function toCarPlayNavUrl(mapUrl) {
+  if (!mapUrl) return '';
+  try {
+    const u = new URL(mapUrl);
+    const q = u.searchParams.get('query') || u.searchParams.get('destination');
+    if (q) return gmNav(q);
+  } catch {
+    // fallback
+  }
+  return mapUrl;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+}
+
+/* ---------- Header & Navigation ---------- */
+function updateHeaderPenguin() {
+  const m = getMember(store.activeMember);
+  const avatarEl = document.getElementById('header-penguin-avatar');
+  const nameEl = document.getElementById('header-penguin-name');
+  if (avatarEl) avatarEl.innerHTML = renderPenguinSVG(m.id, 32);
+  if (nameEl) nameEl.textContent = m.shortName;
+}
+
+function updateNavActive() {
+  document.querySelectorAll('[data-tab]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.tab === state.tab);
+  });
+}
+
+function navigateTo(tab, day = null, scrollTop = true) {
+  state.tab = tab;
+  if (day !== null) {
+    const n = Number(day);
+    if (n >= 1 && n <= TRIP_DAYS.length) state.day = n;
+  }
+  const nextHash = tab === 'days' ? `#day-${state.day}` : `#${tab}`;
+  if (window.location.hash !== nextHash) {
+    history.replaceState(null, '', nextHash);
+  }
+  renderApp();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- Interactive South Island SVG Map ---------- */
+function renderSouthIslandMapSVG() {
+  // Stylized, geographic-inspired South Island outline & Southern Alps
+  const routePoints = ROUTE_HUBS.map(h => `${h.x * 3.6},${h.y * 4.4}`).join(' ');
+  // Return leg Akaroa -> CHC
+  const ch = ROUTE_HUBS[0];
+  const ak = ROUTE_HUBS[ROUTE_HUBS.length - 1];
+
+  return `
+    <svg class="nz-map-svg" viewBox="0 0 380 440" role="img" aria-label="ニュージーランド南島ロードトリップ・インタラクティブマップ">
+      <defs>
+        <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D7E7D8"/>
+          <stop offset="55%" stop-color="#C7DEC9"/>
+          <stop offset="100%" stop-color="#B8D4BC"/>
+        </linearGradient>
+        <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#143228" flood-opacity="0.28"/>
+        </filter>
+      </defs>
+
+      <!-- Ocean Compass & Labels -->
+      <text x="26" y="72" font-size="10" font-weight="700" fill="#5D8C93" letter-spacing="1.5">TASMAN SEA</text>
+      <text x="234" y="408" font-size="10" font-weight="700" fill="#5D8C93" letter-spacing="1.5">PACIFIC OCEAN</text>
+
+      <!-- South Island Silhouette -->
+      <path d="M235 42
+               L264 56 L284 78 L280 112 L262 152 L254 190
+               L278 214 L274 234 L244 238 L224 276 L210 318
+               L198 356 L166 382 L124 394 L80 390 L46 372
+               L34 342 L48 308 L76 266 L108 228 L142 184
+               L170 138 L194 94 L212 56 Z"
+            fill="url(#landGrad)" stroke="#88B092" stroke-width="2.2" stroke-linejoin="round"/>
+
+      <!-- Stewart Island hint -->
+      <path d="M96 404 L118 408 L112 426 L92 420 Z" fill="#C2DAC5" stroke="#88B092" stroke-width="1.5"/>
+
+      <!-- Southern Alps Ridge -->
+      <path d="M198 112 L182 146 L162 186 L138 226 L112 264 L82 304 L62 338"
+            fill="none" stroke="#F7F5F0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8" opacity="0.85"/>
+      <text x="120" y="176" transform="rotate(-53 120 176)" font-size="8.8" font-weight="700" fill="#466F56" letter-spacing="1.1">SOUTHERN ALPS</text>
+
+      <!-- Route Line (Clockwise South -> West -> Alpine -> Akaroa) -->
+      <polyline points="${routePoints}" fill="none" stroke="#0B6E75" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="${ak.x * 3.6}" y1="${ak.y * 4.4}" x2="${ch.x * 3.6}" y2="${ch.y * 4.4}" stroke="#C85A32" stroke-width="2.6" stroke-dasharray="3 4"/>
+
+      <!-- Interactive Hub Pins (carefully positioned to eliminate all label overlap) -->
+      ${ROUTE_HUBS.map((hub) => {
+        const cx = hub.x * 3.6;
+        const cy = hub.y * 4.4;
+        const active = hub.id === state.selectedHubId;
+        const labelPos = {
+          chc:       { x: cx + 12, y: cy - 16, anchor: 'start', text: 'クライストチャーチ' },
+          dud:       { x: cx + 16, y: cy + 4,  anchor: 'start', text: 'ダニーデン' },
+          teanau:    { x: cx + 15, y: cy + 20, anchor: 'start', text: 'テアナウ' },
+          arrowtown: { x: cx - 15, y: cy - 6,  anchor: 'end',   text: 'アロータウン/QT' },
+          mackenzie: { x: cx - 15, y: cy - 8,  anchor: 'end',   text: 'アオラキ＆テカポ' },
+          akaroa:    { x: cx + 15, y: cy + 16, anchor: 'start', text: 'アカロア' }
+        }[hub.id] || { x: cx + 14, y: cy + 4, anchor: 'start', text: hub.name };
+        return `
+          <g class="map-pin-group" data-select-hub="${hub.id}" tabindex="0" role="button" aria-label="${hub.name}（${hub.dates}）">
+            ${active ? `<circle cx="${cx}" cy="${cy}" r="18" fill="${hub.color}" opacity="0.22"/>` : ''}
+            <circle class="map-pin-circle" cx="${cx}" cy="${cy}" r="${active ? 12.5 : 10}" fill="${hub.color}" stroke="#FFFFFF" stroke-width="2.5" filter="url(#pinShadow)"/>
+            <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif">${hub.order}</text>
+            <text x="${labelPos.x}" y="${labelPos.y}" text-anchor="${labelPos.anchor}" font-size="${active ? 11.5 : 10.5}" font-weight="700" fill="${active ? '#183A2C' : '#31493E'}" stroke="#E2F0F1" stroke-width="3" paint-order="stroke">${labelPos.text}</text>
+          </g>
+        `;
+      }).join('')}
+    </svg>
+  `;
+}
+
+/* ---------- View 1: Overview & Interactive Map ---------- */
+function renderOverview() {
+  const hub = ROUTE_HUBS.find(h => h.id === state.selectedHubId) || ROUTE_HUBS[0];
+
+  return `
+    <section class="hero-banner">
+      <img src="assets/hero-alpine.jpg" alt="プカキ湖と雪を頂いたアオラキ・マウントクック、岸辺のルピナス" class="hero-img" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-kicker">${TRIP_SUMMARY.subtitle} · ${TRIP_SUMMARY.dates}</p>
+        <h1 class="hero-title">${TRIP_SUMMARY.title}</h1>
+        <p class="hero-lead">南極の風から始まり、モエラキ奇岩、世界遺産ミルフォード、苔の森、満開ラベンダー、氷河ハイク、そして新月前の満天の天の川まで——家族5人で巡る15日間のしおり。</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-label">日程</span>
+            <span class="hero-stat-value">${TRIP_SUMMARY.nights}</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">総走行距離</span>
+            <span class="hero-stat-value">${TRIP_SUMMARY.totalKm}</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">滞在拠点</span>
+            <span class="hero-stat-value">${TRIP_SUMMARY.areas} エリア</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">星空コンディション</span>
+            <span class="hero-stat-value">1/3–4 月明かり 10–17%</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-light" data-go-day="1">📅 Day 1 から見る</button>
+          <button type="button" class="btn btn-ghost-white" data-tab="votes">🗳️ みんなの投票まとめ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family Penguin Profile Bar -->
+    <section class="section-block" style="margin-top: 20px;">
+      <div class="family-strip">
+        <div class="family-strip-head">
+          <h2 class="family-strip-title">🐧 あなたのペンギンを選んでね（タップで切替）</h2>
+          <span class="family-strip-hint">選んだアイコンで空き枠やグルメに投票できます</span>
+        </div>
+        <div class="family-avatars-row">
+          ${FAMILY_MEMBERS.map((m) => `
+            <button type="button" class="family-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">
+              ${renderPenguinSVG(m.id, 52)}
+              <span class="family-chip-name">${m.shortName}</span>
+              <span class="family-chip-sub">${m.badgeEmoji}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Route Map -->
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">INTERACTIVE ROUTE MAP</p>
+          <h2 class="section-title">南島グルッと1周ルートマップ</h2>
+          <p class="section-sub">地図上の番号ピンをタップすると、各エリアの見どころ＆該当日のしおりへジャンプできます。</p>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-canvas-card">
+          ${renderSouthIslandMapSVG()}
+          <p class="map-legend">① CHC → ② ダニーデン → ③ テアナウ → ④ アロータウン → ⑤ アオラキ/テカポ → ⑥ アカロア → CHC</p>
+        </div>
+
+        <div class="map-detail-card">
+          <div>
+            <div class="hub-tabs-mini">
+              ${ROUTE_HUBS.map(h => `
+                <button type="button" class="hub-mini-btn ${h.id === hub.id ? 'is-active' : ''}" data-select-hub="${h.id}">
+                  ${h.order}. ${h.name}
+                </button>
+              `).join('')}
+            </div>
+
+            <div style="margin-top: 16px;">
+              <div class="hub-title-row">
+                <h3 class="hub-title">${hub.order}. ${hub.name}</h3>
+                <span class="hub-dates">${hub.dates}</span>
+              </div>
+              <p class="hub-tagline">${hub.tagline}</p>
+              <ul class="hub-highlights">
+                ${hub.highlights.map(hl => `<li>✦ ${hl}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <p class="hub-drive">🚗 ${hub.driveToNext}</p>
+            <div class="hub-day-buttons">
+              ${hub.days.map(dNum => {
+                const dObj = TRIP_DAYS[dNum - 1];
+                return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">Day ${dNum}（${dObj.dateShort}）を開く →</button>`;
+              }).join('')}
+              <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 エリアを地図で見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-Day Overview List -->
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">15-DAY MASTER SCHEDULE</p>
+          <h2 class="section-title">全15日間の全体スケジュール</h2>
+          <p class="section-sub">気になる日をタップすると、詳しいタイムライン・地図リンク・投票・服装メモが開きます。</p>
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+        ${TRIP_DAYS.map((d) => {
+          const voteCount = (d.voteGroups || []).reduce((acc, g) => acc + g.options.length, 0);
+          return `
+            <button type="button" class="schedule-card" data-go-day="${d.day}">
+              <div class="schedule-day-badge">
+                <span class="schedule-day-num">DAY ${d.day}</span>
+                <span class="schedule-day-date">${d.dateShort}</span>
+              </div>
+              <div style="min-width:0;">
+                <div class="schedule-meta-row">
+                  <span class="area-tag">${d.areaShort}</span>
+                  ${voteCount > 0 ? `<span class="vote-pending-tag">🗳️ 投票枠 ${d.voteGroups.length}件</span>` : ''}
+                </div>
+                <p class="schedule-card-title">${escapeHtml(d.title)}</p>
+                <p class="schedule-card-sub">🚗 ${escapeHtml(d.driveInfo)}</p>
+              </div>
+              <span class="schedule-arrow" aria-hidden="true">›</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <!-- Stargazing Feature Banner -->
+    <section class="section-block">
+      <div class="starlight-banner">
+        <img src="assets/tekapo-stars.jpg" alt="アオラキ・マッケンジー星空保護区の満天の天の川" />
+        <div class="starlight-overlay"></div>
+        <div class="starlight-content">
+          <p class="hero-kicker" style="margin-bottom:2px;">AORAKI MACKENZIE DARK SKY RESERVE</p>
+          <h3>1/3・1/4は月明かり10〜17%！奇跡の「自力・天の川」ナイト</h3>
+          <p>ツアーに入らなくても、暗い夜道を運転しなくても、フェアリーの宿の裏庭が世界最高峰の星空特等席！22:15頃になったらライトダウンを着て外へ出よう。</p>
+          <button type="button" class="btn btn-light btn-sm" data-go-day="11">🌌 Day 11・12 の星空ガイドを見る</button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- Helper: Vote Groups Renderer ---------- */
+function renderVoteGroup(group) {
+  const activeM = getMember(store.activeMember);
+  return `
+    <div class="vote-group-card">
+      <div class="vote-group-head">
+        <h3 class="vote-group-title">🗳️ ${escapeHtml(group.title)}</h3>
+        <span class="vote-active-who">
+          ${renderPenguinSVG(activeM.id, 22)}
+          <span>${activeM.shortName}として投票</span>
+        </span>
+      </div>
+      ${group.note ? `<p class="vote-group-note">${escapeHtml(group.note)}</p>` : ''}
+
+      <div class="vote-options-list">
+        ${group.options.map((opt) => {
+          const isVoted = store.hasVoted(opt.id);
+          const voters = store.getVoters(opt.id);
+          const myComment = store.getComment(opt.id);
+          const allComments = store.getAllComments(opt.id);
+
+          return `
+            <div class="vote-option ${isVoted ? 'is-voted' : ''}">
+              <div class="vote-option-top">
+                <div class="vote-option-info">
+                  ${opt.tag ? `<span class="vote-option-tag">${escapeHtml(opt.tag)}</span>` : ''}
+                  <h4 class="vote-option-name">${escapeHtml(opt.name)}</h4>
+                  <p class="vote-option-desc">${escapeHtml(opt.desc)}</p>
+                  <div class="map-links-row">
+                    ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                    ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
+                    ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>` : ''}
+                    ${(opt.links || []).map(lk => `<a class="map-chip" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                  </div>
+                </div>
+
+                <button type="button" class="vote-btn ${isVoted ? 'is-active' : ''}" data-toggle-vote="${opt.id}">
+                  <span>${isVoted ? '👍 行きたい！' : '👍 行きたい'}</span>
+                </button>
+              </div>
+
+              <div class="vote-tally-bar">
+                <div class="voter-badges">
+                  ${voters.length
+                    ? voters.map((vid) => {
+                        const vm = getMember(vid);
+                        return `<span class="voter-pill">${renderPenguinSVG(vid, 20)}<span>${vm.shortName}</span></span>`;
+                      }).join('')
+                    : `<span class="voter-empty">まだ投票なし（最初の1票をどうぞ！）</span>`
+                  }
+                </div>
+                <span class="vote-count-label">${voters.length} / 5 票</span>
+              </div>
+
+              <div class="vote-comment-row">
+                <input
+                  type="text"
+                  class="vote-comment-input"
+                  data-comment-input="${opt.id}"
+                  value="${escapeHtml(myComment)}"
+                  placeholder="${activeM.shortName}の一言コメント（例：これ絶対食べたい！）"
+                  maxlength="120"
+                />
+                <button type="button" class="btn btn-outline btn-sm" data-save-comment="${opt.id}">💬 保存</button>
+              </div>
+
+              ${allComments.length ? `
+                <div class="vote-comments-list">
+                  ${allComments.map((c) => {
+                    const cm = getMember(c.memberId);
+                    return `
+                      <div class="vote-comment-bubble">
+                        ${renderPenguinSVG(c.memberId, 22)}
+                        <span><strong>${cm.shortName}：</strong>${escapeHtml(c.text)}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- View 2: Day Detail ---------- */
+function renderDayDetail() {
+  const day = TRIP_DAYS[state.day - 1] || TRIP_DAYS[0];
+  const side = AREA_SIDENOTES[day.areaId] || AREA_SIDENOTES.chc;
+  const prevDay = day.day > 1 ? day.day - 1 : null;
+  const nextDay = day.day < TRIP_DAYS.length ? day.day + 1 : null;
+
+  return `
+    <!-- Sticky Day Strip -->
+    <div class="day-switcher-wrap">
+      <div class="day-strip" id="day-strip">
+        ${TRIP_DAYS.map((d) => `
+          <button type="button" class="day-pill ${d.day === day.day ? 'is-active' : ''}" data-go-day="${d.day}" id="day-pill-${d.day}">
+            <span class="day-pill-num">DAY ${d.day}</span>
+            <span class="day-pill-date">${d.dateShort}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Day Header Card -->
+    <section class="day-hero-card">
+      <div class="day-hero-top">
+        <div class="day-badges">
+          <span class="day-num-tag">DAY ${day.day}</span>
+          <span class="day-date-label">${day.date}</span>
+          <span class="day-special-badge">${day.badge}</span>
+        </div>
+        <div class="day-nav-arrows">
+          ${prevDay ? `<button type="button" class="btn btn-outline btn-sm" data-go-day="${prevDay}">← Day ${prevDay}</button>` : ''}
+          ${nextDay ? `<button type="button" class="btn btn-primary btn-sm" data-go-day="${nextDay}">Day ${nextDay} →</button>` : ''}
+        </div>
+      </div>
+
+      <h1 class="day-title">${escapeHtml(day.title)}</h1>
+      <div class="day-highlight-box">✨ <strong>今日のハイライト：</strong>${escapeHtml(day.highlight)}</div>
+
+      <div class="day-meta-grid">
+        <div class="day-meta-item">
+          <span>🚗</span>
+          <div><strong>移動・距離：</strong>${escapeHtml(day.driveInfo)}</div>
+        </div>
+        <div class="day-meta-item">
+          <span>🏡</span>
+          <div>
+            <strong>宿泊エリア：</strong>
+            <a href="${toCarPlayNavUrl(day.stayMapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 🧭</a>
+            <span style="font-size:11.5px; color:var(--ink-muted);">（※宿の正確な番地ナビは🔐親モード内）</span>
+          </div>
+        </div>
+      </div>
+
+      ${day.driveRouteUrl ? `
+        <div class="carplay-route-bar">
+          <div class="carplay-route-text">
+            <strong>📱 Apple CarPlay / Googleマップ 1タップ経路</strong>
+            <span>${escapeHtml(day.driveRouteLabel)}</span>
+          </div>
+          <a class="btn btn-primary btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 今日の全ルートを開く</a>
+        </div>
+      ` : ''}
+    </section>
+
+    <div class="day-layout">
+      <!-- Left Main Column -->
+      <div class="day-main-col">
+        <!-- Timeline Card -->
+        <section class="card">
+          <h2 class="card-title">🕒 タイムライン（🧭でCarPlay車ナビ／📍で場所詳細）</h2>
+          <div class="timeline-list">
+            ${day.timeline.map((item) => {
+              const badgeHtml = item.type === 'booked'
+                ? '<span class="timeline-badge badge-booked">予約済</span>'
+                : item.type === 'important'
+                ? '<span class="timeline-badge badge-important">重要・必須</span>'
+                : item.type === 'vote'
+                ? '<span class="timeline-badge badge-vote">家族投票</span>'
+                : '';
+
+              return `
+                <article class="timeline-item type-${item.type}">
+                  <div class="timeline-rail">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-line"></span>
+                  </div>
+                  <div class="timeline-body">
+                    <div class="timeline-time-row">
+                      <span class="timeline-time">${escapeHtml(item.time)}</span>
+                      ${badgeHtml}
+                    </div>
+                    <h3 class="timeline-heading">
+                      ${item.mapUrl
+                        ? `<a href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+                        : escapeHtml(item.title)
+                      }
+                    </h3>
+                    <p class="timeline-desc">${escapeHtml(item.desc)}</p>
+                    <div class="map-links-row">
+                      ${item.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                      ${item.mapUrl ? `<a class="map-chip" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
+                      ${item.webUrl ? `<a class="map-chip map-chip-web" href="${item.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>` : ''}
+                      ${(item.links || []).map(lk => `<a class="map-chip" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Day 9 Special: QT Bus Timetable & Car Alt -->
+        ${day.transportGuide ? `
+          <section class="card">
+            <h2 class="card-title">${escapeHtml(day.transportGuide.title)}</h2>
+            <div class="guide-grid">
+              <div class="guide-box">
+                <h4>${escapeHtml(day.transportGuide.bus.label)}</h4>
+                <p><strong>運賃：</strong>${escapeHtml(day.transportGuide.bus.fare)}</p>
+                <p><strong>ダイヤ：</strong>${escapeHtml(day.transportGuide.bus.scheduleNote)}</p>
+                <div class="map-links-row" style="margin-bottom:10px;">
+                  <a class="map-chip" href="${day.transportGuide.bus.boardMapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(day.transportGuide.bus.boardStop)}</a>
+                  <a class="map-chip" href="${day.transportGuide.bus.dropMapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(day.transportGuide.bus.dropStop)}</a>
+                </div>
+                <p style="margin-bottom:4px;"><strong>往路（アロータウン発）：</strong></p>
+                <div class="timetable-pills">
+                  ${day.transportGuide.bus.outboundTimes.map(t => `<span class="time-pill">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <p style="margin-bottom:4px;"><strong>復路（${escapeHtml(day.transportGuide.bus.returnStop)}）：</strong></p>
+                <div class="timetable-pills">
+                  ${day.transportGuide.bus.returnTimes.map(t => `<span class="time-pill">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="guide-box">
+                <h4>🚗 ${escapeHtml(day.transportGuide.carAlt.label)}</h4>
+                <p><strong>メリット：</strong>${escapeHtml(day.transportGuide.carAlt.pros)}</p>
+                <p><strong>注意点：</strong>${escapeHtml(day.transportGuide.carAlt.cons)}</p>
+                <div class="map-links-row">
+                  ${day.transportGuide.carAlt.links.map(lk => `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Day 9 & Day 14 Special: Shopping Route -->
+        ${day.shoppingRoute ? `
+          <section class="card">
+            <h2 class="card-title">${escapeHtml(day.shoppingRoute.title)}</h2>
+            <p class="timeline-desc" style="background:var(--gold-soft); padding:10px 12px; border-radius:10px; color:var(--forest);">${escapeHtml(day.shoppingRoute.hoursNote)}</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+              ${day.shoppingRoute.stops.map(s => `
+                <div class="guide-box">
+                  <h4>${escapeHtml(s.step)}</h4>
+                  <p>${escapeHtml(s.desc)}</p>
+                  <div class="map-links-row">
+                    ${s.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(s.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 エリアへナビ</a>` : ''}
+                    ${(s.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Day 11 Special: Aoraki 6-Trail Comparison -->
+        ${day.aorakiTrails ? `
+          <section class="card">
+            <h2 class="card-title">🥾 アオラキ 6大ハイキングコース比較（混雑＆天気で選べる！）</h2>
+            <p class="timeline-desc">Hooker Valley が混雑していても安心！氷河ビュー・穴場絶景・強風時の森コースまで6つの選択肢を完全比較。</p>
+            <div class="trail-cards">
+              ${day.aorakiTrails.map(tr => `
+                <div class="trail-card">
+                  <div class="trail-card-head">
+                    <span class="trail-name">${escapeHtml(tr.name)}</span>
+                  </div>
+                  <div class="trail-meta">
+                    <span>⏱️ ${escapeHtml(tr.time)}</span>
+                    <span>⛰️ ${escapeHtml(tr.level)}</span>
+                    <span>👥 混雑：${escapeHtml(tr.crowd)}</span>
+                    <span>🅿️ ${escapeHtml(tr.parking)}</span>
+                  </div>
+                  <p class="trail-desc">${escapeHtml(tr.desc)}</p>
+                  <div class="map-links-row">
+                    <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(tr.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 登山口へナビ</a>
+                    <a class="map-chip" href="${tr.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Day Voting Groups -->
+        ${(day.voteGroups || []).map(g => renderVoteGroup(g)).join('')}
+
+        <!-- Culture & History Column -->
+        ${day.cultureColumn ? `
+          <section class="culture-card">
+            <p class="culture-kicker">CULTURE &amp; STORY COLUMN</p>
+            <h2 class="culture-title">📖 読んで面白い豆知識：${escapeHtml(day.cultureColumn.title)}</h2>
+            <p class="culture-body">${escapeHtml(day.cultureColumn.body)}</p>
+          </section>
+        ` : ''}
+      </div>
+
+      <!-- Right Sidebar Column (Prep Checklist + Area Side Notes) -->
+      <aside class="day-side-col">
+        <!-- Next Day Prep Checklist -->
+        <section class="card">
+          <h2 class="card-title">✅ 次の日の準備チェック</h2>
+          <ul class="prep-list">
+            ${(day.nextDayPrep || []).map(p => {
+              const checked = Boolean(store.prepChecks[p.id]);
+              return `
+                <li>
+                  <label class="prep-item ${checked ? 'is-done' : ''}">
+                    <input type="checkbox" class="prep-checkbox" data-toggle-prep="${p.id}" ${checked ? 'checked' : ''} />
+                    <span>${escapeHtml(p.text)}</span>
+                  </label>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </section>
+
+        <!-- Area Side Notes -->
+        <section class="card">
+          <h2 class="card-title">📌 サイドノート：${escapeHtml(side.areaName)}</h2>
+
+          <div class="sidenote-section">
+            <h3 class="sidenote-subtitle">☀️ 天気・気温の目安＆おすすめ服装</h3>
+            <p style="margin:0 0 6px; font-weight:700; font-size:13.5px; color:var(--forest);">${escapeHtml(side.weather)}</p>
+            <p style="margin:0 0 8px; font-size:12.8px; color:var(--ink-secondary);">${escapeHtml(side.weatherNote)}</p>
+            <ul class="sidenote-list">
+              ${side.clothing.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="sidenote-section">
+            <h3 class="sidenote-subtitle">🛒 最寄りスーパー＆営業時間</h3>
+            ${side.supermarkets.map(sp => `
+              <div class="super-card">
+                <strong>${escapeHtml(sp.name)}</strong>
+                <div>🕒 ${escapeHtml(sp.hours)}</div>
+                <div style="color:var(--ink-secondary); margin:3px 0 6px;">${escapeHtml(sp.note)}</div>
+                <div class="map-links-row">
+                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(sp.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+                  <a class="map-chip" href="${sp.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="sidenote-section">
+            <h3 class="sidenote-subtitle">☔ 雨・強風時の代替プラン</h3>
+            ${side.rainyBackups.map(rb => `
+              <div class="super-card">
+                <strong>${escapeHtml(rb.name)}</strong>
+                <div style="color:var(--ink-secondary); margin:2px 0 6px;">${escapeHtml(rb.note)}</div>
+                <div class="map-links-row">
+                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(rb.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+                  <a class="map-chip" href="${rb.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </aside>
+    </div>
+  `;
+}
+
+/* ---------- View 3: Family Votes Summary & Cloud Sync ---------- */
+function renderVotesSummary() {
+  const apiUrl = store.getApiUrl();
+  const activeM = getMember(store.activeMember);
+
+  // Count total options & per-member votes
+  const allGroups = [];
+  let totalOptions = 0;
+  for (const day of TRIP_DAYS) {
+    for (const g of (day.voteGroups || [])) {
+      allGroups.push({ day, group: g });
+      totalOptions += g.options.length;
+    }
+  }
+
+  const syncLabel = !apiUrl
+    ? '💾 この端末に保存中（LINEコピーまたはスプレッドシート連携で全員共有OK）'
+    : store.syncStatus === 'syncing'
+    ? '🔄 Googleスプレッドシートと同期中…'
+    : store.syncStatus === 'synced'
+    ? `☁️ リアルタイム同期中（最終：${store.lastSyncAt ? store.lastSyncAt.toLocaleTimeString('ja-JP') : '完了'}）`
+    : '⚠️ 同期エラー（URLとデプロイ権限「全員」を確認）';
+
+  return `
+    <section class="section-block" style="margin-top: 20px;">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">FAMILY VOTING BOARD</p>
+          <h1 class="section-title">🗳️ みんなの希望・投票まとめ</h1>
+          <p class="section-sub">空き枠アクティビティとランチ・ディナー候補（全${allGroups.length}グループ / ${totalOptions}候補）の人気ランキングを一望できます。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="copy-line-votes-btn">📋 ${activeM.shortName}の投票をLINE用にコピー</button>
+      </div>
+
+      <!-- Member Progress Strip -->
+      <div class="family-strip" style="margin-bottom: 18px;">
+        <div class="family-strip-head">
+          <h2 class="family-strip-title">🐧 家族の投票状況（タップで自分のペンギン切替）</h2>
+          <span class="family-strip-hint">複数選択OK！気になるものは全部「👍」しよう</span>
+        </div>
+        <div class="family-avatars-row">
+          ${FAMILY_MEMBERS.map((m) => {
+            let count = 0;
+            for (const { group } of allGroups) {
+              for (const opt of group.options) {
+                if (store.hasVoted(opt.id, m.id)) count++;
+              }
+            }
+            return `
+              <button type="button" class="family-chip ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member="${m.id}">
+                ${renderPenguinSVG(m.id, 46)}
+                <span class="family-chip-name">${m.shortName}</span>
+                <span class="area-tag" style="font-size:10.5px;">${count} 票</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Google Sheets Sync Panel -->
+      <div class="sync-panel">
+        <div class="sync-status-row">
+          <span class="sync-badge ${store.syncStatus === 'synced' ? 'is-synced' : ''}">${syncLabel}</span>
+          ${apiUrl ? `<button type="button" class="btn btn-outline btn-sm" id="sync-now-btn">🔄 今すぐ最新を取得</button>` : ''}
+        </div>
+        <details>
+          <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--primary);">⚙️ Googleスプレッドシートで家族5人のスマホをリアルタイム同期する設定（無料・3分）</summary>
+          <p style="font-size:12.8px; color:var(--ink-secondary); margin:8px 0;">
+            リポジトリの <code>google-apps-script/Code.gs</code> を Googleスプレッドシートの Apps Script に貼ってウェブアプリ公開し、発行されたURLを下に貼るだけで全員の票が自動集計されます！
+          </p>
+          <div class="sync-input-row">
+            <input type="url" id="vote-api-url-input" class="text-input" value="${escapeHtml(apiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="btn btn-primary btn-sm" id="save-api-url-btn">保存して同期</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Ranked Summary per Group -->
+      ${allGroups.map(({ day, group }) => {
+        const sorted = [...group.options].sort((a, b) => store.getVoters(b.id).length - store.getVoters(a.id).length);
+        const topVotes = store.getVoters(sorted[0].id).length;
+
+        return `
+          <div class="summary-day-block">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <div>
+                <span class="area-tag">Day ${day.day}（${day.dateShort} · ${day.areaShort}）</span>
+                <h3 style="margin:4px 0 0; font-family:var(--font-serif); font-size:17px; color:var(--forest);">${escapeHtml(group.title)}</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-go-day="${day.day}">Day ${day.day} で投票する →</button>
+            </div>
+
+            ${sorted.map((opt) => {
+              const voters = store.getVoters(opt.id);
+              const comments = store.getAllComments(opt.id);
+              const isTop = topVotes > 0 && voters.length === topVotes;
+              return `
+                <div class="summary-rank-row ${isTop ? 'is-top' : ''}">
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-weight:700; font-size:14px; color:var(--ink);">
+                      ${isTop ? '👑 ' : ''}<a href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(opt.name)} 📍</a>
+                    </div>
+                    ${comments.length ? `
+                      <div style="font-size:12px; color:var(--ink-secondary); margin-top:3px;">
+                        ${comments.map(c => `💬${getMember(c.memberId).shortName}「${escapeHtml(c.text)}」`).join(' / ')}
+                      </div>
+                    ` : ''}
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="voter-badges">
+                      ${voters.map(vid => renderPenguinSVG(vid, 24)).join('')}
+                    </div>
+                    <span class="vote-count-label">${voters.length}票</span>
+                    <button type="button" class="btn btn-sm ${store.hasVoted(opt.id) ? 'btn-primary' : 'btn-outline'}" data-toggle-vote="${opt.id}">
+                      ${store.hasVoted(opt.id) ? '👍済' : '👍'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('')}
+    </section>
+  `;
+}
+
+/* ---------- View 4: Trip-Wide Missions & Gourmet Stamp Card ---------- */
+function renderMissions() {
+  const allItems = TRIP_MISSIONS.flatMap(c => c.items);
+  const doneCount = allItems.filter(it => store.stamps[it.id]).length;
+  const pct = Math.round((doneCount / allItems.length) * 100);
+
+  return `
+    <section class="section-block" style="margin-top: 20px;">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">NZ TRIP-WIDE MISSIONS &amp; STAMP CARD</p>
+          <h1 class="section-title">🏅 NZ旅全体ミッション＆グルメスタンプ帳</h1>
+          <p class="section-sub">15日間のどこかで達成したらスタンプを押そう！（ラム肉・アジア料理なしの厳選リスト）</p>
+        </div>
+      </div>
+
+      <div class="stamp-progress-card">
+        <div>
+          <div style="font-size:12px; letter-spacing:0.1em; color:#B4E6E8; font-weight:700;">FAMILY ACHIEVEMENT</div>
+          <div style="font-family:var(--font-serif); font-size:24px; font-weight:700; margin-top:2px;">達成スタンプ：${doneCount} / ${allItems.length}（${pct}%）</div>
+        </div>
+        <div style="min-width:220px; flex:1; max-width:380px;">
+          <div style="font-size:12.5px; color:rgba(255,255,255,0.85);">ホワイトベイト、フェアリーパイ、翡翠、天の川、イルカまで全制覇を目指そう！</div>
+          <div class="stamp-bar-track"><div class="stamp-bar-fill" style="width:${pct}%;"></div></div>
+        </div>
+      </div>
+
+      ${TRIP_MISSIONS.map(cat => `
+        <div style="margin-bottom: 28px;">
+          <h2 class="section-title" style="font-size:20px; margin-bottom:12px;">${escapeHtml(cat.catLabel)}</h2>
+          <div class="mission-grid">
+            ${cat.items.map(it => {
+              const stamped = Boolean(store.stamps[it.id]);
+              return `
+                <article class="mission-card ${stamped ? 'is-stamped' : ''}">
+                  <div>
+                    <div class="mission-head">
+                      <span class="mission-emoji" aria-hidden="true">${it.emoji}</span>
+                      <button type="button" class="stamp-toggle-btn ${stamped ? 'is-stamped' : ''}" data-toggle-stamp="${it.id}">
+                        ${stamped ? '✨ 達成スタンプ済！' : '○ 未達成'}
+                      </button>
+                    </div>
+                    <h3 style="margin:8px 0 5px; font-size:15.5px; color:var(--forest);">${escapeHtml(it.title)}</h3>
+                    <p style="margin:0 0 8px; font-size:13px; color:var(--ink-secondary);">${escapeHtml(it.desc)}</p>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; padding-top:8px; border-top:1px dashed var(--border);">
+                    <span style="font-size:11.5px; color:var(--ink-muted);">📍 ${escapeHtml(it.where)}</span>
+                    <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">地図で見る</a>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+/* ---------- View 5: NZ Survival Mini-Dictionary ---------- */
+function renderSurvival() {
+  return `
+    <section class="section-block" style="margin-top: 20px;">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">NZ ROAD TRIP SURVIVAL GUIDE</p>
+          <h1 class="section-title">🧭 NZサバイバル・ミニ辞典</h1>
+          <p class="section-sub">ドライブ中にパッと見返せる1車線橋ルール、祝日・駐車ルール、楽しく使えるKiwi英語！</p>
+        </div>
+      </div>
+
+      <!-- One-Lane Bridge Visual Diagram -->
+      <section class="card" style="margin-bottom: 22px;">
+        <h2 class="card-title">🌉 NZ名物「1車線橋（One-Lane Bridge）」優先ルール図解</h2>
+        <p class="timeline-desc">南島の田舎道では車1台分の幅しかない橋が何度も登場します。助手席＆後部座席のみんなで看板を見て「大きい矢印＝優先！」「赤が小さい矢印＝待つ！」とコールすると安全で楽しい！</p>
+        ${ONE_LANE_BRIDGE_SVG}
+      </section>
+
+      <!-- Practical Rules -->
+      <section style="margin-bottom: 26px;">
+        <h2 class="section-title" style="font-size:20px; margin-bottom:12px;">🚗 知っておくと安心！旅の実用ルール5選</h2>
+        ${SURVIVAL_DICTIONARY.practicalRules.map(r => `
+          <div class="rule-card">
+            <span class="area-tag" style="margin-bottom:6px; display:inline-block;">${escapeHtml(r.badge)}</span>
+            <h3 style="margin:0 0 6px; font-size:16px; color:var(--forest);">${escapeHtml(r.title)}</h3>
+            <p style="margin:0; font-size:13.8px; color:var(--ink-secondary);">${formatBold(r.body)}</p>
+          </div>
+        `).join('')}
+      </section>
+
+      <!-- Kiwi English -->
+      <section class="card">
+        <h2 class="card-title">💬 使ってみたくなる Kiwi English ミニ辞典</h2>
+        <p class="timeline-desc">ニュージーランド英語は明るくてフレンドリー！カフェやお店でひとつ使ってみよう♪</p>
+        <div class="kiwi-grid">
+          ${SURVIVAL_DICTIONARY.kiwiEnglish.map(k => `
+            <div class="kiwi-card">
+              <div class="kiwi-word">${escapeHtml(k.kiwi)}</div>
+              <div class="kiwi-meaning">${escapeHtml(k.meaning)}</div>
+              <p class="kiwi-ex">${escapeHtml(k.example)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    </section>
+  `;
+}
+
+/* ---------- Modal: Penguin Picker ---------- */
+function renderPenguinModal() {
+  const grid = document.getElementById('penguin-picker-grid');
+  if (!grid) return;
+  grid.innerHTML = FAMILY_MEMBERS.map((m) => `
+    <button type="button" class="penguin-select-card ${m.id === store.activeMember ? 'is-selected' : ''}" data-pick-member-modal="${m.id}">
+      ${renderPenguinSVG(m.id, 60)}
+      <div>
+        <div style="font-weight:800; font-size:15px; color:var(--forest);">${m.name} ${m.badgeEmoji}</div>
+        <div style="font-size:12.5px; color:var(--ink-secondary);">${m.tagline}</div>
+      </div>
+    </button>
+  `).join('');
+}
+
+/* ---------- Modal: Encrypted Parent-Only Vault ---------- */
+function renderParentModal() {
+  const body = document.getElementById('parent-modal-body');
+  if (!body) return;
+
+  if (!state.parentData) {
+    body.innerHTML = `
+      <p class="modal-desc">
+        ここには<strong>確定予約番号・宿泊先の詳細住所・保護者メモ・出発前ToDo</strong>が <strong>AES-256-GCM で暗号化</strong>されて入っています（ソースコード上にも平文はありません）。
+      </p>
+      <form id="parent-unlock-form" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <input type="password" id="parent-pass-input" class="text-input" placeholder="親専用パスコードを入力" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">🔓 復号して開く</button>
+      </form>
+      <div id="parent-unlock-error" class="vault-error"></div>
+    `;
+    return;
+  }
+
+  const d = state.parentData;
+  body.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+      <span class="sync-badge is-synced">🔓 AES-256 復号済み（更新：${escapeHtml(d.updatedAt)}）</span>
+      <button type="button" class="btn btn-outline btn-sm" id="lock-parent-btn">🔒 再ロックして隠す</button>
+    </div>
+
+    <div class="vault-tabs">
+      <button type="button" class="vault-tab-btn ${state.parentTab === 'horse' ? 'is-active' : ''}" data-vault-tab="horse">${escapeHtml(d.secretHorseTrekking.tabLabel || '🔒 非公開メモ')}</button>
+      <button type="button" class="vault-tab-btn ${state.parentTab === 'bookings' ? 'is-active' : ''}" data-vault-tab="bookings">📋 確定予約マスター</button>
+      <button type="button" class="vault-tab-btn ${state.parentTab === 'todos' ? 'is-active' : ''}" data-vault-tab="todos">✅ 親ToDo（${d.todos.filter(t => store.parentTodos[t.id]).length}/${d.todos.length}）</button>
+    </div>
+
+    ${state.parentTab === 'horse' ? `
+      <div class="day-highlight-box" style="margin-bottom:12px;">
+        🤫 <strong>${escapeHtml(d.secretHorseTrekking.date)}</strong><br/>
+        ${escapeHtml(d.secretHorseTrekking.note)}
+      </div>
+      ${d.secretHorseTrekking.options.map(op => `
+        <div class="vault-booking-item">
+          <div style="font-weight:800; font-size:15px; color:var(--forest); margin-bottom:4px;">${escapeHtml(op.name)}</div>
+          <div>🚗 宿から：${escapeHtml(op.driveFromCasaSol)} ／ ⏱️ ${escapeHtml(op.duration)}</div>
+          <div>💰 目安価格：<strong>${escapeHtml(op.estimatedPrice)}</strong></div>
+          <div style="color:var(--accent); font-weight:700; margin:4px 0;">📧 交渉状況：${escapeHtml(op.emailStatus)}</div>
+          <p style="margin:4px 0 8px; color:var(--ink-secondary);">${escapeHtml(op.details)}</p>
+          <div class="map-links-row">
+            <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(op.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
+            <a class="map-chip map-chip-web" href="${op.url}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>
+          </div>
+        </div>
+      `).join('')}
+    ` : ''}
+
+    ${state.parentTab === 'bookings' ? `
+      ${d.bookings.map(cat => `
+        <h3 style="font-family:var(--font-serif); font-size:16px; color:var(--forest); margin:14px 0 8px;">${escapeHtml(cat.category)}</h3>
+        ${cat.items.map(it => {
+          const cleanAddr = it.address && !it.address.includes('成田') ? `${it.address}, New Zealand` : it.address;
+          const navHref = cleanAddr ? gmNav(cleanAddr) : '';
+          const mapHref = cleanAddr ? gm(cleanAddr) : '';
+          return `
+            <div class="vault-booking-item">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                <strong>${escapeHtml(it.date)}｜${escapeHtml(it.name)}</strong>
+                <span class="vault-ref">Ref: ${escapeHtml(it.ref)}</span>
+              </div>
+              <div>🕒 ${escapeHtml(it.time)}</div>
+              <div>📍 ${escapeHtml(it.address)} ／ 💳 ${escapeHtml(it.price)}</div>
+              <div style="color:var(--ink-secondary); margin:3px 0 8px;">📝 ${escapeHtml(it.note)}</div>
+              ${navHref ? `
+                <div class="map-links-row">
+                  <a class="map-chip map-chip-nav" href="${navHref}" target="_blank" rel="noopener noreferrer">🧭 正確な住所へCarPlayナビ</a>
+                  <a class="map-chip" href="${mapHref}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      `).join('')}
+    ` : ''}
+
+    ${state.parentTab === 'todos' ? `
+      <ul class="prep-list">
+        ${d.todos.map(t => {
+          const done = Boolean(store.parentTodos[t.id]);
+          return `
+            <li>
+              <label class="prep-item ${done ? 'is-done' : ''}">
+                <input type="checkbox" class="prep-checkbox" data-toggle-parent-todo="${t.id}" ${done ? 'checked' : ''} />
+                <span>${escapeHtml(t.text)}</span>
+              </label>
+            </li>
+          `;
+        }).join('')}
+      </ul>
+    ` : ''}
+  `;
+}
+
+/* ---------- Master Render ---------- */
+function renderApp() {
+  updateHeaderPenguin();
+  updateNavActive();
+
+  const main = document.getElementById('app-main');
+  if (!main) return;
+
+  if (state.tab === 'overview') {
+    main.innerHTML = renderOverview();
+  } else if (state.tab === 'days') {
+    main.innerHTML = renderDayDetail();
+    // Scroll active day pill into view smoothly
+    const pill = document.getElementById(`day-pill-${state.day}`);
+    if (pill) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  } else if (state.tab === 'votes') {
+    main.innerHTML = renderVotesSummary();
+  } else if (state.tab === 'missions') {
+    main.innerHTML = renderMissions();
+  } else if (state.tab === 'survival') {
+    main.innerHTML = renderSurvival();
+  }
+
+  // Keep open modals synchronized
+  if (!document.getElementById('penguin-modal').hidden) renderPenguinModal();
+  if (!document.getElementById('parent-modal').hidden) renderParentModal();
+}
+
+/* ---------- Event Delegation ---------- */
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  modal.hidden = false;
+  if (id === 'penguin-modal') renderPenguinModal();
+  if (id === 'parent-modal') {
+    renderParentModal();
+    setTimeout(() => document.getElementById('parent-pass-input')?.focus(), 50);
+  }
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.hidden = true;
+}
+
+document.addEventListener('click', async (e) => {
+  const target = e.target;
+
+  // Brand home
+  if (target.closest('#brand-home-btn')) {
+    navigateTo('overview');
+    return;
+  }
+
+  // Main tab buttons
+  const tabBtn = target.closest('[data-tab]');
+  if (tabBtn) {
+    navigateTo(tabBtn.dataset.tab);
+    return;
+  }
+
+  // Jump to specific day
+  const goDayBtn = target.closest('[data-go-day]');
+  if (goDayBtn) {
+    navigateTo('days', Number(goDayBtn.dataset.goDay));
+    return;
+  }
+
+  // Select map hub
+  const hubBtn = target.closest('[data-select-hub]');
+  if (hubBtn) {
+    state.selectedHubId = hubBtn.dataset.selectHub;
+    renderApp();
+    return;
+  }
+
+  // Pick penguin inline
+  const pickInline = target.closest('[data-pick-member]');
+  if (pickInline) {
+    store.setActiveMember(pickInline.dataset.pickMember);
+    const m = getMember(store.activeMember);
+    showToast(`${m.badgeEmoji} ${m.name} に切り替えました！`);
+    return;
+  }
+
+  // Pick penguin from modal
+  const pickModal = target.closest('[data-pick-member-modal]');
+  if (pickModal) {
+    store.setActiveMember(pickModal.dataset.pickMemberModal);
+    closeModal('penguin-modal');
+    const m = getMember(store.activeMember);
+    showToast(`${m.badgeEmoji} ${m.name} で投票します！`);
+    return;
+  }
+
+  // Open modals
+  if (target.closest('#open-penguin-modal')) {
+    openModal('penguin-modal');
+    return;
+  }
+  if (target.closest('#open-parent-modal') || target.closest('#footer-parent-btn')) {
+    openModal('parent-modal');
+    return;
+  }
+
+  // Close modal buttons or backdrop click
+  const closeBtn = target.closest('[data-close-modal]');
+  if (closeBtn) {
+    closeModal(closeBtn.dataset.closeModal);
+    return;
+  }
+  if (target.classList.contains('modal-backdrop')) {
+    target.hidden = true;
+    return;
+  }
+
+  // Toggle vote
+  const voteBtn = target.closest('[data-toggle-vote]');
+  if (voteBtn) {
+    const optId = voteBtn.dataset.toggleVote;
+    await store.toggleVote(optId);
+    const m = getMember(store.activeMember);
+    showToast(store.hasVoted(optId) ? `👍 ${m.shortName}の票を入れました！` : `${m.shortName}の票を取り消しました`);
+    return;
+  }
+
+  // Save comment
+  const commentBtn = target.closest('[data-save-comment]');
+  if (commentBtn) {
+    const optId = commentBtn.dataset.saveComment;
+    const input = document.querySelector(`[data-comment-input="${CSS.escape(optId)}"]`);
+    if (input) {
+      await store.saveComment(optId, input.value);
+      showToast('💬 コメントを保存しました！');
+    }
+    return;
+  }
+
+  // Toggle mission stamp
+  const stampBtn = target.closest('[data-toggle-stamp]');
+  if (stampBtn) {
+    const sid = stampBtn.dataset.toggleStamp;
+    store.toggleStamp(sid);
+    showToast(store.stamps[sid] ? '🏅 スタンプをゲット！' : 'スタンプを解除しました');
+    return;
+  }
+
+  // Copy LINE share text
+  if (target.closest('#copy-line-votes-btn')) {
+    const text = store.generateLineShareText(TRIP_DAYS);
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('📋 LINE用の希望リストをコピーしました！');
+    } catch {
+      window.prompt('下のテキストをコピーしてLINEに貼り付けてね！', text);
+    }
+    return;
+  }
+
+  // Save Apps Script API URL
+  if (target.closest('#save-api-url-btn')) {
+    const inp = document.getElementById('vote-api-url-input');
+    if (inp) {
+      store.setApiUrl(inp.value);
+      const ok = await store.syncFromCloud();
+      showToast(ok ? '☁️ スプレッドシートと同期しました！' : 'URLを保存しました（接続を確認してね）');
+    }
+    return;
+  }
+
+  // Sync now button
+  if (target.closest('#sync-now-btn')) {
+    const ok = await store.syncFromCloud();
+    showToast(ok ? '☁️ みんなの最新投票を読み込みました！' : '⚠️ 同期できませんでした');
+    return;
+  }
+
+  // Parent vault inner tabs
+  const vaultTabBtn = target.closest('[data-vault-tab]');
+  if (vaultTabBtn) {
+    state.parentTab = vaultTabBtn.dataset.vaultTab;
+    renderParentModal();
+    return;
+  }
+
+  // Lock parent vault
+  if (target.closest('#lock-parent-btn')) {
+    state.parentData = null;
+    closeModal('parent-modal');
+    showToast('🔒 親専用モードをロックしました');
+    return;
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const target = e.target;
+  if (target.matches('[data-toggle-prep]')) {
+    store.togglePrep(target.dataset.togglePrep);
+  } else if (target.matches('[data-toggle-parent-todo]')) {
+    store.toggleParentTodo(target.dataset.toggleParentTodo);
+    renderParentModal();
+  }
+});
+
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'parent-unlock-form') {
+    e.preventDefault();
+    const pass = document.getElementById('parent-pass-input')?.value || '';
+    const errEl = document.getElementById('parent-unlock-error');
+    try {
+      const data = await decryptParentVault(pass);
+      state.parentData = data;
+      state.parentTab = 'horse';
+      renderParentModal();
+      showToast('🔓 親専用モードを解除しました');
+    } catch {
+      if (errEl) errEl.textContent = 'パスコードが違います。もう一度確認してください。';
+    }
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal('penguin-modal');
+    closeModal('parent-modal');
+  }
+  if (e.key === 'Enter' && e.target.matches('[data-select-hub]')) {
+    state.selectedHubId = e.target.dataset.selectHub;
+    renderApp();
+  }
+});
+
+function parseHash() {
+  const h = window.location.hash.replace(/^#/, '');
+  if (h.startsWith('day-')) {
+    const num = Number(h.slice(4));
+    if (num >= 1 && num <= TRIP_DAYS.length) {
+      state.tab = 'days';
+      state.day = num;
+      return;
+    }
+  }
+  if (['overview', 'days', 'votes', 'missions', 'survival'].includes(h)) {
+    state.tab = h;
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  parseHash();
+  renderApp();
+});
+
+store.subscribe(() => renderApp());
+
+// Initialize
+parseHash();
+renderApp();
+if (store.getApiUrl()) {
+  store.syncFromCloud();
+}
