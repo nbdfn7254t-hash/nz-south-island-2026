@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216h';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216h';
-import { gm, gmRoute } from './data-extras.js?v=20261216h';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216i';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216i';
+import { gm, gmRoute } from './data-extras.js?v=20261216i';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {

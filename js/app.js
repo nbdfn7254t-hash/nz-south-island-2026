@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216h';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216i';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -8,10 +8,11 @@ import {
   TRIP_MISSIONS,
   SURVIVAL_DICTIONARY,
   ONE_LANE_BRIDGE_SVG,
+  NZ_TRIVIA_GUIDE,
   gm
-} from './data-extras.js?v=20261216h';
+} from './data-extras.js?v=20261216i';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js?v=20261216h';
+import { decryptParentVault } from './parent-vault.js?v=20261216i';
 
 const store = new FamilyVoteStore();
 
@@ -19,6 +20,7 @@ const state = {
   tab: 'overview',      // 'overview' | 'days' | 'votes' | 'missions' | 'survival'
   day: 0,               // 0 (Departure Day) .. 15
   dayRouteOpen: false,  // expandable route map & travel time panel on Day Detail
+  daySwipeDir: null,    // 'next' | 'prev' | null (for smooth swipe transition)
   selectedHubId: 'chc', // ROUTE_HUBS id
   parentData: null,     // decrypted object (in memory only!)
   parentTab: 'horse'    // 'horse' | 'bookings' | 'todos'
@@ -689,6 +691,12 @@ function renderDayDetail() {
   const prevDayObj = safeIdx > 0 ? TRIP_DAYS[safeIdx - 1] : null;
   const nextDayObj = safeIdx < TRIP_DAYS.length - 1 ? TRIP_DAYS[safeIdx + 1] : null;
   const isDeparture = day.day === 0;
+  const swipeClass = state.daySwipeDir === 'next'
+    ? 'swipe-enter-next'
+    : state.daySwipeDir === 'prev'
+      ? 'swipe-enter-prev'
+      : '';
+  state.daySwipeDir = null;
 
   return `
     <!-- Sticky Day Strip (Grouped by Overnight Stay Location) -->
@@ -723,8 +731,15 @@ function renderDayDetail() {
       </div>
     </div>
 
-    <!-- Day Header Card -->
-    <section class="day-hero-card">
+    <div class="day-swipe-surface ${swipeClass}" id="day-swipe-surface">
+      <div class="day-swipe-hint" aria-hidden="true">
+        <span>${prevDayObj ? `← ${formatDayLabel(prevDayObj.day)}` : '最初の日'}</span>
+        <span>· 左右スワイプで日程切替 ·</span>
+        <span>${nextDayObj ? `${formatDayLabel(nextDayObj.day)} →` : '最終日'}</span>
+      </div>
+
+      <!-- Day Header Card -->
+      <section class="day-hero-card">
       <div class="day-hero-top">
         <div class="day-badges">
           <span class="day-num-tag">${formatDayLabel(day.day)}</span>
@@ -1035,6 +1050,7 @@ function renderDayDetail() {
         </section>
       </aside>
     </div>
+    </div>
   `;
 }
 
@@ -1242,39 +1258,94 @@ function renderMissions() {
   `;
 }
 
-/* ---------- View 5: NZ Survival Mini-Dictionary ---------- */
+/* ---------- View 5: NZ Trivia, History & 6 Area Guides ---------- */
 function renderSurvival() {
   return `
     <section class="section-block" style="margin-top: 20px;">
       <div class="section-header">
         <div>
-          <p class="section-kicker">NZ ROAD TRIP SURVIVAL GUIDE</p>
-          <h1 class="section-title">🧭 NZサバイバル・ミニ辞典</h1>
-          <p class="section-sub">ドライブ中にパッと見返せる1車線橋ルール、祝日・駐車ルール、楽しく使えるKiwi英語！</p>
+          <p class="section-kicker">NZ TRIVIA · HISTORY · DESTINATION GUIDE</p>
+          <h1 class="section-title">💡 NZトリビア＆歴史・エリアガイド</h1>
+          <p class="section-sub">飛行機の中やドライブ中に家族みんなで楽しめる、ニュージーランドの歴史・訪れる6エリアの物語・おもしろ雑学＆キウイ英語・運転ルール！</p>
         </div>
       </div>
 
-      <!-- One-Lane Bridge Visual Diagram -->
-      <section class="card" style="margin-bottom: 22px;">
-        <h2 class="card-title">🌉 NZ名物「1車線橋（One-Lane Bridge）」優先ルール図解</h2>
-        <p class="timeline-desc">南島の田舎道では車1台分の幅しかない橋が何度も登場します。助手席＆後部座席のみんなで看板を見て「大きい矢印＝優先！」「赤が小さい矢印＝待つ！」とコールすると安全で楽しい！</p>
-        ${ONE_LANE_BRIDGE_SVG}
+      <!-- Quick Jump Pills -->
+      <nav class="trivia-jump-bar" aria-label="トリビア内メニュー">
+        <button type="button" class="trivia-jump-pill" data-scroll-to="trivia-history">📜 NZの歴史</button>
+        <button type="button" class="trivia-jump-pill" data-scroll-to="trivia-areas">🗺️ 訪れる6エリア</button>
+        <button type="button" class="trivia-jump-pill" data-scroll-to="trivia-facts">🤯 おもしろトリビア</button>
+        <button type="button" class="trivia-jump-pill" data-scroll-to="trivia-kiwi">💬 キウイ英語</button>
+        <button type="button" class="trivia-jump-pill" data-scroll-to="trivia-rules">🚗 1車線橋＆実用ルール</button>
+      </nav>
+
+      <!-- 1. NZ History Timeline -->
+      <section class="trivia-section" id="trivia-history">
+        <h2 class="trivia-section-title">📜 ざっくりわかる！ニュージーランドの歴史</h2>
+        <p class="trivia-section-sub">マオリの航海からゴールドラッシュ、世界初の女性参政権、そして今回の旅先につながる物語まで7ステップでチェック！</p>
+        <div class="history-timeline">
+          ${NZ_TRIVIA_GUIDE.history.map((h) => `
+            <article class="history-card">
+              <div class="history-era-badge">
+                <span aria-hidden="true">${h.emoji}</span>
+                <span>${escapeHtml(h.era)}</span>
+              </div>
+              <div>
+                <h3 class="history-title">${escapeHtml(h.title)}</h3>
+                <p class="history-body">${formatBold(h.body)}</p>
+                <div class="history-trip-link">${escapeHtml(h.tripLink)}</div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
       </section>
 
-      <!-- Practical Rules -->
-      <section style="margin-bottom: 26px;">
-        <h2 class="section-title" style="font-size:20px; margin-bottom:12px;">🚗 知っておくと安心！旅の実用ルール5選</h2>
-        ${SURVIVAL_DICTIONARY.practicalRules.map(r => `
-          <div class="rule-card">
-            <span class="area-tag" style="margin-bottom:6px; display:inline-block;">${escapeHtml(r.badge)}</span>
-            <h3 style="margin:0 0 6px; font-size:16px; color:var(--forest);">${escapeHtml(r.title)}</h3>
-            <p style="margin:0; font-size:13.8px; color:var(--ink-secondary);">${formatBold(r.body)}</p>
-          </div>
-        `).join('')}
+      <!-- 2. 6 Destination Area Guides -->
+      <section class="trivia-section" id="trivia-areas">
+        <h2 class="trivia-section-title">🗺️ 今回訪れる6つのエリア紹介</h2>
+        <p class="trivia-section-sub">それぞれの街・大自然がどうやって生まれたのかを知っておくと、車窓や観光が何倍も面白くなります！</p>
+        <div class="dest-guide-grid">
+          ${NZ_TRIVIA_GUIDE.destinations.map((dest) => `
+            <article class="dest-guide-card" style="--dest-color:${dest.color};">
+              <div class="dest-guide-top">
+                <span class="area-tag">${escapeHtml(dest.daysLabel)}</span>
+                <span class="dest-guide-days">SOUTH ISLAND</span>
+              </div>
+              <h3 class="dest-guide-title">${escapeHtml(dest.title)}</h3>
+              <p class="dest-guide-sub">${escapeHtml(dest.subtitle)}</p>
+              <p class="dest-guide-body">${escapeHtml(dest.body)}</p>
+              <ul class="dest-guide-points">
+                ${dest.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+              <div class="dest-guide-footer">
+                <button type="button" class="btn btn-primary btn-sm" data-go-day="${dest.firstDay}">DAY ${dest.firstDay}〜のしおり →</button>
+                <a class="map-chip" href="${dest.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+              </div>
+            </article>
+          `).join('')}
+        </div>
       </section>
 
-      <!-- Kiwi English -->
-      <section class="card">
+      <!-- 3. Fun NZ Trivia Collection -->
+      <section class="trivia-section" id="trivia-facts">
+        <h2 class="trivia-section-title">🤯 家族で盛り上がる！NZおもしろトリビア9選</h2>
+        <p class="trivia-section-sub">ドライブ中のクイズや現地での話のネタにぴったりなニュージーランド雑学コレクション♪</p>
+        <div class="trivia-grid">
+          ${NZ_TRIVIA_GUIDE.trivia.map((t) => `
+            <article class="trivia-card">
+              <div class="trivia-card-head">
+                <span class="trivia-emoji" aria-hidden="true">${t.emoji}</span>
+                <span class="trivia-cat">${escapeHtml(t.category)}</span>
+              </div>
+              <h3 class="trivia-title">${escapeHtml(t.title)}</h3>
+              <p class="trivia-body">${formatBold(t.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 4. Kiwi English Mini-Dictionary -->
+      <section class="trivia-section card" id="trivia-kiwi">
         <h2 class="card-title">💬 使ってみたくなる Kiwi English ミニ辞典</h2>
         <p class="timeline-desc">ニュージーランド英語は明るくてフレンドリー！カフェやお店でひとつ使ってみよう♪</p>
         <div class="kiwi-grid">
@@ -1286,6 +1357,24 @@ function renderSurvival() {
             </div>
           `).join('')}
         </div>
+      </section>
+
+      <!-- 5. One-Lane Bridge & Practical Road Rules -->
+      <section class="trivia-section" id="trivia-rules">
+        <section class="card" style="margin-bottom: 20px;">
+          <h2 class="card-title">🌉 NZ名物「1車線橋（One-Lane Bridge）」優先ルール図解</h2>
+          <p class="timeline-desc">南島の田舎道では車1台分の幅しかない橋が何度も登場します。助手席＆後部座席のみんなで看板を見て「大きい矢印＝優先！」「赤が小さい矢印＝待つ！」とコールすると安全で楽しい！</p>
+          ${ONE_LANE_BRIDGE_SVG}
+        </section>
+
+        <h2 class="trivia-section-title" style="font-size:19px; margin-bottom:12px;">🚗 知っておくと安心！旅の実用ルール6選</h2>
+        ${SURVIVAL_DICTIONARY.practicalRules.map(r => `
+          <div class="rule-card">
+            <span class="area-tag" style="margin-bottom:6px; display:inline-block;">${escapeHtml(r.badge)}</span>
+            <h3 style="margin:0 0 6px; font-size:16px; color:var(--forest);">${escapeHtml(r.title)}</h3>
+            <p style="margin:0; font-size:13.8px; color:var(--ink-secondary);">${formatBold(r.body)}</p>
+          </div>
+        `).join('')}
       </section>
     </section>
   `;
@@ -1460,6 +1549,14 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  // Smooth scroll to section within Trivia view
+  const scrollBtn = target.closest('[data-scroll-to]');
+  if (scrollBtn) {
+    const el = document.getElementById(scrollBtn.dataset.scrollTo);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
   // Select map hub smoothly without destroying map
   const hubBtn = target.closest('[data-select-hub]');
   if (hubBtn) {
@@ -1630,12 +1727,73 @@ document.addEventListener('submit', async (e) => {
   }
 });
 
+function stepDayBy(delta) {
+  if (state.tab !== 'days') return false;
+  const idx = TRIP_DAYS.findIndex((d) => d.day === state.day);
+  if (idx < 0) return false;
+  const nextIdx = idx + delta;
+  if (nextIdx < 0 || nextIdx >= TRIP_DAYS.length) return false;
+  state.daySwipeDir = delta > 0 ? 'next' : 'prev';
+  navigateTo('days', TRIP_DAYS[nextIdx].day, true);
+  return true;
+}
+
+// Horizontal swipe on Day Detail body to move between days
+let daySwipeStart = null;
+document.addEventListener('touchstart', (e) => {
+  if (state.tab !== 'days' || e.touches.length !== 1) {
+    daySwipeStart = null;
+    return;
+  }
+  const t = e.target;
+  if (
+    !t ||
+    !t.closest('#day-swipe-surface') ||
+    t.closest('.leaflet-container, .day-switcher-wrap, .table-scroll, input, textarea, select')
+  ) {
+    daySwipeStart = null;
+    return;
+  }
+  const touch = e.touches[0];
+  daySwipeStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if (!daySwipeStart || state.tab !== 'days' || e.changedTouches.length !== 1) {
+    daySwipeStart = null;
+    return;
+  }
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - daySwipeStart.x;
+  const dy = touch.clientY - daySwipeStart.y;
+  const dt = Date.now() - daySwipeStart.time;
+  daySwipeStart = null;
+
+  if (dt > 800) return;
+  if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    stepDayBy(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+document.addEventListener('touchcancel', () => {
+  daySwipeStart = null;
+}, { passive: true });
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeModal('parent-modal');
   }
   if (e.key === 'Enter' && e.target.matches('[data-select-hub]')) {
     updateSelectedHubInOverview(e.target.dataset.selectHub, true);
+  }
+  const modalOpen = !document.getElementById('parent-modal')?.hidden;
+  const typing = e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+  if (state.tab === 'days' && !modalOpen && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    if (e.key === 'ArrowRight') {
+      stepDayBy(1);
+    } else if (e.key === 'ArrowLeft') {
+      stepDayBy(-1);
+    }
   }
 });
 
@@ -1648,6 +1806,10 @@ function parseHash() {
       state.day = num;
       return;
     }
+  }
+  if (h === 'trivia') {
+    state.tab = 'survival';
+    return;
   }
   if (['overview', 'days', 'votes', 'missions', 'survival'].includes(h)) {
     state.tab = h;
