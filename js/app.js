@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216e';
+import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216f';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -8,9 +8,8 @@ import {
   TRIP_MISSIONS,
   SURVIVAL_DICTIONARY,
   ONE_LANE_BRIDGE_SVG,
-  gm,
-  gmNav
-} from './data-extras.js?v=20261216e';
+  gm
+} from './data-extras.js?v=20261216f';
 import { FamilyVoteStore } from './voting.js';
 import { decryptParentVault } from './parent-vault.js';
 
@@ -18,7 +17,7 @@ const store = new FamilyVoteStore();
 
 const state = {
   tab: 'overview',      // 'overview' | 'days' | 'votes' | 'missions' | 'survival'
-  day: 1,               // 1..15
+  day: 0,               // 0 (Departure Day) .. 15
   dayRouteOpen: false,  // expandable route map & travel time panel on Day Detail
   selectedHubId: 'chc', // ROUTE_HUBS id
   parentData: null,     // decrypted object (in memory only!)
@@ -31,6 +30,15 @@ let nzRouteBounds = null;
 let dayMapInstance = null;
 let dayRouteBounds = null;
 
+function getDayByNumber(dayNum) {
+  const n = Number(dayNum);
+  return TRIP_DAYS.find((d) => d.day === n) || TRIP_DAYS[0];
+}
+
+function formatDayLabel(dayNum) {
+  return Number(dayNum) === 0 ? '出発日' : `DAY ${dayNum}`;
+}
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -42,19 +50,6 @@ function escapeHtml(str) {
 
 function formatBold(str) {
   return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-}
-
-// Convert any Google Maps search URL into a direct driving-navigation URL for Apple CarPlay / Google Maps app
-function toCarPlayNavUrl(mapUrl) {
-  if (!mapUrl) return '';
-  try {
-    const u = new URL(mapUrl);
-    const q = u.searchParams.get('query') || u.searchParams.get('destination');
-    if (q) return gmNav(q);
-  } catch {
-    // fallback
-  }
-  return mapUrl;
 }
 
 let toastTimer = null;
@@ -97,7 +92,7 @@ function navigateTo(tab, day = null, scrollTop = true) {
   state.tab = tab;
   if (day !== null) {
     const n = Number(day);
-    if (n >= 1 && n <= TRIP_DAYS.length) state.day = n;
+    if (TRIP_DAYS.some((d) => d.day === n)) state.day = n;
   }
   if (state.tab !== prevTab || state.day !== prevDay) {
     state.dayRouteOpen = false;
@@ -138,10 +133,10 @@ function renderHubDetailInner(hub) {
       <p class="hub-drive">🚗 ${hub.driveToNext}</p>
       <div class="hub-day-buttons">
         ${hub.days.map(dNum => {
-          const dObj = TRIP_DAYS[dNum - 1];
-          return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">Day ${dNum}（${dObj.dateShort}）を開く →</button>`;
+          const dObj = getDayByNumber(dNum);
+          return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">${formatDayLabel(dNum)}（${dObj.dateShort}）を開く →</button>`;
         }).join('')}
-        <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 Googleマップで開く</a>
+        <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 Googleマップ</a>
       </div>
     </div>
   `;
@@ -454,7 +449,7 @@ function renderOverview() {
           </div>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn btn-light" data-go-day="1">📅 Day 1 から見る</button>
+          <button type="button" class="btn btn-light" data-go-day="0">🛫 出発日（12/23）から見る</button>
           <button type="button" class="btn btn-ghost-white" data-tab="votes">🗳️ みんなの投票まとめ</button>
         </div>
       </div>
@@ -492,13 +487,13 @@ function renderOverview() {
       </div>
     </section>
 
-    <!-- 15-Day Overview List (Grouped by Stay Location) -->
+    <!-- Master Overview Schedule (Grouped by Stay Location, incl. Departure Day) -->
     <section class="section-block">
       <div class="section-header">
         <div>
-          <p class="section-kicker">15-DAY MASTER SCHEDULE</p>
-          <h2 class="section-title">宿泊拠点ごとの全15日間スケジュール</h2>
-          <p class="section-sub">宿泊するエリアごとにまとめています。気になる日をタップすると、タイムライン・ルート地図・移動時間・投票が開きます。</p>
+          <p class="section-kicker">MASTER SCHEDULE</p>
+          <h2 class="section-title">出発日＋宿泊拠点ごとの全体スケジュール</h2>
+          <p class="section-sub">出発日（成田P1駐車・フライト）から宿泊エリアごとにまとめています。気になる日をタップすると、タイムライン・ルート地図・移動時間・投票が開きます。</p>
         </div>
       </div>
 
@@ -508,18 +503,18 @@ function renderOverview() {
             <div class="schedule-stay-head">
               <span class="schedule-stay-title">
                 <span class="schedule-stay-dot" aria-hidden="true"></span>
-                <span>${sg.id === 'return' ? '✈️' : '🏡'} ${escapeHtml(sg.overviewLabel)}</span>
+                <span>${sg.id === 'departure' ? '🛫' : sg.id === 'return' ? '✈️' : '🏡'} ${escapeHtml(sg.overviewLabel)}</span>
               </span>
               <span class="schedule-stay-dates">${escapeHtml(sg.dates)}</span>
             </div>
             <div class="schedule-grid">
               ${sg.days.map((dNum) => {
-                const d = TRIP_DAYS[dNum - 1];
+                const d = getDayByNumber(dNum);
                 const voteCount = (d.voteGroups || []).reduce((acc, g) => acc + g.options.length, 0);
                 return `
                   <button type="button" class="schedule-card" data-go-day="${d.day}">
                     <div class="schedule-day-badge">
-                      <span class="schedule-day-num">DAY ${d.day}</span>
+                      <span class="schedule-day-num">${formatDayLabel(d.day)}</span>
                       <span class="schedule-day-date">${d.dateShort}</span>
                     </div>
                     <div style="min-width:0;">
@@ -588,8 +583,7 @@ function renderVoteGroup(group) {
                   <p class="vote-option-desc">${escapeHtml(opt.desc)}</p>
                   <div class="map-links-row">
                     ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
-                    ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
-                    ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                    ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
                     ${(opt.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                   </div>
                 </div>
@@ -646,10 +640,13 @@ function renderVoteGroup(group) {
 
 /* ---------- View 2: Day Detail ---------- */
 function renderDayDetail() {
-  const day = TRIP_DAYS[state.day - 1] || TRIP_DAYS[0];
+  const dayIdx = TRIP_DAYS.findIndex((d) => d.day === state.day);
+  const safeIdx = dayIdx >= 0 ? dayIdx : 0;
+  const day = TRIP_DAYS[safeIdx];
   const side = AREA_SIDENOTES[day.areaId] || AREA_SIDENOTES.chc;
-  const prevDay = day.day > 1 ? day.day - 1 : null;
-  const nextDay = day.day < TRIP_DAYS.length ? day.day + 1 : null;
+  const prevDayObj = safeIdx > 0 ? TRIP_DAYS[safeIdx - 1] : null;
+  const nextDayObj = safeIdx < TRIP_DAYS.length - 1 ? TRIP_DAYS[safeIdx + 1] : null;
+  const isDeparture = day.day === 0;
 
   return `
     <!-- Sticky Day Strip (Grouped by Overnight Stay Location) -->
@@ -669,10 +666,10 @@ function renderDayDetail() {
               </button>
               <div class="day-stay-pills">
                 ${sg.days.map((dNum) => {
-                  const d = TRIP_DAYS[dNum - 1];
+                  const d = getDayByNumber(dNum);
                   return `
                     <button type="button" class="day-pill ${d.day === day.day ? 'is-active' : ''}" data-go-day="${d.day}" id="day-pill-${d.day}">
-                      <span class="day-pill-num">DAY ${d.day}</span>
+                      <span class="day-pill-num">${formatDayLabel(d.day)}</span>
                       <span class="day-pill-date">${d.dateShort}</span>
                     </button>
                   `;
@@ -688,13 +685,13 @@ function renderDayDetail() {
     <section class="day-hero-card">
       <div class="day-hero-top">
         <div class="day-badges">
-          <span class="day-num-tag">DAY ${day.day}</span>
+          <span class="day-num-tag">${formatDayLabel(day.day)}</span>
           <span class="day-date-label">${day.date}</span>
           <span class="day-special-badge">${day.badge}</span>
         </div>
         <div class="day-nav-arrows">
-          ${prevDay ? `<button type="button" class="btn btn-outline btn-sm" data-go-day="${prevDay}">← Day ${prevDay}</button>` : ''}
-          ${nextDay ? `<button type="button" class="btn btn-primary btn-sm" data-go-day="${nextDay}">Day ${nextDay} →</button>` : ''}
+          ${prevDayObj ? `<button type="button" class="btn btn-outline btn-sm" data-go-day="${prevDayObj.day}">← ${formatDayLabel(prevDayObj.day)}</button>` : ''}
+          ${nextDayObj ? `<button type="button" class="btn btn-primary btn-sm" data-go-day="${nextDayObj.day}">${formatDayLabel(nextDayObj.day)} →</button>` : ''}
         </div>
       </div>
 
@@ -707,11 +704,11 @@ function renderDayDetail() {
           <div><strong>移動・距離：</strong>${escapeHtml(day.driveInfo)}</div>
         </div>
         <div class="day-meta-item">
-          <span>🏡</span>
+          <span>${isDeparture ? '✈️' : '🏡'}</span>
           <div>
-            <strong>宿泊エリア：</strong>
-            <a href="${toCarPlayNavUrl(day.stayMapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 🧭</a>
-            <span style="font-size:11.5px; color:var(--ink-muted);">（※宿の正確な番地ナビは🔐親モード内）</span>
+            <strong>${isDeparture ? 'フライト・宿泊：' : '宿泊エリア：'}</strong>
+            <a href="${day.stayMapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 📍</a>
+            <span style="font-size:11.5px; color:var(--ink-muted);">${isDeparture ? '（※駐車場・フライトの予約番号は🔐親モード内）' : '（※宿の正確な番地は🔐親モード内）'}</span>
           </div>
         </div>
       </div>
@@ -741,7 +738,7 @@ function renderDayDetail() {
             <div class="day-route-drawer" id="day-route-drawer" ${isOpen ? '' : 'hidden'}>
               <div class="day-route-grid">
                 <div class="day-route-map-wrap">
-                  <div id="day-route-map" class="day-route-map" aria-label="Day ${day.day} の移動ルート地図"></div>
+                  <div id="day-route-map" class="day-route-map" aria-label="${formatDayLabel(day.day)} の移動ルート地図"></div>
                   <button type="button" class="map-reset-btn" id="reset-day-map-btn">🗺️ 全体</button>
                 </div>
 
@@ -769,7 +766,7 @@ function renderDayDetail() {
 
               <div class="day-route-footer">
                 <span class="day-route-footer-hint">番号ピンをタップで地点名を表示・地図は拡大移動OK</span>
-                ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップ / CarPlay でナビ開始 ↗</a>` : ''}
+                ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップで全ルートを開く ↗</a>` : ''}
               </div>
             </div>
           </div>
@@ -782,7 +779,7 @@ function renderDayDetail() {
       <div class="day-main-col">
         <!-- Timeline Card -->
         <section class="card">
-          <h2 class="card-title">🕒 タイムライン（🌐でお店・公式／📍で地図／🧭でCarPlay車ナビ）</h2>
+          <h2 class="card-title">🕒 タイムライン（🌐でお店・公式／📍でGoogleマップ）</h2>
           <div class="timeline-list">
             ${day.timeline.map((item) => {
               const badgeHtml = item.type === 'booked'
@@ -814,8 +811,7 @@ function renderDayDetail() {
                     <p class="timeline-desc">${escapeHtml(item.desc)}</p>
                     <div class="map-links-row">
                       ${item.webUrl ? `<a class="map-chip map-chip-web" href="${item.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(item.webLabel || 'お店・公式を見る')}</a>` : ''}
-                      ${item.mapUrl ? `<a class="map-chip" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
-                      ${item.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(item.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>` : ''}
+                      ${item.mapUrl ? `<a class="map-chip" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
                       ${(item.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                     </div>
                   </div>
@@ -853,7 +849,7 @@ function renderDayDetail() {
                 <p><strong>メリット：</strong>${escapeHtml(day.transportGuide.carAlt.pros)}</p>
                 <p><strong>注意点：</strong>${escapeHtml(day.transportGuide.carAlt.cons)}</p>
                 <div class="map-links-row">
-                  ${day.transportGuide.carAlt.links.map(lk => `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(lk.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(lk.label)}</a>`).join('')}
+                  ${day.transportGuide.carAlt.links.map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                 </div>
               </div>
             </div>
@@ -871,7 +867,7 @@ function renderDayDetail() {
                   <h4>${escapeHtml(s.step)}</h4>
                   <p>${escapeHtml(s.desc)}</p>
                   <div class="map-links-row">
-                    ${s.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(s.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 エリアへナビ</a>` : ''}
+                    ${s.mapUrl ? `<a class="map-chip" href="${s.mapUrl}" target="_blank" rel="noopener noreferrer">📍 エリア（Googleマップ）</a>` : ''}
                     ${(s.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
                   </div>
                 </div>
@@ -900,8 +896,7 @@ function renderDayDetail() {
                   <p class="trail-desc">${escapeHtml(tr.desc)}</p>
                   <div class="map-links-row">
                     ${tr.webUrl ? `<a class="map-chip map-chip-web" href="${tr.webUrl}" target="_blank" rel="noopener noreferrer">🌐 DOC公式コース詳細</a>` : ''}
-                    <a class="map-chip" href="${tr.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>
-                    <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(tr.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 登山口へナビ</a>
+                    <a class="map-chip" href="${tr.mapUrl}" target="_blank" rel="noopener noreferrer">📍 登山口（Googleマップ）</a>
                   </div>
                 </div>
               `).join('')}
@@ -924,9 +919,9 @@ function renderDayDetail() {
 
       <!-- Right Sidebar Column (Prep Checklist + Area Side Notes) -->
       <aside class="day-side-col">
-        <!-- Next Day Prep Checklist -->
+        <!-- Next Day / Pre-departure Prep Checklist -->
         <section class="card">
-          <h2 class="card-title">✅ 次の日の準備チェック</h2>
+          <h2 class="card-title">${isDeparture ? '✅ 出発前の最終チェック' : '✅ 次の日の準備チェック'}</h2>
           <ul class="prep-list">
             ${(day.nextDayPrep || []).map(p => {
               const checked = Boolean(store.prepChecks[p.id]);
@@ -956,30 +951,28 @@ function renderDayDetail() {
           </div>
 
           <div class="sidenote-section">
-            <h3 class="sidenote-subtitle">🛒 最寄りスーパー＆営業時間</h3>
+            <h3 class="sidenote-subtitle">${isDeparture ? '🛒 成田第1ターミナル内の売店・薬局' : '🛒 最寄りスーパー＆営業時間'}</h3>
             ${side.supermarkets.map(sp => `
               <div class="super-card">
                 <strong>${escapeHtml(sp.name)}</strong>
                 <div>🕒 ${escapeHtml(sp.hours)}</div>
                 <div style="color:var(--ink-secondary); margin:3px 0 6px;">${escapeHtml(sp.note)}</div>
                 <div class="map-links-row">
-                  <a class="map-chip" href="${sp.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
-                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(sp.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+                  <a class="map-chip" href="${sp.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
                 </div>
               </div>
             `).join('')}
           </div>
 
           <div class="sidenote-section">
-            <h3 class="sidenote-subtitle">☔ 雨・強風時の代替プラン</h3>
+            <h3 class="sidenote-subtitle">${isDeparture ? '✈️ 出発前の便利スポット＆公式ガイド' : '☔ 雨・強風時の代替プラン'}</h3>
             ${side.rainyBackups.map(rb => `
               <div class="super-card">
                 <strong>${escapeHtml(rb.name)}</strong>
                 <div style="color:var(--ink-secondary); margin:2px 0 6px;">${escapeHtml(rb.note)}</div>
                 <div class="map-links-row">
                   ${rb.webUrl ? `<a class="map-chip map-chip-web" href="${rb.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式・詳細</a>` : ''}
-                  <a class="map-chip" href="${rb.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
-                  <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(rb.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+                  <a class="map-chip" href="${rb.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
                 </div>
               </div>
             `).join('')}
@@ -1100,8 +1093,7 @@ function renderVotesSummary() {
                     ${opt.desc ? `<p class="summary-rank-desc">${escapeHtml(opt.desc)}</p>` : ''}
                     <div class="map-links-row">
                       ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
-                      ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図詳細</a>` : ''}
-                      ${opt.mapUrl ? `<a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ</a>` : ''}
+                      ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
                     </div>
                     ${comments.length ? `
                       <div style="font-size:12px; color:var(--ink-secondary); margin-top:6px;">
@@ -1182,8 +1174,7 @@ function renderMissions() {
                     <span style="font-size:11.5px; color:var(--ink-muted);">📍 ${escapeHtml(it.where)}</span>
                     <div class="map-links-row">
                       ${it.webUrl ? `<a class="map-chip map-chip-web" href="${it.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(it.webLabel || '公式サイトを見る')}</a>` : ''}
-                      <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図</a>
-                      <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(it.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ</a>
+                      <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
                     </div>
                   </div>
                 </article>
@@ -1291,8 +1282,7 @@ function renderParentModal() {
           <p style="margin:4px 0 8px; color:var(--ink-secondary);">${escapeHtml(op.details)}</p>
           <div class="map-links-row">
             <a class="map-chip map-chip-web" href="${op.url}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>
-            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
-            <a class="map-chip map-chip-nav" href="${toCarPlayNavUrl(op.mapUrl)}" target="_blank" rel="noopener noreferrer">🧭 ナビ (CarPlay)</a>
+            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
           </div>
         </div>
       `).join('')}
@@ -1303,7 +1293,6 @@ function renderParentModal() {
         <h3 style="font-family:var(--font-serif); font-size:16px; color:var(--forest); margin:14px 0 8px;">${escapeHtml(cat.category)}</h3>
         ${cat.items.map(it => {
           const cleanAddr = it.address && !it.address.includes('成田') ? `${it.address}, New Zealand` : it.address;
-          const navHref = cleanAddr ? gmNav(cleanAddr) : '';
           const mapHref = cleanAddr ? gm(cleanAddr) : '';
           return `
             <div class="vault-booking-item">
@@ -1314,10 +1303,9 @@ function renderParentModal() {
               <div>🕒 ${escapeHtml(it.time)}</div>
               <div>📍 ${escapeHtml(it.address)} ／ 💳 ${escapeHtml(it.price)}</div>
               <div style="color:var(--ink-secondary); margin:3px 0 8px;">📝 ${escapeHtml(it.note)}</div>
-              ${navHref ? `
+              ${mapHref ? `
                 <div class="map-links-row">
-                  <a class="map-chip" href="${mapHref}" target="_blank" rel="noopener noreferrer">📍 地図を開く</a>
-                  <a class="map-chip map-chip-nav" href="${navHref}" target="_blank" rel="noopener noreferrer">🧭 正確な住所へCarPlayナビ</a>
+                  <a class="map-chip" href="${mapHref}" target="_blank" rel="noopener noreferrer">📍 正確な住所（Googleマップ）</a>
                 </div>
               ` : ''}
             </div>
@@ -1360,7 +1348,7 @@ function renderApp() {
   } else if (state.tab === 'days') {
     main.innerHTML = renderDayDetail();
     if (state.dayRouteOpen) {
-      mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
+      mountDayRouteMap(getDayByNumber(state.day));
     }
     // Scroll active day pill into view smoothly
     const pill = document.getElementById(`day-pill-${state.day}`);
@@ -1449,7 +1437,7 @@ document.addEventListener('click', async (e) => {
       btn.textContent = state.dayRouteOpen ? '▲ 地図と移動時間を閉じる' : '🗺️ 地図と移動時間を見る ▼';
     }
     if (state.dayRouteOpen) {
-      mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
+      mountDayRouteMap(getDayByNumber(state.day));
     } else {
       destroyDayRouteMap();
     }
@@ -1600,7 +1588,7 @@ function parseHash() {
   const h = window.location.hash.replace(/^#/, '');
   if (h.startsWith('day-')) {
     const num = Number(h.slice(4));
-    if (num >= 1 && num <= TRIP_DAYS.length) {
+    if (Number.isInteger(num) && TRIP_DAYS.some((d) => d.day === num)) {
       state.tab = 'days';
       state.day = num;
       return;
@@ -1621,7 +1609,7 @@ window.addEventListener('load', () => {
   if (state.tab === 'overview' && !nzMapInstance && window.L) {
     mountSouthIslandMap();
   } else if (state.tab === 'days' && state.dayRouteOpen && !dayMapInstance && window.L) {
-    mountDayRouteMap(TRIP_DAYS[state.day - 1] || TRIP_DAYS[0]);
+    mountDayRouteMap(getDayByNumber(state.day));
   }
 });
 

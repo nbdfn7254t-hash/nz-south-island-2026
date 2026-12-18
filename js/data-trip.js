@@ -1,9 +1,41 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216d';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216d';
-import { gmRoute } from './data-extras.js?v=20261216d';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216f';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216f';
+import { gmRoute } from './data-extras.js?v=20261216f';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
+  0: {
+    mode: 'car',
+    modeLabel: '🚗 出発日の空港アクセス（都内 → 成田P1）',
+    totalTime: '車 約1時間15分〜1時間45分',
+    totalKm: '約70 km',
+    label: '都内発（10:00〜10:30目標／11:00最終）→ 成田P1駐車場 → 第1ターミナル南ウイング',
+    stops: [
+      'Tokyo Station',
+      'Shisui PA Eastbound',
+      'Narita Airport P1 Parking'
+    ],
+    points: [
+      { name: '東京都心（首都高〜東関東道）', lat: 35.6812, lng: 139.7671 },
+      { name: '酒々井PA（必要なら休憩）', lat: 35.7368, lng: 140.2896 },
+      { name: '成田空港 P1駐車場（高層立駐 2F–4F予約枠）', lat: 35.7642, lng: 140.3847 },
+      { name: '第1ターミナル 南ウイング 4F（NZ航空）', lat: 35.7653, lng: 140.3863 }
+    ],
+    path: [
+      [35.6812, 139.7671],
+      [35.6505, 139.8950], // 湾岸線・市川付近
+      [35.6470, 140.0410], // 幕張・習志野付近
+      [35.6910, 140.1550], // 四街道付近
+      [35.7368, 140.2896], // 酒々井PA
+      [35.7642, 140.3847], // 成田P1駐車場
+      [35.7653, 140.3863]  // 第1ターミナル南ウイング
+    ],
+    legs: [
+      { from: '① 都内（10:00〜10:30目標／11:00最終）', to: '② 酒々井PA（休憩目安）', duration: '約50分〜1時間15分', distance: '55 km', note: '12/23は年末直前の平日。首都高・京葉/湾岸線の渋滞を見込んで早め出発が安心！' },
+      { from: '② 酒々井PA', to: '③ 成田空港 P1駐車場（高層立駐2–4F）', duration: '約15分', distance: '15 km', note: '入口で駐車券を取り、予約枠の「緑色のコーン」を外して駐車' },
+      { from: '③ 成田P1駐車場', to: '④ 第1ターミナル 南ウイング 4F', duration: '徒歩 約5〜8分', distance: '連絡通路直結', note: 'NZ航空（Dゾーン付近）は13:30チェックイン締切！14:30発✈️' }
+    ]
+  },
   1: {
     mode: 'car',
     modeLabel: '🚗 今日の移動ルート',
@@ -461,20 +493,21 @@ export const TRIP_DAYS = [...DAYS_PART_1, ...DAYS_PART_2].map((d) => {
 });
 
 export const STAY_GROUPS = [
-  { id: 'chc',       label: 'クライストチャーチ', overviewLabel: 'クライストチャーチ（3連泊）', nights: '3泊',   dates: '12/24–12/26', color: '#0B6E75', days: [1, 2, 3] },
-  { id: 'dud',       label: 'ダニーデン',         overviewLabel: 'ダニーデン（1泊）',           nights: '1泊',   dates: '12/27',       color: '#2E6F5E', days: [4] },
-  { id: 'teanau',    label: 'テアナウ',           overviewLabel: 'テアナウ（2連泊・ミルフォード拠点）', nights: '2泊', dates: '12/28–12/29', color: '#1E7E6C', days: [5, 6] },
-  { id: 'arrowtown', label: 'アロータウン',       overviewLabel: 'アロータウン（4連泊・QT/ワナカ拠点）', nights: '4泊', dates: '12/30–1/2',   color: '#B56E2A', days: [7, 8, 9, 10] },
-  { id: 'mackenzie', label: 'フェアリー',         overviewLabel: 'フェアリー（2連泊・アオラキ/テカポ拠点）', nights: '2泊', dates: '1/3–1/4', color: '#1F5E85', days: [11, 12] },
-  { id: 'akaroa',    label: 'アカロア',           overviewLabel: 'アカロア（2連泊）',           nights: '2泊',   dates: '1/5–1/6',     color: '#A84A57', days: [13, 14] },
-  { id: 'return',    label: '帰国',               overviewLabel: '帰国日（CHC → 成田）',        nights: '帰国日', dates: '1/7',         color: '#6B5E52', days: [15] }
+  { id: 'departure', label: '出発（成田）',       overviewLabel: '出発日（都内 → 成田P1 → 機内泊）',     nights: '機内泊', dates: '12/23',       color: '#4B5B6B', days: [0] },
+  { id: 'chc',       label: 'クライストチャーチ', overviewLabel: 'クライストチャーチ（3連泊）',          nights: '3泊',    dates: '12/24–12/26', color: '#0B6E75', days: [1, 2, 3] },
+  { id: 'dud',       label: 'ダニーデン',         overviewLabel: 'ダニーデン（1泊）',                    nights: '1泊',    dates: '12/27',       color: '#2E6F5E', days: [4] },
+  { id: 'teanau',    label: 'テアナウ',           overviewLabel: 'テアナウ（2連泊・ミルフォード拠点）',  nights: '2泊',    dates: '12/28–12/29', color: '#1E7E6C', days: [5, 6] },
+  { id: 'arrowtown', label: 'アロータウン',       overviewLabel: 'アロータウン（4連泊・QT/ワナカ拠点）', nights: '4泊',    dates: '12/30–1/2',   color: '#B56E2A', days: [7, 8, 9, 10] },
+  { id: 'mackenzie', label: 'フェアリー',         overviewLabel: 'フェアリー（2連泊・アオラキ/テカポ拠点）', nights: '2泊', dates: '1/3–1/4',    color: '#1F5E85', days: [11, 12] },
+  { id: 'akaroa',    label: 'アカロア',           overviewLabel: 'アカロア（2連泊）',                    nights: '2泊',    dates: '1/5–1/6',     color: '#A84A57', days: [13, 14] },
+  { id: 'return',    label: '帰国',               overviewLabel: '帰国日（CHC → 成田P1出庫）',           nights: '帰国日', dates: '1/7',         color: '#6B5E52', days: [15] }
 ];
 
 export const TRIP_SUMMARY = {
   title: 'NZ南島 家族ロードトリップ',
   subtitle: 'Aotearoa South Island Journal',
-  dates: '2026.12.24 Thu – 2027.01.07 Thu',
-  nights: '14泊15日',
+  dates: '2026.12.23 Wed – 2027.01.07 Thu',
+  nights: '15泊16日（機内1泊＋NZ14泊）',
   totalKm: '約 1,550 km',
   areas: 6
 };

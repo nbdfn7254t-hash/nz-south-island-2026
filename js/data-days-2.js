@@ -1063,6 +1063,15 @@ export const DAYS_PART_2 = [
         type: 'activity',
         desc: '保安検査後は最後のお土産＆ニュージーランド・フラットホワイトで乾杯！たくさんの思い出を胸に帰国✈️',
         mapUrl: gm('Christchurch International Airport')
+      },
+      {
+        time: '20:20–21:00頃',
+        title: '成田空港 P1駐車場（高層立駐 2F〜4F）精算・出庫 → 帰宅',
+        type: 'booked',
+        desc: '予約枠は 21:00 まで！事前精算機で入庫時の駐車券を精算し、出庫時は予約スペースの「緑色のコーン」を元の位置に戻して出発。安全運転で都内へ帰ろう！',
+        mapUrl: gm('Narita Airport P1 Parking'),
+        webUrl: 'https://parking.narita-airport.jp/ja/guide',
+        webLabel: '成田P1駐車場 公式ガイド'
       }
     ],
     voteGroups: [],

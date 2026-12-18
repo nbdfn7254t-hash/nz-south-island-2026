@@ -167,6 +167,35 @@ export const ROUTE_SUBSPOTS = [
 ];
 
 export const AREA_SIDENOTES = {
+  departure: {
+    areaName: '出発日・成田空港（第1ターミナル）',
+    weather: '東京 最高 10〜13℃ / 最低 3〜6℃ → NZ到着時 21〜23℃',
+    weatherNote: '真冬の日本から真夏のニュージーランドへ一気に季節ワープ！厚手の冬コートはかさばるので、脱ぎ着しやすい重ね着がベストです。',
+    clothing: [
+      '機内は半袖Tシャツ＋パーカーや薄手フリース＋リラックスできる長ズボン（そのままNZ初日も動ける服装！）',
+      '日本の防寒用ライトダウンは小さく畳んでスーツケースか機内持ち込みバッグへ（NZ夜の星空鑑賞でも大活躍！）',
+      'NZ入国時のバイオセキュリティ検査が厳格：トレッキング靴・スニーカーの靴底に泥や草がついていないか出発前に必ずチェック！',
+      '機内乾燥対策（のど飴・リップ・保湿）＆モバイルバッテリーは必ず「手荷物」へ（預け入れNG）'
+    ],
+    supermarkets: [
+      {
+        name: 'セブン-イレブン / ローソン（成田 第1ターミナル内）',
+        hours: '7:00–21:00頃（店舗により異なる）',
+        note: '飲み物・軽食・忘れた日用品の最終調達に。保安検査後の自販機・売店で機内用ペットボトル水を買うと◎。',
+        mapUrl: gm('Narita International Airport Terminal 1')
+      },
+      {
+        name: 'マツモトキヨシ（第1ターミナル 中央ビル4F）',
+        hours: '8:00–20:00頃',
+        note: '酔い止め（ミルフォードやバンクス半島の山道用！）・常備薬・日焼け止めの買い忘れチェックに。',
+        mapUrl: gm('Narita Airport Terminal 1 Central Building')
+      }
+    ],
+    rainyBackups: [
+      { name: '第1ターミナル 5F 展望デッキ', note: '早く着きすぎたら離着陸する飛行機を眺めながら出発気分アップ！（無料）', webUrl: 'https://www.narita-airport.jp/ja/service/observation-deck/', mapUrl: gm('Narita Airport Terminal 1 Observation Deck') },
+      { name: '成田P1駐車場 公式利用ガイド', note: '入庫ゲート・高層立駐（2F–4F）の緑コーン予約枠・出庫精算の手順を事前確認できます', webUrl: 'https://parking.narita-airport.jp/ja/guide', mapUrl: gm('Narita Airport P1 Parking') }
+    ]
+  },
   chc: {
     areaName: 'クライストチャーチ',
     weather: '最高 21〜23℃ / 最低 11〜13℃',
@@ -557,7 +586,7 @@ export const SURVIVAL_DICTIONARY = {
     {
       badge: 'CarPlay＆ナビ',
       title: 'Apple CarPlay × Googleマップ（オフライン地図を事前DL！）',
-      body: 'このしおりの **「🧭 ナビ」** ボタンを iPhone でタップすると、Googleマップの車ルート画面が直接開いて CarPlay へそのまま案内を飛ばせます！さらに出発前に Googleマップアプリで **「ニュージーランド南島」のオフラインマップをダウンロード** しておくと、リンディス峠・アオラキ・バンクス半島などの圏外エリアでもナビが一切途切れず最強です！'
+      body: '各スポットの **「📍 Googleマップ」** をタップすると場所詳細が開き、そのまま「経路」1タップで CarPlay ナビを開始できます（日別ページ上部のルート引き出しからは1日の全経由地ルートも開けます！）。出発前に Googleマップアプリで **「ニュージーランド南島」のオフラインマップをダウンロード** しておくと、リンディス峠・アオラキ・バンクス半島などの圏外エリアでもナビが一切途切れず最強です！'
     },
     {
       badge: '決済＆チップ',

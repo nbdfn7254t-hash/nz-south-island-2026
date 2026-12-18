@@ -5,6 +5,91 @@ import { gm } from './data-extras.js';
 
 export const DAYS_PART_1 = [
   {
+    day: 0,
+    date: '2026年12月23日（水）',
+    dateShort: '12/23 水',
+    badge: '出発日・機内泊',
+    areaId: 'departure',
+    areaShort: '東京 → 成田 → 機内',
+    title: 'いよいよNZへ出発！都内発 → 成田P1駐車 → オークランド経由で南島へ',
+    driveInfo: '都内 → 成田空港 P1駐車場（約70km / 通常約1時間15分・渋滞時1時間45分）',
+    stayLabel: '機内泊（成田 14:30発 → オークランド経由 → 翌08:10 CHC着）',
+    stayMapUrl: gm('Narita International Airport Terminal 1'),
+    highlight: '都内は 10:00〜10:30 出発目標（遅くとも 11:00 最終ライン）！車は成田P1高層立駐の予約枠（緑のコーン）へ。',
+    timeline: [
+      {
+        time: '10:00–10:30目標（⚠️11:00最終ライン！）',
+        title: '都内を出発 → 成田国際空港（P1駐車場）へ',
+        type: 'important',
+        desc: '14:30発の国際線（チェックイン締切は出発60分前＝13:30）。12/23（水）は年末直前の平日で首都高・湾岸線・東関東道が混みやすいため、最大1時間45分を見込んで【10:00〜10:30出発目標／遅くとも11:00までに出発】が安心ライン！出発前にパスポート5人分・NZeTA・NZTD・国際運転免許証＆日本の免許証を全員で最終指差し確認！',
+        mapUrl: gm('Narita Airport P1 Parking')
+      },
+      {
+        time: '11:45–12:30頃',
+        title: '成田空港「P1駐車場（高層立駐 2F〜4F 予約枠）」へ入庫【予約済】',
+        type: 'booked',
+        desc: '予約枠：12/23 12:30 〜 1/7 21:00（※予約番号は右上の🔒親専用モード内）。入口ゲートで通常の駐車券を受け取り、高層立体駐車場（2F・3F・4F）へ進みます。予約専用スペースの「緑色のコーン」を外して駐車（番号指定なし・出庫時はコーンを戻す）。駐車券は帰国時まで絶対に失くさないよう保管！第1ターミナルへ直結（徒歩約5〜8分）。',
+        mapUrl: gm('Narita Airport P1 Parking'),
+        webUrl: 'https://parking.narita-airport.jp/ja/guide',
+        webLabel: '成田P1駐車場 公式入庫ガイド'
+      },
+      {
+        time: '12:15–13:00',
+        title: '第1ターミナル 南ウイング 4F｜ニュージーランド航空 チェックイン＆手荷物預け',
+        type: 'move',
+        desc: 'ニュージーランド航空は「第1ターミナル 南ウイング 4F（Dゾーン付近）」。前日にオンラインチェックインを済ませておくと、自動チェックイン機でタグ印刷 → 自動手荷物預け入れ機で超スムーズ！日本用の厚手コートはスーツケースへしまうかコンパクトにまとめよう。',
+        mapUrl: gm('Narita International Airport Terminal 1 South Wing'),
+        webUrl: 'https://www.airnewzealand.jp/international-check-in',
+        webLabel: 'NZ航空 国際線チェックイン案内'
+      },
+      {
+        time: '13:00–14:00',
+        title: '保安検査・出国審査 → ゲート前で軽食＆お水調達',
+        type: 'meal',
+        desc: '5人分の出国手続きを済ませて搭乗ゲートへ。離陸後の機内食まで少し時間があるので、軽めのランチやスナック、機内用のペットボトル水を制限エリア内で買っておくと快適！',
+        mapUrl: gm('Narita International Airport Terminal 1')
+      },
+      {
+        time: '14:30発 → 翌05:00着（NZ時間）',
+        title: '成田国際空港（NRT）発 → オークランド空港（AKL）着【予約済】',
+        type: 'booked',
+        desc: 'ニュージーランド航空で真夏の南半球へ（飛行時間 約10時間30分／時差＋4時間）。機内エンターテインメントを楽しみつつ、到着が早朝5:00なので機内でしっかり睡眠をとっておくと初日から元気いっぱい！',
+        mapUrl: gm('Auckland Airport'),
+        webUrl: 'https://www.airnewzealand.jp/',
+        webLabel: 'ニュージーランド航空 公式'
+      },
+      {
+        time: '翌05:00–06:45（乗継 1時間45分）',
+        title: '【重要】オークランド空港（AKL）入国審査・検疫 ＆ 国内線乗継',
+        type: 'important',
+        desc: '①NZ入国審査 → ②預け荷物を一度すべて受取 → ③世界一厳しいNZバイオセキュリティ検疫（食べ物・常備薬・ハイキング靴の泥チェック！迷ったら必ず「申告あり」へ）→ ④国内線トランスファーデスクで荷物再預け → ⑤無料シャトルバスまたは緑のライン沿い徒歩約10分で国内線ターミナルへ移動！',
+        mapUrl: gm('Auckland Airport Domestic Terminal'),
+        webUrl: 'https://www.aucklandairport.co.nz/information/terminal-transfer',
+        webLabel: 'AKL 国際線→国内線 乗継ガイド'
+      },
+      {
+        time: '翌06:45発 → 08:10着',
+        title: 'オークランド（AKL）発 → クライストチャーチ（CHC）着（NZ519便）【予約済】',
+        type: 'booked',
+        desc: '国内線で約1時間25分のフライト。晴れていれば機窓から雪を頂いたサザンアルプスの絶景が見えてきます！到着したらそのまま Day 1（国際南極センター）へGO！',
+        mapUrl: gm('Christchurch International Airport')
+      }
+    ],
+    voteGroups: [],
+    cultureColumn: {
+      title: '世界一きびしい！NZ空港の「検疫ビーグル犬」とバイオセキュリティ',
+      body: 'ニュージーランドは数千万年もの間ほかの大陸から離れて進化したため、固有の鳥（キーウィなど）や森を守るために世界最高レベルの検疫を行っています。オークランド空港では可愛いビーグル犬が荷物のにおいをチェック！食品（お菓子や常備薬も含む）やトレッキング靴を持っているときは、隠さず正直に「申告あり（Declare）」レーンに進むのが鉄則です。ちゃんと申告すれば問題ないものは笑顔で通してもらえますが、無申告で見つかると400 NZDの即罰金なので要注意！'
+    },
+    nextDayPrep: [
+      { id: 'prep_d0_1', text: 'パスポート5人分・NZeTA承認済・NZTD（NZデジタル入国申告・出発24時間前〜登録可）を全員分完了！' },
+      { id: 'prep_d0_2', text: '日本の運転免許証 ＋ 国際運転免許証（IDP） ＋ 予約クレカ（運転者名義）を手荷物に入れた！' },
+      { id: 'prep_d0_3', text: 'オンラインチェックイン（出発24時間前〜）＆ Googleマップ「ニュージーランド南島」オフライン地図をiPhoneにDL済！' },
+      { id: 'prep_d0_4', text: 'ハイキング靴・スニーカーの靴底に泥や草がついていないかチェック（NZ検疫対策）' },
+      { id: 'prep_d0_5', text: '成田P1の駐車券は帰国日（1/7）まで財布や専用ポーチに厳重保管！' }
+    ]
+  },
+
+  {
     day: 1,
     date: '2026年12月24日（木）',
     dateShort: '12/24 木',
