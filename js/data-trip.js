@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216f';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216f';
-import { gmRoute } from './data-extras.js?v=20261216f';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216g';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216g';
+import { gmRoute } from './data-extras.js?v=20261216g';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -366,28 +366,40 @@ const DAILY_DRIVE_ROUTES = {
   },
   12: {
     mode: 'car',
-    modeLabel: '🚗 今日のテカポ往復ドライブ',
-    totalTime: '計 約1時間20分',
-    totalKm: '約98 km',
-    label: 'フェアリー → パイ店 → バークスパス → Mt John → 教会 → フェアリー',
+    modeLabel: '🚗 今日の乗馬＆テカポ往復ドライブ',
+    totalTime: '計 約1時間50分',
+    totalKm: '約130 km',
+    label: 'フェアリー → Real Kiwi乗馬 → バークスパス → Mt John → 教会 → フェアリー',
     stops: [
-      'Fairlie New Zealand',
       'Fairlie Bakehouse',
+      'Real Kiwi Horse Trekking 23 Awarima Road Fairlie',
       'Burkes Pass New Zealand',
       'Astro Cafe Mount John Lake Tekapo',
       'Church of the Good Shepherd Lake Tekapo'
     ],
     points: [
       { name: 'フェアリー＆パイ店', lat: -44.1010, lng: 170.8290 },
+      { name: 'Real Kiwi 乗馬牧場（09:45集合）', lat: -43.9630, lng: 170.8580 },
       { name: 'バークス・パス', lat: -44.0933, lng: 170.6050 },
-      { name: 'Mt John 山頂カフェ', lat: -43.9854, lng: 170.4648 },
-      { name: '善き羊飼いの教会', lat: -44.0033, lng: 170.4824 }
+      { name: 'Mt John 山頂カフェ（15時迄）', lat: -43.9854, lng: 170.4648 },
+      { name: '善き羊飼いの教会・湖畔', lat: -44.0033, lng: 170.4824 }
+    ],
+    path: [
+      [-44.1010, 170.8290], // Fairlie Bakehouse
+      [-44.0400, 170.8600], // Clayton Road
+      [-43.9630, 170.8580], // Real Kiwi Horse Trekking
+      [-44.0400, 170.8600], // back toward SH8
+      [-44.1010, 170.8290], // Fairlie
+      [-44.0933, 170.6050], // Burkes Pass
+      [-43.9854, 170.4648], // Mt John
+      [-44.0033, 170.4824]  // Church of the Good Shepherd
     ],
     legs: [
-      { from: '① フェアリー（Fairlie Bakehouse）', to: '② バークス・パス', duration: '約15分', distance: '21 km', note: '朝イチで焼きたて名物パイ購入！' },
-      { from: '② バークス・パス', to: '③ Mt John 山頂 / Astro Café', duration: '約22分', distance: '24 km', note: '山頂道路は9:00–16:00開放' },
-      { from: '③ Mt John 山頂', to: '④ 善き羊飼いの教会・テカポ湖畔', duration: '約12分', distance: '8 km', note: 'フリスビーゴルフも湖畔すぐ' },
-      { from: '④ テカポ湖畔', to: '① フェアリー（宿）へ戻る', duration: '約32分', distance: '43 km', note: '22:15〜裏庭で月10%の天の川鑑賞！' }
+      { from: '① フェアリー（Fairlie Bakehouse・09:15頃発）', to: '② Real Kiwi 乗馬牧場（09:45集合）', duration: '約15〜20分', distance: '17 km', note: 'SH79→Clayton Rd→Clayton Settlement Rd経由' },
+      { from: '② Real Kiwi 乗馬牧場（12:15頃発）', to: '③ バークス・パス', duration: '約30分', distance: '36 km', note: '2時間乗馬（10:00–12:00）後にテカポ方面へ！' },
+      { from: '③ バークス・パス', to: '④ Mt John 山頂 / Astro Café', duration: '約22分', distance: '24 km', note: '⚠️カフェ15:00閉店・山頂道16:00迄なので最優先！' },
+      { from: '④ Mt John 山頂', to: '⑤ 善き羊飼いの教会・テカポ湖畔', duration: '約12分', distance: '8 km', note: 'フリスビーゴルフも湖畔すぐ' },
+      { from: '⑤ テカポ湖畔', to: '① フェアリー（宿）へ戻る', duration: '約32分', distance: '43 km', note: '22:15〜裏庭で月10%の天の川鑑賞！' }
     ]
   },
   13: {

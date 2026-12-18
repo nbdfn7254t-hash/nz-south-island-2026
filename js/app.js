@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216f';
+import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216g';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -9,9 +9,9 @@ import {
   SURVIVAL_DICTIONARY,
   ONE_LANE_BRIDGE_SVG,
   gm
-} from './data-extras.js?v=20261216f';
+} from './data-extras.js?v=20261216g';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js';
+import { decryptParentVault } from './parent-vault.js?v=20261216g';
 
 const store = new FamilyVoteStore();
 

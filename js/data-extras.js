@@ -89,8 +89,8 @@ export const ROUTE_HUBS = [
     lng: 170.0960,
     color: '#0D7D8C',
     driveToNext: '→ アカロアへ 約255km / 3.5時間',
-    tagline: 'ターコイズ湖、最高峰アオラキのトレッキング＆ほぼ新月の満天の天の川！',
-    highlights: ['旬チェリーの果樹園', 'アオラキ絶景ハイキング', 'フェアリー名物パイ', 'ほぼ新月の天の川鑑賞'],
+    tagline: 'ターコイズ湖、最高峰アオラキ、絶景2時間乗馬＆ほぼ新月の満天の天の川！',
+    highlights: ['旬チェリーの果樹園', 'アオラキ絶景ハイキング', 'フェアリー名物パイ＆2時間乗馬', 'ほぼ新月の天の川鑑賞'],
     mapUrl: gm('Aoraki Mount Cook Village New Zealand')
   },
   {
