@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216g';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216g';
-import { gmRoute } from './data-extras.js?v=20261216g';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216h';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216h';
+import { gm, gmRoute } from './data-extras.js?v=20261216h';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -492,17 +492,62 @@ const DAILY_DRIVE_ROUTES = {
   }
 };
 
-export const TRIP_DAYS = [...DAYS_PART_1, ...DAYS_PART_2].map((d) => {
-  const route = DAILY_DRIVE_ROUTES[d.day];
-  return route
-    ? {
-        ...d,
-        driveRouteUrl: gmRoute(route.stops),
-        driveRouteLabel: route.label,
-        driveRouteDetail: route
-      }
-    : d;
-});
+const STAYS_BY_GROUP = {
+  chc: {
+    name: 'Distinction Christchurch Hotel',
+    type: 'ホテル',
+    address: '14 Cathedral Square, Christchurch Central',
+    desc: '大聖堂広場すぐの4.5つ星ホテル！1階 Gumption 朝食付き（6:00–10:00）。トラム・大聖堂・エイボン川まで徒歩圏の超好立地。',
+    webUrl: 'https://www.distinctionhotelschristchurch.co.nz/',
+    webLabel: 'ホテル公式を見る',
+    mapUrl: gm('Distinction Christchurch Hotel 14 Cathedral Square Christchurch')
+  },
+  dud: {
+    name: 'Spacious 3-Bedroom Home in Roslyn with Views',
+    type: 'Airbnb（一軒家）',
+    address: '120 Highgate, Roslyn, Dunedin',
+    desc: 'ダニーデン市街と海を見渡す高台・Roslyn地区の広々3ベッドルーム一軒家。スーパーやカフェもすぐ近くで家族みんなでのんびり！',
+    webUrl: 'https://www.airbnb.jp/rooms/1024026467147398610',
+    webLabel: 'Airbnbで宿を見る',
+    mapUrl: gm('120 Highgate, Roslyn, Dunedin, New Zealand')
+  },
+  teanau: {
+    name: 'Tasman Holiday Parks - Te Anau',
+    type: 'ホリデーパーク',
+    address: '128 Te Anau Terrace, Te Anau',
+    desc: 'テアナウ湖畔すぐ目の前＆FreshChoiceスーパー徒歩圏！自炊設備も充実していて、ミルフォード＆土ボタルの拠点に最高。',
+    webUrl: 'https://tasmanholidayparks.com/south-island/southland/te-anau/',
+    webLabel: '公式サイトを見る',
+    mapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace')
+  },
+  arrowtown: {
+    name: 'Cute 60s Cottage right in the village',
+    type: 'Airbnb（コテージ）',
+    address: '72 Buckingham Street, Arrowtown',
+    desc: '絵本みたいなアロータウンのメイン通り沿い！自転車レンタル店・カフェ・パブまで徒歩1分の可愛い60年代コテージ。',
+    webUrl: 'https://www.airbnb.jp/rooms/1257010637789732015',
+    webLabel: 'Airbnbで宿を見る',
+    mapUrl: gm('72 Buckingham Street, Arrowtown, New Zealand')
+  },
+  mackenzie: {
+    name: 'Casa Sol',
+    type: 'Airbnb（一軒家）',
+    address: '2 School Road, Fairlie',
+    desc: 'フェアリー中心部＆名物パイ店すぐ近くのモダンな3ベッドルーム一軒家。夜は裏庭から光害ほぼゼロの満天の天の川！',
+    webUrl: 'https://www.airbnb.jp/rooms/1338540359955233518',
+    webLabel: 'Airbnbで宿を見る',
+    mapUrl: gm('2 School Road, Fairlie, New Zealand')
+  },
+  akaroa: {
+    name: 'Beaufort House Akaroa',
+    type: 'ブティック B&B',
+    address: '42 Rue Grehan, Akaroa',
+    desc: '1878年築の歴史あるエレガントなブティックB&B！緑豊かな庭園と海景色、夕方のワイン＆カナッペ＆手作り朝食が自慢。',
+    webUrl: 'https://www.beauforthouse.co.nz/',
+    webLabel: 'B&B公式を見る',
+    mapUrl: gm('Beaufort House 42 Rue Grehan Akaroa')
+  }
+};
 
 export const STAY_GROUPS = [
   { id: 'departure', label: '出発（成田）',       overviewLabel: '出発日（都内 → 成田P1 → 機内泊）',     nights: '機内泊', dates: '12/23',       color: '#4B5B6B', days: [0] },
@@ -513,7 +558,49 @@ export const STAY_GROUPS = [
   { id: 'mackenzie', label: 'フェアリー',         overviewLabel: 'フェアリー（2連泊・アオラキ/テカポ拠点）', nights: '2泊', dates: '1/3–1/4',    color: '#1F5E85', days: [11, 12] },
   { id: 'akaroa',    label: 'アカロア',           overviewLabel: 'アカロア（2連泊）',                    nights: '2泊',    dates: '1/5–1/6',     color: '#A84A57', days: [13, 14] },
   { id: 'return',    label: '帰国',               overviewLabel: '帰国日（CHC → 成田P1出庫）',           nights: '帰国日', dates: '1/7',         color: '#6B5E52', days: [15] }
-];
+].map((g) => ({
+  ...g,
+  stay: STAYS_BY_GROUP[g.id] || null
+}));
+
+export const ACCOMMODATIONS = STAY_GROUPS
+  .filter((g) => g.stay)
+  .map((g, idx) => ({
+    order: idx + 1,
+    groupId: g.id,
+    areaLabel: g.label,
+    nights: g.nights,
+    dates: g.dates,
+    color: g.color,
+    days: g.days,
+    firstDay: g.days[0],
+    ...g.stay
+  }));
+
+export const TRIP_DAYS = [...DAYS_PART_1, ...DAYS_PART_2].map((d) => {
+  const route = DAILY_DRIVE_ROUTES[d.day];
+  const stayGroup = STAY_GROUPS.find((g) => g.stay && g.days.includes(d.day));
+  const stayInfo = stayGroup
+    ? {
+        ...stayGroup.stay,
+        nights: stayGroup.nights,
+        nightIndex: stayGroup.days.indexOf(d.day) + 1,
+        totalNights: stayGroup.days.length,
+        dates: stayGroup.dates
+      }
+    : null;
+  return {
+    ...d,
+    ...(stayInfo ? { stayInfo, stayMapUrl: stayInfo.mapUrl } : {}),
+    ...(route
+      ? {
+          driveRouteUrl: gmRoute(route.stops),
+          driveRouteLabel: route.label,
+          driveRouteDetail: route
+        }
+      : {})
+  };
+});
 
 export const TRIP_SUMMARY = {
   title: 'NZ南島 家族ロードトリップ',

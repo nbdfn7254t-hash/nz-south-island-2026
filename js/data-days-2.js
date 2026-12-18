@@ -450,9 +450,12 @@ export const DAYS_PART_2 = [
       },
       {
         time: '17:00–18:30',
-        title: 'フェアリーの宿へ移動（途中 Four Square Tekapo で夜ごはん調達も◎）',
+        title: 'フェアリーの宿「Casa Sol」へ移動（途中 Four Square Tekapo で夜ごはん調達も◎）',
         type: 'move',
-        desc: 'フェアリーのスーパーは19:00閉店なので、少し遅くなりそうならテカポ（21:00まで）で食材・軽食を買っておくと安心！',
+        desc: '2 School Road, Fairlie にある3ベッドルーム一軒家へチェックイン！フェアリーのスーパーは19:00閉店なので、少し遅くなりそうならテカポ（21:00まで）で食材・軽食を買っておくと安心！',
+        mapUrl: gm('2 School Road, Fairlie, New Zealand'),
+        webUrl: 'https://www.airbnb.jp/rooms/1338540359955233518',
+        webLabel: 'Airbnbで宿を見る',
         links: [
           { label: 'Four Square Tekapo（21:00まで）', mapUrl: gm('Four Square Tekapo') },
           { label: 'Four Square Fairlie（19:00まで）', mapUrl: gm('Four Square Fairlie') }
@@ -644,7 +647,7 @@ export const DAYS_PART_2 = [
       {
         id: 'd12_tekapo',
         title: 'Day 12 テカポ・アクティビティ候補（複数選択OK！）',
-        note: '※ホットプール＆農場ツアーは除外済み（Woodstoneで体験済のため）',
+        note: '※SUP・カヤック・ホットプール等の水着が必要なアクティビティ＆農場ツアーは除外済み',
         options: [
           {
             id: 'd12_act_discgolf',
@@ -681,14 +684,6 @@ export const DAYS_PART_2 = [
             desc: '観光客が少なく、テカポ湖のミルキーブルーと周囲の山々を静かに見渡せる気持ちいい丘のハイキング道。',
             mapUrl: gm('Cowans Hill Walkway Lake Tekapo'),
             webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/lake-tekapo-area/things-to-do/cowans-hill-track/'
-          },
-          {
-            id: 'd12_act_paddle',
-            name: 'Paddle Tekapo（カヤック / SUP 体験）',
-            tag: '湖の上で遊ぶ',
-            desc: '晴れて風のない日なら、あのミルキー・ターコイズの湖面へカヤックやSUPで直接漕ぎ出す爽快アクティビティ！',
-            mapUrl: gm('Paddle Tekapo Lake Tekapo'),
-            webUrl: 'https://www.mackenzienz.com/visit/paddle-tekapo/'
           },
           {
             id: 'd12_act_darksky',
@@ -797,10 +792,12 @@ export const DAYS_PART_2 = [
       },
       {
         time: '15:00頃',
-        title: 'アカロアの宿チェックイン（ワイン＆カナッペ付♪）',
+        title: 'Beaufort House Akaroa チェックイン（ワイン＆カナッペ付♪）',
         type: 'move',
-        desc: 'フランス風のかわいい港町アカロアに到着！宿のガーデンやラウンジでひと息。',
-        mapUrl: gm('Akaroa New Zealand')
+        desc: 'フランス風のかわいい港町アカロアに到着！42 Rue Grehan にある1878年築の歴史あるブティックB&Bのガーデンやラウンジでひと息。',
+        mapUrl: gm('Beaufort House 42 Rue Grehan Akaroa'),
+        webUrl: 'https://www.beauforthouse.co.nz/',
+        webLabel: 'B&B公式を見る'
       },
       {
         time: '15:45–17:45',

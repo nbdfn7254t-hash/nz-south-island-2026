@@ -937,6 +937,132 @@ img, svg {
   color: var(--ink-muted);
 }
 
+.schedule-stay-hotel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.schedule-stay-hotel-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.schedule-stay-hotel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Public Accommodations Directory (Overview) ---------- */
+.stays-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.stay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--stay-color, var(--primary));
+  border-radius: 14px;
+  padding: 14px 15px;
+  box-shadow: var(--shadow-xs, 0 1px 3px rgba(15, 36, 31, 0.05));
+}
+
+.stay-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stay-card-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.stay-type-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-soft, #F2EFE8);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+
+.stay-card-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--forest);
+}
+
+.stay-card-addr {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  word-break: break-word;
+}
+
+.stay-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.stay-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.day-stay-name {
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.day-stay-addr {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 2px 0 6px;
+}
+
+@media (min-width: 680px) {
+  .stays-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .stays-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .schedule-grid {
   display: grid;
   grid-template-columns: 1fr;

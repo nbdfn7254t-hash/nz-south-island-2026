@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, TRIP_SUMMARY } from './data-trip.js?v=20261216g';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216h';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -9,9 +9,9 @@ import {
   SURVIVAL_DICTIONARY,
   ONE_LANE_BRIDGE_SVG,
   gm
-} from './data-extras.js?v=20261216g';
+} from './data-extras.js?v=20261216h';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js?v=20261216g';
+import { decryptParentVault } from './parent-vault.js?v=20261216h';
 
 const store = new FamilyVoteStore();
 
@@ -487,6 +487,39 @@ function renderOverview() {
       </div>
     </section>
 
+    <!-- Public Accommodations Directory (All 6 Stays, Visible to Everyone) -->
+    <section class="section-block" id="stays-directory">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">ACCOMMODATIONS</p>
+          <h2 class="section-title">🏨 泊まるホテル・コテージ一覧（全6拠点・14泊）</h2>
+          <p class="section-sub">みんなで場所やお部屋の写真をチェックできるよう、全6拠点の宿情報とリンクをまとめています（※予約番号のみ右上の🔒親モード内）。</p>
+        </div>
+      </div>
+
+      <div class="stays-grid">
+        ${ACCOMMODATIONS.map((st) => `
+          <article class="stay-card" style="--stay-color:${st.color};">
+            <div class="stay-card-top">
+              <span class="stay-card-area">
+                <span class="schedule-stay-dot" aria-hidden="true"></span>
+                <span>${st.order}. ${escapeHtml(st.areaLabel)} · ${escapeHtml(st.nights)}（${escapeHtml(st.dates)}）</span>
+              </span>
+              <span class="stay-type-pill">${escapeHtml(st.type)}</span>
+            </div>
+            <h3 class="stay-card-name">${escapeHtml(st.name)}</h3>
+            <p class="stay-card-addr">📍 ${escapeHtml(st.address)}</p>
+            <p class="stay-card-desc">${escapeHtml(st.desc)}</p>
+            <div class="stay-card-actions">
+              <a class="map-chip map-chip-web" href="${st.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(st.webLabel)}</a>
+              <a class="map-chip" href="${st.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+              <button type="button" class="btn btn-outline btn-sm" data-go-day="${st.firstDay}">DAY ${st.firstDay}〜 →</button>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
     <!-- Master Overview Schedule (Grouped by Stay Location, incl. Departure Day) -->
     <section class="section-block">
       <div class="section-header">
@@ -506,6 +539,15 @@ function renderOverview() {
                 <span>${sg.id === 'departure' ? '🛫' : sg.id === 'return' ? '✈️' : '🏡'} ${escapeHtml(sg.overviewLabel)}</span>
               </span>
               <span class="schedule-stay-dates">${escapeHtml(sg.dates)}</span>
+              ${sg.stay ? `
+                <div class="schedule-stay-hotel-bar">
+                  <span>🏨 <span class="schedule-stay-hotel-name">${escapeHtml(sg.stay.name)}</span>（${escapeHtml(sg.stay.address)}）</span>
+                  <span class="schedule-stay-hotel-links">
+                    <a class="map-chip map-chip-web" href="${sg.stay.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(sg.stay.webLabel)}</a>
+                    <a class="map-chip" href="${sg.stay.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                  </span>
+                </div>
+              ` : ''}
             </div>
             <div class="schedule-grid">
               ${sg.days.map((dNum) => {
@@ -704,11 +746,24 @@ function renderDayDetail() {
           <div><strong>移動・距離：</strong>${escapeHtml(day.driveInfo)}</div>
         </div>
         <div class="day-meta-item">
-          <span>${isDeparture ? '✈️' : '🏡'}</span>
-          <div>
-            <strong>${isDeparture ? 'フライト・宿泊：' : '宿泊エリア：'}</strong>
-            <a href="${day.stayMapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 📍</a>
-            <span style="font-size:11.5px; color:var(--ink-muted);">${isDeparture ? '（※駐車場・フライトの予約番号は🔐親モード内）' : '（※宿の正確な番地は🔐親モード内）'}</span>
+          <span>${isDeparture ? '✈️' : day.stayInfo ? '🏨' : '🏡'}</span>
+          <div style="min-width:0;">
+            ${day.stayInfo ? `
+              <div>
+                <strong>宿泊先（${day.stayInfo.nightIndex}/${day.stayInfo.totalNights}泊目）：</strong>
+                <span class="day-stay-name">${escapeHtml(day.stayInfo.name)}</span>
+                <span class="stay-type-pill" style="margin-left:4px;">${escapeHtml(day.stayInfo.type)}</span>
+              </div>
+              <div class="day-stay-addr">📍 ${escapeHtml(day.stayInfo.address)} <span style="font-size:11px; color:var(--ink-muted);">（※予約番号は🔒親モード内）</span></div>
+              <div class="map-links-row">
+                <a class="map-chip map-chip-web" href="${day.stayInfo.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(day.stayInfo.webLabel)}</a>
+                <a class="map-chip" href="${day.stayInfo.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+              </div>
+            ` : `
+              <strong>${isDeparture ? 'フライト・宿泊：' : '帰国：'}</strong>
+              <a href="${day.stayMapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 📍</a>
+              <span style="font-size:11.5px; color:var(--ink-muted);">（※駐車場・フライトの予約番号は🔒親モード内）</span>
+            `}
           </div>
         </div>
       </div>
