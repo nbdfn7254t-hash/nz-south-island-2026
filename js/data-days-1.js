@@ -664,10 +664,13 @@ export const DAYS_PART_1 = [
       },
       {
         time: '13:30頃【必須】',
-        title: 'FreshChoice Te Anau で買い出し（翌日ミルフォード弁当も！）',
+        title: 'FreshChoice Te Anau で買い出し（🦟現地虫除け＆翌日ミルフォード弁当！）',
         type: 'important',
-        desc: '明日のミルフォード・サウンド終日ツアー（08:00発）に持っていくランチ・パン・フルーツ・飲み物をここで必ず購入！今夜の自炊食材を一緒に買ってもOK。',
-        mapUrl: gm('FreshChoice Te Anau')
+        desc: '【最重要①】日本の虫除けはフィヨルドの吸血ブヨ（サンドフライ）に効きにくいため、ここで必ずNZ現地の強力虫除け（天然系なら「Goodbye Sandfly」、強力DEET系なら「Bushman」や「Aerogard」）を購入！直後の苔の森＆明日のミルフォードで大活躍します。【最重要②】明日のミルフォード終日ツアー（08:00発）用ランチ・パン・フルーツ・飲み物も一緒に購入！（今夜の自炊食材もここでOK）',
+        mapUrl: gm('FreshChoice Te Anau'),
+        links: [
+          { label: 'Te Anau Pharmacy（薬局・虫除け品揃え◎）', mapUrl: gm('Te Anau Pharmacy') }
+        ]
       },
       {
         time: '14:30–16:45',
@@ -762,7 +765,7 @@ export const DAYS_PART_1 = [
     },
     nextDayPrep: [
       { id: 'prep_d5_1', text: '【最重要】明日07:50集合のミルフォード用ランチ・飲み物・おやつを冷蔵＆準備！' },
-      { id: 'prep_d5_2', text: '防水レインジャケット、フリース、酔い止め、虫除け（サンドフライ対策）をリュックに詰める' },
+      { id: 'prep_d5_2', text: '防水レインジャケット、フリース、酔い止め、テアナウで買った現地虫除け（Goodbye Sandfly等）をリュックに詰める！' },
       { id: 'prep_d5_3', text: 'スマホ＆カメラをフル充電（ミルフォードは電波ほぼ圏外なのでオフラインでも安心）' }
     ]
   },

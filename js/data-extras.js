@@ -269,8 +269,14 @@ export const AREA_SIDENOTES = {
       {
         name: 'FreshChoice Te Anau（街の中心・大型）',
         hours: '7:00–21:00',
-        note: '12/28に必ず翌日ミルフォード用のお弁当・パン・フルーツ・スナックを調達！',
+        note: '12/28に【必須】①現地虫除け（Goodbye Sandfly / Bushman等）②翌日ミルフォード用のお弁当・パン・フルーツ・飲み物を調達！',
         mapUrl: gm('FreshChoice Te Anau')
+      },
+      {
+        name: 'Te Anau Pharmacy（薬局・虫除け調達◎）',
+        hours: '9:00–17:30（日祝変動あり）',
+        note: 'サンドフライ用虫除け（Goodbye Sandfly 等）やかゆみ止め・酔い止めが揃う街の薬局。',
+        mapUrl: gm('Te Anau Pharmacy')
       },
       {
         name: 'Four Square Te Anau',
