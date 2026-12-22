@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216j';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216k';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -10,9 +10,19 @@ import {
   ONE_LANE_BRIDGE_SVG,
   NZ_TRIVIA_GUIDE,
   gm
-} from './data-extras.js?v=20261216j';
+} from './data-extras.js?v=20261216k';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js?v=20261216j';
+import { decryptParentVault } from './parent-vault.js?v=20261216k';
+import {
+  DAY_WEATHER_CONFIG,
+  NZTA_JOURNEY_PLANNER_URL,
+  METSERVICE_WARNINGS_URL,
+  GEONET_URL,
+  fetchLocationForecast,
+  extractDayForecast,
+  extractCurrentWeather,
+  describeUvIndex
+} from './weather.js?v=20261216k';
 
 const store = new FamilyVoteStore();
 
@@ -420,6 +430,98 @@ function mountDayRouteMap(day) {
   }, 80);
 }
 
+/* ---------- Live Weather & Road Status Helpers ---------- */
+let dayWeatherReqSeq = 0;
+
+async function mountDayWeather(dayNum, forceRefresh = false) {
+  const host = document.getElementById('day-weather-card');
+  if (!host) return;
+  const cfg = DAY_WEATHER_CONFIG[dayNum];
+  if (!cfg) return;
+
+  const reqId = ++dayWeatherReqSeq;
+  const body = host.querySelector('.wx-live-body');
+  if (body && forceRefresh) {
+    body.innerHTML = '<span class="wx-loading">最新データを取得中…</span>';
+  }
+
+  try {
+    const { data, fetchedAt } = await fetchLocationForecast(cfg.lat, cfg.lng, cfg.tz, forceRefresh);
+    if (reqId !== dayWeatherReqSeq) return; // user switched days mid-flight
+    const freshHost = document.getElementById('day-weather-card');
+    if (!freshHost) return;
+    const freshBody = freshHost.querySelector('.wx-live-body');
+    if (!freshBody) return;
+
+    const fc = extractDayForecast(data, cfg.isoDate);
+    const cur = extractCurrentWeather(data);
+    const updatedClock = new Date(fetchedAt).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+
+    if (fc) {
+      const uvText = fc.uvMax != null ? describeUvIndex(fc.uvMax) : '';
+      freshBody.innerHTML = `
+        <div class="wx-main-row">
+          <div class="wx-cond-wrap">
+            <span class="wx-icon" aria-hidden="true">${fc.icon}</span>
+            <div>
+              <div class="wx-cond-label">${escapeHtml(fc.label)}</div>
+              <div class="wx-temp-range">
+                <span class="wx-temp-hi">最高 ${fc.tempMax}°C</span>
+                <span class="wx-temp-sep">/</span>
+                <span class="wx-temp-lo">最低 ${fc.tempMin}°C</span>
+              </div>
+            </div>
+          </div>
+          <div class="wx-metrics-pills">
+            ${fc.precipProb != null ? `<span class="wx-metric-pill ${fc.precipProb >= 50 ? 'is-rain' : ''}">☔ 降水 ${fc.precipProb}%</span>` : ''}
+            ${fc.windMax != null ? `<span class="wx-metric-pill">💨 風 ${fc.windMax} km/h</span>` : ''}
+            ${uvText ? `<span class="wx-metric-pill ${fc.uvMax >= 8 ? 'is-uv' : ''}">☀️ ${escapeHtml(uvText)}</span>` : ''}
+            ${fc.sunrise && fc.sunset ? `<span class="wx-metric-pill">🌅 ${fc.sunrise} / 🌇 ${fc.sunset}</span>` : ''}
+          </div>
+        </div>
+        <div class="wx-updated-note">
+          ${cur ? `現在（${escapeHtml(cfg.location)}）：${cur.icon} ${cur.temp}°C · ` : ''}自動更新済（${updatedClock} 取得 · Open-Meteo）
+        </div>
+      `;
+    } else {
+      freshBody.innerHTML = `
+        <div class="wx-fallback-msg">
+          📅 予報対象日（${escapeHtml(cfg.isoDate)}）は現在16日予報の期間外です（日程が近づくと自動表示されます）。
+          ${cur ? `現在の${escapeHtml(cfg.location)}：${cur.icon} ${cur.temp}°C（${escapeHtml(cur.label)}）` : ''}
+        </div>
+      `;
+    }
+  } catch (_) {
+    if (reqId !== dayWeatherReqSeq) return;
+    const freshBody = document.querySelector('#day-weather-card .wx-live-body');
+    if (freshBody) {
+      freshBody.innerHTML = '<div class="wx-fallback-msg">⚠️ 通信オフラインまたは取得エラーのため、下の公式リンクから最新天気をご確認ください。</div>';
+    }
+  }
+}
+
+async function mountOverviewWeather() {
+  const el = document.getElementById('overview-live-wx');
+  if (!el) return;
+  try {
+    const cfg = DAY_WEATHER_CONFIG[1]; // Christchurch
+    const { data } = await fetchLocationForecast(cfg.lat, cfg.lng, cfg.tz, false);
+    const freshEl = document.getElementById('overview-live-wx');
+    if (!freshEl) return;
+    const cur = extractCurrentWeather(data);
+    const todayIso = data?.daily?.time?.[0];
+    const todayFc = todayIso ? extractDayForecast(data, todayIso) : null;
+    if (cur && todayFc) {
+      freshEl.innerHTML = `${cur.icon} <strong>クライストチャーチ現在 ${cur.temp}°C</strong>（${escapeHtml(cur.label)} · 今日 ${todayFc.tempMax}°/${todayFc.tempMin}° · ☔${todayFc.precipProb ?? 0}%）`;
+    } else if (cur) {
+      freshEl.innerHTML = `${cur.icon} <strong>クライストチャーチ現在 ${cur.temp}°C</strong>（${escapeHtml(cur.label)}）`;
+    }
+  } catch (_) {
+    const freshEl = document.getElementById('overview-live-wx');
+    if (freshEl) freshEl.textContent = '各日のしおりを開くと最新天気予報が自動表示されます';
+  }
+}
+
 /* ---------- View 1: Overview & Interactive Map ---------- */
 function renderOverview() {
   const hub = ROUTE_HUBS.find(h => h.id === state.selectedHubId) || ROUTE_HUBS[0];
@@ -454,6 +556,19 @@ function renderOverview() {
           <button type="button" class="btn btn-light" data-go-day="0">🛫 出発日（12/23）から見る</button>
           <button type="button" class="btn btn-ghost-white" data-tab="votes">🗳️ みんなの投票まとめ</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Live NZ Weather & Official Road/Alert Quick Bar -->
+    <section class="live-status-bar" aria-label="現地リアルタイム天気・道路状況">
+      <div class="live-status-left">
+        <span class="live-badge">LIVE</span>
+        <span class="live-wx-text" id="overview-live-wx">🌤️ 現地最新天気を取得中…</span>
+      </div>
+      <div class="live-status-links">
+        <a class="map-chip map-chip-road" href="${NZTA_JOURNEY_PLANNER_URL}" target="_blank" rel="noopener noreferrer">🚦 NZTA 道路・通行止め ↗</a>
+        <a class="map-chip map-chip-wx" href="${METSERVICE_WARNINGS_URL}" target="_blank" rel="noopener noreferrer">⚠️ MetService 気象警報 ↗</a>
+        <a class="map-chip" href="${GEONET_URL}" target="_blank" rel="noopener noreferrer">🌋 GeoNet 地震 ↗</a>
       </div>
     </section>
 
@@ -783,8 +898,34 @@ function renderDayDetail() {
         </div>
       </div>
 
+      ${(() => {
+        const wx = DAY_WEATHER_CONFIG[day.day];
+        if (!wx) return '';
+        return `
+          <div class="day-weather-card" id="day-weather-card" data-wx-day="${day.day}">
+            <div class="wx-card-head">
+              <div class="wx-head-title">
+                <span class="live-badge">LIVE</span>
+                <strong>${escapeHtml(wx.location)}の天気予報</strong>
+                <span class="wx-head-date">（${escapeHtml(day.dateShort)}）</span>
+              </div>
+              <button type="button" class="wx-refresh-btn" data-refresh-wx="${day.day}" title="最新天気を再取得">🔄 更新</button>
+            </div>
+            <div class="wx-live-body">
+              <span class="wx-loading">🌤️ 最新天気予報を取得中…</span>
+            </div>
+            <div class="wx-links-row">
+              <a class="map-chip map-chip-wx" href="${wx.forecastUrl}" target="_blank" rel="noopener noreferrer">🌤️ ${escapeHtml(wx.forecastLabel)} ↗</a>
+              <a class="map-chip map-chip-road" href="${wx.roadUrl}" target="_blank" rel="noopener noreferrer">🚦 ${escapeHtml(wx.roadLabel)} ↗</a>
+              ${wx.isNZ ? `<a class="map-chip" href="${METSERVICE_WARNINGS_URL}" target="_blank" rel="noopener noreferrer">⚠️ NZ気象警報 ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+      })()}
+
       ${day.driveRouteDetail ? (() => {
         const rt = day.driveRouteDetail;
+        const wx = DAY_WEATHER_CONFIG[day.day];
         const isOpen = state.dayRouteOpen;
         return `
           <div class="day-route-card ${isOpen ? 'is-open' : ''}">
@@ -836,7 +977,10 @@ function renderDayDetail() {
 
               <div class="day-route-footer">
                 <span class="day-route-footer-hint">番号ピンをタップで地点名を表示・地図は拡大移動OK</span>
-                ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップで全ルートを開く ↗</a>` : ''}
+                <div class="day-route-footer-actions">
+                  ${wx ? `<a class="btn btn-outline btn-sm" href="${wx.roadUrl}" target="_blank" rel="noopener noreferrer">🚦 ${escapeHtml(wx.roadLabel)} ↗</a>` : ''}
+                  ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップで全ルートを開く ↗</a>` : ''}
+                </div>
               </div>
             </div>
           </div>
@@ -1489,8 +1633,10 @@ function renderApp() {
   if (state.tab === 'overview') {
     main.innerHTML = renderOverview();
     mountSouthIslandMap();
+    mountOverviewWeather();
   } else if (state.tab === 'days') {
     main.innerHTML = renderDayDetail();
+    mountDayWeather(state.day, false);
     if (state.dayRouteOpen) {
       mountDayRouteMap(getDayByNumber(state.day));
     }
@@ -1532,6 +1678,14 @@ document.addEventListener('click', async (e) => {
   // Brand home
   if (target.closest('#brand-home-btn')) {
     navigateTo('overview');
+    return;
+  }
+
+  // Manual weather refresh
+  const refreshWxBtn = target.closest('[data-refresh-wx]');
+  if (refreshWxBtn) {
+    mountDayWeather(Number(refreshWxBtn.dataset.refreshWx), true);
+    showToast('🌤️ 最新の天気予報を再取得しています…');
     return;
   }
 

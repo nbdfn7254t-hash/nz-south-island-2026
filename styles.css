@@ -3154,3 +3154,230 @@ img, svg {
   }
 }
 
+/* ---------- Live Weather & NZTA Road Status Widgets ---------- */
+.live-status-bar {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #F2FAF9 0%, #EEF6FB 100%);
+  border: 1px solid rgba(11, 110, 117, 0.22);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.live-status-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  background: #0B6E75;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.live-wx-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.live-status-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-chip-wx {
+  background: #EAF4FC;
+  border-color: rgba(24, 102, 168, 0.28);
+  color: #14538A;
+}
+
+.map-chip-wx:hover {
+  background: #D9ECFA;
+}
+
+.map-chip-road {
+  background: #FFF4E8;
+  border-color: rgba(200, 90, 50, 0.30);
+  color: #9A3B1B;
+}
+
+.map-chip-road:hover {
+  background: #FFE7CE;
+}
+
+.day-weather-card {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #F4FAFB 0%, #F7FAF6 100%);
+  border: 1px solid rgba(11, 110, 117, 0.2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wx-head-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--forest);
+}
+
+.wx-head-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.wx-refresh-btn {
+  border: 1px solid rgba(11, 110, 117, 0.25);
+  background: #FFFFFF;
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wx-refresh-btn:hover {
+  background: var(--primary-soft);
+}
+
+.wx-live-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wx-loading,
+.wx-fallback-msg {
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.wx-main-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.wx-cond-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wx-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.wx-cond-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.wx-temp-range {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-num);
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.wx-temp-hi {
+  color: #C84B24;
+}
+
+.wx-temp-sep {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.wx-temp-lo {
+  color: #16659C;
+}
+
+.wx-metrics-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wx-metric-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.wx-metric-pill.is-rain {
+  background: #EAF4FC;
+  border-color: rgba(22, 101, 156, 0.3);
+  color: #14538A;
+}
+
+.wx-metric-pill.is-uv {
+  background: #FFF3E0;
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #9A4A05;
+}
+
+.wx-updated-note {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.wx-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.day-route-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
