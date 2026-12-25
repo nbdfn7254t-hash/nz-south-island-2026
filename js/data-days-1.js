@@ -318,178 +318,97 @@ export const DAYS_PART_1 = [
     badge: 'ボクシングデー',
     areaId: 'chc',
     areaShort: 'クライストチャーチ',
-    title: 'レトロトラム＆絶景ゴンドラ、気分で選ぶカフェ＆ディナー',
-    driveInfo: '市内 ⇄ ゴンドラ山麓駅（片道 約15分 / 10km）',
+    title: '絶景ゴンドラ、C1 Espresso、ボクシングデー買物＆トラム→Riverside Market',
+    driveInfo: '市内 ⇄ ゴンドラ山麓駅（片道 約15分 / 10km・午後は完全徒歩＆トラム！）',
     stayLabel: 'クライストチャーチ中心部ホテル（3泊目）',
     stayMapUrl: gm('Cathedral Square Christchurch'),
-    highlight: '海とサザンアルプスを一望するポートヒルズ展望ウォーク＆昨日のご馳走の後は自由にグルメ選び！',
+    highlight: '10時発で絶景ゴンドラ→名物エアチューブC1 Espresso→ホテル周辺ボクシングデー一筆書き買物→夕方はレトロトラムでRiverside Marketへ！',
     timeline: [
       {
-        time: '08:00頃',
-        title: 'ホテル朝食（Gumption Restaurant）',
+        time: '08:30–09:45',
+        title: 'ホテル朝食（Gumption Restaurant）＆出発準備',
         type: 'meal',
-        desc: 'ゆっくり朝ごはんを食べて出発。',
+        desc: 'ゆっくり朝食をとって10:00出発に向けて準備。',
         mapUrl: gm('Gumption Restaurant Christchurch')
       },
       {
-        time: '09:30–13:30',
-        title: 'Christchurch Tram & Gondola Combo【予約済】＋ Port Hills 展望ウォーク',
+        time: '10:00–12:15',
+        title: 'Christchurch Gondola【予約済】＋ 展望ウォーク',
         type: 'booked',
-        desc: 'レトロな路面電車（全18駅乗り降り自由）で市内を巡り、車でゴンドラへ！標高約500mの山頂からはリトルトン港・太平洋・サザンアルプスを一望する360度絶景が広がります。',
+        desc: '10:00ホテル発（車約15分）→ 標高約500mの山頂からリトルトン港・太平洋・サザンアルプスの360度絶景を満喫！軽めの展望ウォーク（Cavendish Bluffs Lookout 往復30分）やDiscovery Rideもおすすめ。12:00発 → 12:15ホテル帰着（バレー駐車に車を戻して午後は完全徒歩＆トラム！）。',
         webUrl: 'https://www.christchurchattractions.nz/christchurch-gondola/',
+        webLabel: 'ゴンドラ公式を見る',
         links: [
-          { label: 'Christchurch Tram（乗り場）', mapUrl: gm('Christchurch Tram Cathedral Junction') },
-          { label: 'Christchurch Gondola', mapUrl: gm('Christchurch Gondola') },
-          { label: 'Port Hills クレーターリム', mapUrl: gm('Crater Rim Walkway Christchurch Gondola') }
+          { label: 'Christchurch Gondola（山麓駅）', mapUrl: gm('Christchurch Gondola') },
+          { label: 'Port Hills クレーターリム展望', mapUrl: gm('Crater Rim Walkway Christchurch Gondola') }
         ]
       },
       {
-        time: '12:30頃',
-        title: 'ランチ（投票で決めよう！）',
-        type: 'vote',
-        desc: 'ゴンドラ山頂の景色を見ながら食べるか、市内の Riverside Market で軽めに食べるか選択。',
-        mapUrl: gm('Red Rock Cafe Christchurch Gondola')
+        time: '12:30–13:45',
+        title: 'ランチ：C1 Espresso（名物エアチューブ配送カフェ！）',
+        type: 'meal',
+        desc: 'ホテルから徒歩約6分（土曜 07:00–17:00 営業）。1932年築の旧郵便局を改装した名物カフェで、注文したスライダーバーガーやカーリーポテトが天井のエアチューブを「シュッ！」と飛んでテーブルに届きます！本格コーヒーも絶品（※12/26は祝日サーチャージあり）。',
+        webUrl: 'https://www.c1espresso.co.nz/',
+        webLabel: 'C1 Espresso 公式を見る',
+        mapUrl: gm('C1 Espresso Christchurch')
       },
       {
-        time: '14:00–17:30',
-        title: '午後アクティビティ＆カフェ・スイーツ巡り（投票！）',
-        type: 'vote',
-        desc: 'キウイに会える自然公園や地震ミュージアム、人気のジェラート＆ベーカリーからその日の体力でチョイス！',
-        mapUrl: gm('New Regent Street Christchurch')
+        time: '13:45–16:30',
+        title: 'ボクシングデー・ショッピング一筆書きルート（ホテル徒歩圏）',
+        type: 'activity',
+        desc: '12/26はNZ最大のビッグセール「Boxing Day」！ほとんどのお店が17:00閉店なので、C1 Espresso（南）からホテル（北）へ一筆書きで巡ります：① High Street周辺（おしゃれセレクト系）→ ② The Crossing（H&M、Cotton On、Mecca、Country Road等の最新モール）→ ③ Cashel Mall（Icebreaker・Kathmandu・Macpac等のNZメリノウール＆アウトドア、書店Whitcoulls）→ ④ 老舗デパート Ballantynes（10:00–17:00）。16:30頃に徒歩3分のホテルへ戻り、買い物袋を部屋に置いて手ぶらに！',
+        webUrl: 'https://www.ballantynes.co.nz/',
+        webLabel: 'Ballantynes 公式を見る',
+        links: [
+          { label: 'High Street エリア', mapUrl: gm('High Street Christchurch') },
+          { label: 'The Crossing（モール）', mapUrl: gm('The Crossing Christchurch') },
+          { label: 'Cashel Mall（歩行者天国）', mapUrl: gm('Cashel Mall Christchurch') },
+          { label: 'Ballantynes（老舗デパート）', mapUrl: gm('Ballantynes Christchurch') }
+        ]
       },
       {
-        time: '18:30頃',
-        title: '夕食（昨日のBig Dinner明けなので軽め＆自由系も◎）',
-        type: 'vote',
-        desc: '最有力は夜22時まで開いている Riverside Market！他にも洋食ガストロパブなど充実。',
+        time: '16:45–18:15',
+        title: 'Christchurch Tram（レトロトラム）【予約済】＆ スイーツ休憩',
+        type: 'booked',
+        desc: '夏期は 20:00 まで運行（最終便は Stop 1 を 19:00 発・1周約50分・10〜15分間隔）。ホテル目の前の Stop 2（Cathedral Square）または Stop 1（Cathedral Junction）から乗車！途中で Stop 18（New Regent St）に降りて Rollickin Gelato で休憩も◎。最後は Stop 4（Riverside Market）で下車すればディナー会場の目の前に横付けできます！',
+        webUrl: 'https://trammap.nz',
+        webLabel: '🚃 トラム停留所＆ライブ地図 (trammap.nz)',
+        links: [
+          { label: 'Stop 2 Cathedral Square（ホテル前）', mapUrl: gm('Cathedral Square Christchurch') },
+          { label: 'Stop 1 Cathedral Junction（発券所）', mapUrl: gm('Christchurch Tram Cathedral Junction') },
+          { label: 'Rollickin Gelato（Stop 18 すぐ）', mapUrl: gm('Rollickin Gelato Cafe 35 New Regent Street Christchurch') }
+        ]
+      },
+      {
+        time: '18:15–20:00',
+        title: 'ディナー：Riverside Market（トラム Stop 4 直結・22:00まで営業）',
+        type: 'meal',
+        desc: '12/26（土）は 07:30–22:00 営業！グルメバーガー、ギリシャ料理、ピザ、クラフトビール、スイーツなど家族それぞれ好きなものを買って2階席や川沿いでワイワイ。昨日のご馳走明けにもぴったりの自由スタイルです。夕食後は徒歩4分でホテルへ戻り、翌朝のダニーデン出発準備！',
+        webUrl: 'https://riverside.nz/dine-drink',
+        webLabel: 'Riverside Market お店一覧',
         mapUrl: gm('Riverside Market Christchurch')
       }
     ],
     voteGroups: [
       {
-        id: 'd3_lunch',
-        title: 'Day 3 ランチ候補',
-        options: [
-          {
-            id: 'd3_lunch_redrock',
-            name: 'Red Rock Cafe（ゴンドラ山頂）',
-            tag: '絶景カフェ',
-            desc: 'ゴンドラ山頂駅に併設された絶景カフェ！海と山並みの360度パノラマを眺めながら、パイやサンドイッチ、フラットホワイトで気軽にランチ。',
-            mapUrl: gm('Red Rock Cafe Christchurch Gondola'),
-            webUrl: 'https://www.christchurchattractions.nz/christchurch-gondola/'
-          },
-          {
-            id: 'd3_lunch_riverside',
-            name: 'Riverside Market（市内中心部）',
-            tag: '選択肢豊富',
-            desc: 'シーフード、焼きたてベーカリー、グルメバーガー、ホワイトベイト・フリッター探しにも◎！食べたいものが分かれても全員満足できる屋内フードホール。',
-            mapUrl: gm('Riverside Market Christchurch'),
-            webUrl: 'https://riverside.nz/dine-drink'
-          }
-        ]
-      },
-      {
-        id: 'd3_pm_act',
-        title: 'Day 3 午後アクティビティ候補（自由時間）',
-        options: [
-          {
-            id: 'd3_act_willowbank',
-            name: 'Willowbank Wildlife Reserve（キウイ鑑賞＆動物ふれあい）',
-            tag: '国鳥キウイ',
-            desc: 'NZ固有の「ビッグ5」（国鳥キウイ、ケア、カカ、タカヘ、古代爬虫類トゥアタラ）に会える自然公園！ガラスなしの暗室でキウイ鑑賞＆ワラビーや大ウナギへの餌やりも楽しい（車で約20分）。',
-            mapUrl: gm('Willowbank Wildlife Reserve Christchurch'),
-            webUrl: 'https://willowbank.co.nz/'
-          },
-          {
-            id: 'd3_act_quakecity',
-            name: 'Quake City（地震＆復興ミュージアム）',
-            tag: '学び＆屋内',
-            desc: 'カンタベリー博物館が運営する地震と復興の体験型ミュージアム。大聖堂の尖塔の実物展示や液状化実験など、紙の大聖堂とセットで見ると街の物語がぐっと深まります。',
-            mapUrl: gm('Quake City Christchurch'),
-            webUrl: 'https://quakecity.co.nz/'
-          },
-          {
-            id: 'd3_act_chill',
-            name: '街歩き＆ボクシングデー・ショッピングを満喫',
-            tag: 'のんびり',
-            desc: 'The Terrace や Cashel Street 周辺でおしゃれ雑貨・アウトドアブランドを見て回る。',
-            mapUrl: gm('The Crossing Christchurch')
-          }
-        ]
-      },
-      {
         id: 'd3_cafe',
-        title: 'Day 3 カフェ・スイーツ候補',
+        title: 'Day 3 スイーツ・休憩立ち寄り候補（トラム途中下車◎）',
         options: [
           {
             id: 'd3_cafe_rollickin',
-            name: 'Rollickin Gelato Cafe（New Regent St）',
+            name: 'Rollickin Gelato Cafe（New Regent St / Stop 18）',
             tag: '名物ジェラート',
-            desc: 'パステルカラーの可愛い通りにある行列必至の地元No.1ジェラート店！毎日店内で作る濃厚ジェラート＆ホーキーポーキーやブラウニー乗せが最高。',
+            desc: 'パステルカラーの可愛い通りにある地元No.1ジェラート店！濃厚ホーキーポーキーやブラウニー乗せが最高。',
             mapUrl: gm('Rollickin Gelato Cafe 35 New Regent Street Christchurch'),
             webUrl: 'https://www.rollickin.co.nz/'
           },
           {
             id: 'd3_cafe_quad',
-            name: 'Quad Eatery & Grace Patisserie',
+            name: 'Quad Eatery & Grace Patisserie（Arts Centre / Stop 12）',
             tag: '極上パティスリー',
-            desc: 'アートセンター内にある宝石みたいなフランス菓子店！サクサクのクロワッサン、季節のプチガトー、マカロンと本格コーヒーで優雅なティータイム。',
+            desc: 'アートセンター内にある宝石みたいなフランス菓子店！サクサクのクロワッサンやプチガトーで優雅なティータイム。',
             mapUrl: gm('Grace Patisserie Christchurch'),
             webUrl: 'https://www.gracepatisserie.nz/'
-          },
-          {
-            id: 'd3_cafe_c1',
-            name: 'C1 Espresso（名物チューブ配送カフェ！）',
-            tag: 'エンタメ系',
-            desc: '1932年築の旧郵便局を改装した名物カフェ！注文したスライダーバーガーやカーリーポテトが天井のエアチューブを「シュッ！」と飛んでテーブルに届く仕掛けに大盛り上がり。',
-            mapUrl: gm('C1 Espresso Christchurch'),
-            webUrl: 'https://www.c1espresso.co.nz/'
-          },
-          {
-            id: 'd3_cafe_sumner',
-            name: 'The Beach Sumner / Scarborough Fare',
-            tag: '海辺カフェ',
-            desc: 'ゴンドラ後に海辺へ抜けるなら、波音を聞きながらのんびりティータイム。',
-            mapUrl: gm('The Beach Sumner Christchurch')
-          }
-        ]
-      },
-      {
-        id: 'd3_dinner',
-        title: 'Day 3 夕食候補（ラム＆アジア料理なし）',
-        note: '昨日のクリスマスディナーの翌日なので軽め・自由選択が人気！',
-        options: [
-          {
-            id: 'd3_din_riverside',
-            name: 'Riverside Market（最有力・22:00まで営業）',
-            tag: 'イチオシ',
-            desc: '2階テラスや川沿い席も開放的！家族それぞれが「今日は軽め」「揚げたてフィッシュ＆チップス」「本格ピザ」と自由に選べて、昨日のご馳走明けにぴったり。',
-            mapUrl: gm('Riverside Market Christchurch'),
-            webUrl: 'https://riverside.nz/dine-drink'
-          },
-          {
-            id: 'd3_din_pomeroys',
-            name: 'Pomeroy\'s Old Brewery Inn',
-            tag: '英国風ガストロパブ',
-            desc: '旧醸造所の歴史ある空間で30種以上のクラフトビールと絶品パブ料理（ステーキ、フィッシュ＆チップス、手作りパイなど）が楽しめる地元の名店。',
-            mapUrl: gm('Pomeroys Old Brewery Inn Christchurch'),
-            webUrl: 'https://neatplaces.co.nz/places/christchurch/eat-drink/pomeroys-old-brewery-inn'
-          },
-          {
-            id: 'd3_din_fiddlesticks',
-            name: 'Fiddlesticks Restaurant & Bar',
-            tag: 'モダン洋食',
-            desc: 'アートセンター向かいの洗練された人気ビストロ！地元産シーフード、グリル料理、みんなで取り分けやすいシェアプレートが美味しい。',
-            mapUrl: gm('Fiddlesticks Restaurant and Bar Christchurch'),
-            webUrl: 'https://fiddlesticksbar.co.nz/'
-          },
-          {
-            id: 'd3_din_curators',
-            name: 'Curator\'s House（植物園内）',
-            tag: 'スパニッシュタパス',
-            desc: 'クライストチャーチ植物園の緑に囲まれた1920年築チューダー様式の洋館レストラン！魚介たっぷりのパエリアやスパニッシュ・タパスを庭のテラスで。',
-            mapUrl: gm('Curators House Restaurant Christchurch'),
-            webUrl: 'https://www.curatorshouse.co.nz/'
           }
         ]
       }

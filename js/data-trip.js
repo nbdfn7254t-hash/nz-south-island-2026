@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216k';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216k';
-import { gm, gmRoute } from './data-extras.js?v=20261216k';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216l';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216l';
+import { gm, gmRoute } from './data-extras.js?v=20261216l';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -86,23 +86,27 @@ const DAILY_DRIVE_ROUTES = {
   },
   3: {
     mode: 'car',
-    modeLabel: '🚗 今日の移動ルート',
-    totalTime: '計 約30分',
+    modeLabel: '🚗 午前ゴンドラ往復（午後は完全徒歩＆トラム！）',
+    totalTime: '車 計 約30分',
     totalKm: '約20 km',
-    label: '市内中心部 ⇄ ゴンドラ山麓駅 → Riverside Market',
+    label: 'ホテル ⇄ ゴンドラ山麓駅 → 午後は C1 Espresso・買物・トラム・Riverside Market',
     stops: [
       'Cathedral Square Christchurch',
       'Christchurch Gondola',
+      'C1 Espresso Christchurch',
       'Riverside Market Christchurch'
     ],
     points: [
-      { name: '市内中心部（トラム）', lat: -43.5310, lng: 172.6366 },
+      { name: 'ホテル（大聖堂広場・Stop 2）', lat: -43.5310, lng: 172.6366 },
       { name: 'Christchurch Gondola', lat: -43.5724, lng: 172.7073 },
-      { name: 'Riverside Market', lat: -43.5333, lng: 172.6344 }
+      { name: 'C1 Espresso（ランチ）', lat: -43.5345, lng: 172.6396 },
+      { name: 'Riverside Market（Stop 4）', lat: -43.5333, lng: 172.6344 }
     ],
     legs: [
-      { from: '① 市内中心部', to: '② Christchurch Gondola', duration: '約15分', distance: '10 km', note: '午前はレトロトラムで市内周遊' },
-      { from: '② ゴンドラ山麓駅', to: '③ Riverside Market（中心部）', duration: '約15分', distance: '10 km', note: 'Willowbankへ行く場合は車で約20分' }
+      { from: '① ホテル（10:00発）', to: '② Christchurch Gondola', duration: '車 約15分', distance: '10 km', note: '山頂360度絶景＆Cavendish Bluffs展望ウォーク' },
+      { from: '② ゴンドラ山麓駅（12:00発）', to: '① ホテル（バレー駐車）', duration: '車 約15分', distance: '10 km', note: '車を戻して午後は完全徒歩＆トラム！' },
+      { from: '① ホテル', to: '③ C1 Espresso → The Crossing → Ballantynes', duration: '徒歩 2〜6分', distance: '市内徒歩圏', note: '一筆書きでボクシングデー買物→ホテルに荷物置き' },
+      { from: '① Stop 2（トラム乗車）', to: '④ Riverside Market（Stop 4下車）', duration: 'トラム 1周約50分', distance: '乗降自由', note: 'Stop 18（Rollickin Gelato）途中下車も◎' }
     ]
   },
   4: {
