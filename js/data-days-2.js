@@ -952,7 +952,7 @@ export const DAYS_PART_2 = [
         time: '14:00–15:30',
         title: 'Fishermans Bay Garden（海を見下ろす天空の秘密花園）【予約済】',
         type: 'booked',
-        desc: '太平洋の断崖絶壁の上に広がる花と緑のプライベートガーデン！海を見下ろす絶景ベンチで紅茶・コーヒーをいただきながらゆったり散策（⚠️現地現金 50 NZD のみ・18歳未満無料）。',
+        desc: '太平洋の断崖絶壁の上に広がる花と緑のプライベートガーデン！海を見下ろす絶景ベンチで紅茶・コーヒーをいただきながらゆったり散策（🎬 キラキラの海を見下ろす緑の丘と木陰は、ミセスCM『点描の唄（光篇）』そっくりの注目絶景！／⚠️現地現金 50 NZD のみ・18歳未満無料）。',
         mapUrl: gm('Fishermans Bay Garden Akaroa'),
         webUrl: 'https://www.fishermansbay.nz/'
       },

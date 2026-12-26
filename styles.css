@@ -1698,6 +1698,70 @@ img, svg {
   border-color: rgba(200, 90, 50, 0.55);
 }
 
+.map-chip-apple {
+  background: #F2F4F7;
+  color: #1F2937 !important;
+  border-color: rgba(31, 41, 55, 0.22);
+}
+
+.map-chip-apple:hover {
+  background: #E5E9F0;
+  border-color: rgba(31, 41, 55, 0.4);
+}
+
+.map-chip-pair {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 110, 117, 0.24);
+  background: var(--primary-soft);
+  max-width: 100%;
+}
+
+.map-chip-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  padding: 4px 8px 4px 10px;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.map-chip-main:hover {
+  background: #D0EAEB;
+}
+
+.map-chip-gbadge {
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.78;
+}
+
+.map-chip-alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1F2937 !important;
+  background: #F2F4F7;
+  border-left: 1px solid rgba(11, 110, 117, 0.18);
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.map-chip-alt:hover {
+  background: #E2E7EE;
+}
+
 .day-route-card {
   margin-top: 12px;
   border-radius: 14px;

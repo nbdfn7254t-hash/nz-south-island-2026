@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216m';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261226a';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -9,10 +9,11 @@ import {
   SURVIVAL_DICTIONARY,
   ONE_LANE_BRIDGE_SVG,
   NZ_TRIVIA_GUIDE,
-  gm
-} from './data-extras.js?v=20261216m';
+  gm,
+  toAppleMapsUrl
+} from './data-extras.js?v=20261226a';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js?v=20261216m';
+import { decryptParentVault } from './parent-vault.js?v=20261226a';
 import {
   DAY_WEATHER_CONFIG,
   NZTA_JOURNEY_PLANNER_URL,
@@ -22,7 +23,7 @@ import {
   extractDayForecast,
   extractCurrentWeather,
   describeUvIndex
-} from './weather.js?v=20261216m';
+} from './weather.js?v=20261226a';
 
 const store = new FamilyVoteStore();
 
@@ -62,6 +63,21 @@ function escapeHtml(str) {
 
 function formatBold(str) {
   return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+function renderMapChips(googleUrl, label = '') {
+  if (!googleUrl) return '';
+  const appleUrl = toAppleMapsUrl(googleUrl);
+  const gText = label ? `📍 ${escapeHtml(label)}（Google）` : '📍 Googleマップ';
+  const aText = label ? `🍎 ${escapeHtml(label)}（Apple）` : '🍎 Appleマップ';
+  return `<a class="map-chip" href="${googleUrl}" target="_blank" rel="noopener noreferrer">${gText}</a><a class="map-chip map-chip-apple" href="${appleUrl}" target="_blank" rel="noopener noreferrer">${aText}</a>`;
+}
+
+function renderSpotLinkChip(lk) {
+  if (!lk || !lk.mapUrl) return '';
+  const appleUrl = toAppleMapsUrl(lk.mapUrl);
+  const lbl = escapeHtml(lk.label);
+  return `<span class="map-chip-pair"><a class="map-chip-main" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer" title="${lbl}をGoogleマップで開く">📍 ${lbl} <span class="map-chip-gbadge">G</span></a><a class="map-chip-alt" href="${appleUrl}" target="_blank" rel="noopener noreferrer" title="${lbl}をAppleマップで開く" aria-label="${lbl}をAppleマップで開く">🍎</a></span>`;
 }
 
 let toastTimer = null;
@@ -149,6 +165,7 @@ function renderHubDetailInner(hub) {
           return `<button type="button" class="btn btn-primary btn-sm" data-go-day="${dNum}">${formatDayLabel(dNum)}（${dObj.dateShort}）を開く →</button>`;
         }).join('')}
         <a href="${hub.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📍 Googleマップ</a>
+        <a href="${toAppleMapsUrl(hub.mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🍎 Appleマップ</a>
       </div>
     </div>
   `;
@@ -629,7 +646,7 @@ function renderOverview() {
             <p class="stay-card-desc">${escapeHtml(st.desc)}</p>
             <div class="stay-card-actions">
               <a class="map-chip map-chip-web" href="${st.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(st.webLabel)}</a>
-              <a class="map-chip" href="${st.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+              ${renderMapChips(st.mapUrl)}
               <button type="button" class="btn btn-outline btn-sm" data-go-day="${st.firstDay}">DAY ${st.firstDay}〜 →</button>
             </div>
           </article>
@@ -661,7 +678,7 @@ function renderOverview() {
                   <span>🏨 <span class="schedule-stay-hotel-name">${escapeHtml(sg.stay.name)}</span>（${escapeHtml(sg.stay.address)}）</span>
                   <span class="schedule-stay-hotel-links">
                     <a class="map-chip map-chip-web" href="${sg.stay.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(sg.stay.webLabel)}</a>
-                    <a class="map-chip" href="${sg.stay.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                    ${renderMapChips(sg.stay.mapUrl)}
                   </span>
                 </div>
               ` : ''}
@@ -742,8 +759,8 @@ function renderVoteGroup(group) {
                   <p class="vote-option-desc">${escapeHtml(opt.desc)}</p>
                   <div class="map-links-row">
                     ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
-                    ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
-                    ${(opt.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
+                    ${opt.mapUrl ? renderMapChips(opt.mapUrl) : ''}
+                    ${(opt.links || []).map(lk => renderSpotLinkChip(lk)).join('')}
                   </div>
                 </div>
 
@@ -887,12 +904,13 @@ function renderDayDetail() {
               <div class="day-stay-addr">📍 ${escapeHtml(day.stayInfo.address)} <span style="font-size:11px; color:var(--ink-muted);">（※予約番号は🔒親モード内）</span></div>
               <div class="map-links-row">
                 <a class="map-chip map-chip-web" href="${day.stayInfo.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(day.stayInfo.webLabel)}</a>
-                <a class="map-chip" href="${day.stayInfo.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                ${renderMapChips(day.stayInfo.mapUrl)}
               </div>
             ` : `
               <strong>${isDeparture ? 'フライト・宿泊：' : '帰国：'}</strong>
-              <a href="${day.stayMapUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(day.stayLabel)} 📍</a>
+              <span>${escapeHtml(day.stayLabel)}</span>
               <span style="font-size:11.5px; color:var(--ink-muted);">（※駐車場・フライトの予約番号は🔒親モード内）</span>
+              ${day.stayMapUrl ? `<div class="map-links-row" style="margin-top:4px;">${renderMapChips(day.stayMapUrl)}</div>` : ''}
             `}
           </div>
         </div>
@@ -979,7 +997,8 @@ function renderDayDetail() {
                 <span class="day-route-footer-hint">番号ピンをタップで地点名を表示・地図は拡大移動OK</span>
                 <div class="day-route-footer-actions">
                   ${wx ? `<a class="btn btn-outline btn-sm" href="${wx.roadUrl}" target="_blank" rel="noopener noreferrer">🚦 ${escapeHtml(wx.roadLabel)} ↗</a>` : ''}
-                  ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップで全ルートを開く ↗</a>` : ''}
+                  ${day.driveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.driveRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Googleマップで全ルート ↗</a>` : ''}
+                  ${day.appleDriveRouteUrl ? `<a class="btn btn-outline btn-sm" href="${day.appleDriveRouteUrl}" target="_blank" rel="noopener noreferrer">🍎 Appleマップでルート ↗</a>` : ''}
                 </div>
               </div>
             </div>
@@ -993,7 +1012,7 @@ function renderDayDetail() {
       <div class="day-main-col">
         <!-- Timeline Card -->
         <section class="card">
-          <h2 class="card-title">🕒 タイムライン（🌐でお店・公式／📍でGoogleマップ）</h2>
+          <h2 class="card-title">🕒 タイムライン（🌐公式／📍Google・🍎Appleマップ）</h2>
           <div class="timeline-list">
             ${day.timeline.map((item) => {
               const badgeHtml = item.type === 'booked'
@@ -1025,8 +1044,8 @@ function renderDayDetail() {
                     <p class="timeline-desc">${escapeHtml(item.desc)}</p>
                     <div class="map-links-row">
                       ${item.webUrl ? `<a class="map-chip map-chip-web" href="${item.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(item.webLabel || 'お店・公式を見る')}</a>` : ''}
-                      ${item.mapUrl ? `<a class="map-chip" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
-                      ${(item.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
+                      ${item.mapUrl ? renderMapChips(item.mapUrl) : ''}
+                      ${(item.links || []).map(lk => renderSpotLinkChip(lk)).join('')}
                     </div>
                   </div>
                 </article>
@@ -1045,8 +1064,8 @@ function renderDayDetail() {
                 <p><strong>運賃：</strong>${escapeHtml(day.transportGuide.bus.fare)}</p>
                 <p><strong>ダイヤ：</strong>${escapeHtml(day.transportGuide.bus.scheduleNote)}</p>
                 <div class="map-links-row" style="margin-bottom:10px;">
-                  <a class="map-chip" href="${day.transportGuide.bus.boardMapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(day.transportGuide.bus.boardStop)}</a>
-                  <a class="map-chip" href="${day.transportGuide.bus.dropMapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(day.transportGuide.bus.dropStop)}</a>
+                  ${renderSpotLinkChip({ label: day.transportGuide.bus.boardStop, mapUrl: day.transportGuide.bus.boardMapUrl })}
+                  ${renderSpotLinkChip({ label: day.transportGuide.bus.dropStop, mapUrl: day.transportGuide.bus.dropMapUrl })}
                 </div>
                 <p style="margin-bottom:4px;"><strong>往路（アロータウン発）：</strong></p>
                 <div class="timetable-pills">
@@ -1063,7 +1082,7 @@ function renderDayDetail() {
                 <p><strong>メリット：</strong>${escapeHtml(day.transportGuide.carAlt.pros)}</p>
                 <p><strong>注意点：</strong>${escapeHtml(day.transportGuide.carAlt.cons)}</p>
                 <div class="map-links-row">
-                  ${day.transportGuide.carAlt.links.map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
+                  ${day.transportGuide.carAlt.links.map(lk => renderSpotLinkChip(lk)).join('')}
                 </div>
               </div>
             </div>
@@ -1081,8 +1100,8 @@ function renderDayDetail() {
                   <h4>${escapeHtml(s.step)}</h4>
                   <p>${escapeHtml(s.desc)}</p>
                   <div class="map-links-row">
-                    ${s.mapUrl ? `<a class="map-chip" href="${s.mapUrl}" target="_blank" rel="noopener noreferrer">📍 エリア（Googleマップ）</a>` : ''}
-                    ${(s.links || []).map(lk => `<a class="map-chip" href="${lk.mapUrl}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(lk.label)}</a>`).join('')}
+                    ${s.mapUrl ? renderMapChips(s.mapUrl, 'エリア') : ''}
+                    ${(s.links || []).map(lk => renderSpotLinkChip(lk)).join('')}
                   </div>
                 </div>
               `).join('')}
@@ -1110,7 +1129,7 @@ function renderDayDetail() {
                   <p class="trail-desc">${escapeHtml(tr.desc)}</p>
                   <div class="map-links-row">
                     ${tr.webUrl ? `<a class="map-chip map-chip-web" href="${tr.webUrl}" target="_blank" rel="noopener noreferrer">🌐 DOC公式コース詳細</a>` : ''}
-                    <a class="map-chip" href="${tr.mapUrl}" target="_blank" rel="noopener noreferrer">📍 登山口（Googleマップ）</a>
+                    ${renderMapChips(tr.mapUrl, '登山口')}
                   </div>
                 </div>
               `).join('')}
@@ -1172,7 +1191,7 @@ function renderDayDetail() {
                 <div>🕒 ${escapeHtml(sp.hours)}</div>
                 <div style="color:var(--ink-secondary); margin:3px 0 6px;">${escapeHtml(sp.note)}</div>
                 <div class="map-links-row">
-                  <a class="map-chip" href="${sp.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                  ${renderMapChips(sp.mapUrl)}
                 </div>
               </div>
             `).join('')}
@@ -1186,7 +1205,7 @@ function renderDayDetail() {
                 <div style="color:var(--ink-secondary); margin:2px 0 6px;">${escapeHtml(rb.note)}</div>
                 <div class="map-links-row">
                   ${rb.webUrl ? `<a class="map-chip map-chip-web" href="${rb.webUrl}" target="_blank" rel="noopener noreferrer">🌐 公式・詳細</a>` : ''}
-                  <a class="map-chip" href="${rb.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                  ${renderMapChips(rb.mapUrl)}
                 </div>
               </div>
             `).join('')}
@@ -1308,7 +1327,7 @@ function renderVotesSummary() {
                     ${opt.desc ? `<p class="summary-rank-desc">${escapeHtml(opt.desc)}</p>` : ''}
                     <div class="map-links-row">
                       ${opt.webUrl ? `<a class="map-chip map-chip-web" href="${opt.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(opt.webLabel || 'お店・公式を見る')}</a>` : ''}
-                      ${opt.mapUrl ? `<a class="map-chip" href="${opt.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>` : ''}
+                      ${opt.mapUrl ? renderMapChips(opt.mapUrl) : ''}
                     </div>
                     ${comments.length ? `
                       <div style="font-size:12px; color:var(--ink-secondary); margin-top:6px;">
@@ -1389,7 +1408,7 @@ function renderMissions() {
                     <span style="font-size:11.5px; color:var(--ink-muted);">📍 ${escapeHtml(it.where)}</span>
                     <div class="map-links-row">
                       ${it.webUrl ? `<a class="map-chip map-chip-web" href="${it.webUrl}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(it.webLabel || '公式サイトを見る')}</a>` : ''}
-                      <a class="map-chip" href="${it.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                      ${renderMapChips(it.mapUrl)}
                     </div>
                   </div>
                 </article>
@@ -1463,7 +1482,9 @@ function renderSurvival() {
               </ul>
               <div class="dest-guide-footer">
                 <button type="button" class="btn btn-primary btn-sm" data-go-day="${dest.firstDay}">DAY ${dest.firstDay}〜のしおり →</button>
-                <a class="map-chip" href="${dest.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+                <div class="map-links-row">
+                  ${renderMapChips(dest.mapUrl)}
+                </div>
               </div>
             </article>
           `).join('')}
@@ -1570,7 +1591,7 @@ function renderParentModal() {
           <p style="margin:4px 0 8px; color:var(--ink-secondary);">${escapeHtml(op.details)}</p>
           <div class="map-links-row">
             <a class="map-chip map-chip-web" href="${op.url}" target="_blank" rel="noopener noreferrer">🌐 公式サイト</a>
-            <a class="map-chip" href="${op.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Googleマップ</a>
+            ${renderMapChips(op.mapUrl)}
           </div>
         </div>
       `).join('')}
@@ -1593,7 +1614,7 @@ function renderParentModal() {
               <div style="color:var(--ink-secondary); margin:3px 0 8px;">📝 ${escapeHtml(it.note)}</div>
               ${mapHref ? `
                 <div class="map-links-row">
-                  <a class="map-chip" href="${mapHref}" target="_blank" rel="noopener noreferrer">📍 正確な住所（Googleマップ）</a>
+                  ${renderMapChips(mapHref, '正確な住所')}
                 </div>
               ` : ''}
             </div>

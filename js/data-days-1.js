@@ -553,7 +553,7 @@ export const DAYS_PART_1 = [
             id: 'd4_spot_tunnel',
             name: 'トンネル・ビーチ・トラック（2026年10月再オープン！）',
             tag: '絶景海岸',
-            desc: '1870年代に手掘りされた岩のトンネルを抜けると、断崖と海食アーチに囲まれた秘密の砂浜が現れる絶景ウォーク！（往復約1時間・帰りはしっかり上り坂）。',
+            desc: '1870年代に手掘りされた岩のトンネルを抜けると、断崖と海食アーチに囲まれた秘密の砂浜が現れる絶景ウォーク！（往復約1時間・帰りはしっかり上り坂）。🎬 緑の牧草の丘×青い太平洋の景色はミセスCM『点描の唄（光篇）』風の注目ビュー！',
             mapUrl: gm('Tunnel Beach Track Dunedin'),
             webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/dunedin-area/things-to-do/tunnel-beach-walk/'
           },
@@ -619,14 +619,17 @@ export const DAYS_PART_1 = [
     driveInfo: 'ダニーデン → テアナウ（約290km / 3.5〜4時間）',
     stayLabel: 'テアナウ湖畔のホリデーパーク（2連泊）',
     stayMapUrl: gm('Te Anau Lakefront New Zealand'),
-    highlight: 'もののけ姫の世界みたいな「Rainbow Reach 苔の森」＆夜は神秘の青い光が瞬く土ボタル洞窟クルーズ！',
+    highlight: 'ゴア〜ラムズデンのミセスCM風・緑の大草原ドライブ→「Rainbow Reach 苔の森」＆夜は青い光の土ボタル洞窟！',
     timeline: [
       {
         time: '09:00頃',
-        title: 'ダニーデン出発（午前少しだけ寄り道もOK）',
+        title: 'ダニーデン出発 → 🎬 ゴア〜ラムズデン緑の大草原ドライブ！',
         type: 'move',
-        desc: '昨日行けなかったダニーデンのスポットがあれば朝サクッと寄ってから、緑の牧草地を抜けてテアナウへドライブ！途中 Gore（ゴア）や Lumsden で休憩。',
-        mapUrl: gm('Lumsden New Zealand')
+        desc: '昨日行けなかったダニーデンのスポットがあれば朝サクッと寄ってからテアナウへ！★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア（Gore）〜ラムズデン（Lumsden）間の国道94号沿いは、果てしなく続く緑の丘と羊の群れが広がる王道NZ草原ビュー！さらに休憩地点ラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」には、修復された1880年製の蒸気機関車＆木造客車や旧駅舎が屋外展示されているので、トイレ休憩ついでにレトロ列車フォトも撮れます♪',
+        links: [
+          { label: '🎬 Gore〜Lumsden 緑の大草原（SH94）', mapUrl: gm('Gore to Lumsden State Highway 94 New Zealand') },
+          { label: '🚂 Lumsden 旧駅＆蒸気機関車展示（無料）', mapUrl: gm('Lumsden Heritage Trust Railway Precinct New Zealand') }
+        ]
       },
       {
         time: '13:30頃【必須】',
@@ -803,10 +806,10 @@ export const DAYS_PART_1 = [
     areaId: 'arrowtown',
     areaShort: 'アロータウン',
     title: '羊の毛刈り＆牧羊犬ショーから、絵本みたいなアロータウンへ',
-    driveInfo: 'テアナウ → Woodstone Farm → アロータウン（約185km / 約2.5時間）',
+    driveInfo: 'テアナウ → Woodstone Farm → キングストン（草原×線路）→ アロータウン（約185km / 約2.5時間）',
     stayLabel: 'アロータウン村中心部のコテージ（4連泊！）',
     stayMapUrl: gm('Buckingham Street Arrowtown'),
-    highlight: '目の前で大迫力のシープドッグショー！午後は4泊する可愛い金鉱の村アロータウンをのんびり探検',
+    highlight: 'シープドッグショー→道中SH6沿いでミセスCM風の「草原×真っ直ぐな線路＆キングストン駅」注目→可愛い金鉱の村アロータウンへ！',
     timeline: [
       {
         time: '08:15–09:45（または牧場後）',
@@ -827,10 +830,12 @@ export const DAYS_PART_1 = [
       },
       {
         time: '12:15–15:30',
-        title: 'アロータウンへ絶景ドライブ ＆ 寄り道オプション（投票！）',
+        title: 'アロータウンへ絶景ドライブ（🎬 キングストン草原×線路 ＆ 寄り道）',
         type: 'vote',
-        desc: 'ワカティプ湖畔を走るデビルズ・ステアケースは南島屈指の絶景ルート！途中 Lake Hayes や Ayrburn へ寄り道も最高（※Rainbow Reach 未訪問なら牧場後に立ち寄りもOK）。',
+        desc: '★【ここ注目！🎬 ミセスCM『青と夏（始篇）』そっくり区間（ロス0分！）】SH6で Fairlight 〜 Kingston へ北上すると、緑の大草原とアルプスの山々の中を「キングストン・フライヤー」の線路が真っ直ぐ伸びる絶景が車窓に広がります！水曜は列車運休ですが、ワカティプ湖畔の「Kingston Flyer 駅舎＆湖畔（221 Kent St）」に5〜10分立ち寄れば線路＆駅舎×山の記念撮影ができます（※Fairlight駅構内は乗客専用なのでSH6沿いから鑑賞）。その後はワカティプ湖畔のデビルズ・ステアケース、Lake Hayes、Ayrburn へ！',
         links: [
+          { label: '🎬 Fairlight〜Kingston 草原×線路ビュー（SH6沿い）', mapUrl: gm('Fairlight New Zealand') },
+          { label: '🚂 Kingston Flyer 駅舎＆湖畔（写真ストップ◎）', mapUrl: gm('The Kingston Flyer 221 Kent Street Kingston New Zealand') },
           { label: 'Devil\'s Staircase 展望', mapUrl: gm('Devils Staircase Lookout Lake Wakatipu') },
           { label: 'Lake Hayes', mapUrl: gm('Lake Hayes New Zealand') },
           { label: 'Ayrburn（おしゃれダイニング村）', mapUrl: gm('Ayrburn Arrowtown') }

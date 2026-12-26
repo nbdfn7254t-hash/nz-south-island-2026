@@ -5,6 +5,9 @@
 export const gm = (query) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
+export const am = (query) =>
+  `https://maps.apple.com/?q=${encodeURIComponent(query)}`;
+
 export const gmNav = (destination) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
 
@@ -15,6 +18,39 @@ export const gmRoute = (stops) => {
   const waypoints = stops.slice(1, -1).map(encodeURIComponent).join('|');
   const wpParam = waypoints ? `&waypoints=${waypoints}` : '';
   return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${wpParam}&travelmode=driving`;
+};
+
+export const amRoute = (stops) => {
+  if (!stops || stops.length === 0) return am('South Island New Zealand');
+  if (stops.length === 1) return `https://maps.apple.com/?daddr=${encodeURIComponent(stops[0])}&dirflg=d`;
+  const origin = encodeURIComponent(stops[0]);
+  const daddrs = stops.slice(1).map((s) => `daddr=${encodeURIComponent(s)}`).join('&');
+  return `https://maps.apple.com/?saddr=${origin}&${daddrs}&dirflg=d`;
+};
+
+export const toAppleMapsUrl = (googleUrl) => {
+  if (!googleUrl) return '';
+  try {
+    const u = new URL(googleUrl);
+    if (u.hostname.includes('maps.apple.com')) return googleUrl;
+    const q = u.searchParams.get('query') || u.searchParams.get('q');
+    if (q) return am(q);
+    const origin = u.searchParams.get('origin');
+    const destination = u.searchParams.get('destination') || u.searchParams.get('daddr');
+    const waypointsRaw = u.searchParams.get('waypoints');
+    if (destination) {
+      const stops = [];
+      if (origin) stops.push(origin);
+      if (waypointsRaw) {
+        waypointsRaw.split('|').map((w) => w.trim()).filter(Boolean).forEach((w) => stops.push(w));
+      }
+      stops.push(destination);
+      return origin ? amRoute(stops) : `https://maps.apple.com/?daddr=${encodeURIComponent(destination)}&dirflg=d`;
+    }
+  } catch {
+    // Fallback if non-URL string
+  }
+  return am(googleUrl);
 };
 
 export const ROUTE_HUBS = [
