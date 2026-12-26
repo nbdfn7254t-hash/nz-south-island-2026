@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216l';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20261216m';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -10,9 +10,9 @@ import {
   ONE_LANE_BRIDGE_SVG,
   NZ_TRIVIA_GUIDE,
   gm
-} from './data-extras.js?v=20261216l';
+} from './data-extras.js?v=20261216m';
 import { FamilyVoteStore } from './voting.js';
-import { decryptParentVault } from './parent-vault.js?v=20261216l';
+import { decryptParentVault } from './parent-vault.js?v=20261216m';
 import {
   DAY_WEATHER_CONFIG,
   NZTA_JOURNEY_PLANNER_URL,
@@ -22,7 +22,7 @@ import {
   extractDayForecast,
   extractCurrentWeather,
   describeUvIndex
-} from './weather.js?v=20261216l';
+} from './weather.js?v=20261216m';
 
 const store = new FamilyVoteStore();
 

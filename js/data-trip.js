@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261216l';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261216l';
-import { gm, gmRoute } from './data-extras.js?v=20261216l';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261216m';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261216m';
+import { gm, gmRoute } from './data-extras.js?v=20261216m';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -117,14 +117,14 @@ const DAILY_DRIVE_ROUTES = {
     label: 'クライストチャーチ → オアマル → モエラキ奇岩 → ダニーデン',
     stops: [
       'Cathedral Square Christchurch',
-      'Fat Kiwi Cafe Oamaru',
+      'Oamaru Victorian Precinct',
       'Moeraki Boulders Beach',
       'Dunedin Railway Station',
       'Roslyn Dunedin New Zealand'
     ],
     points: [
       { name: 'クライストチャーチ', lat: -43.5310, lng: 172.6366 },
-      { name: 'オアマル（ランチ）', lat: -45.0975, lng: 170.9708 },
+      { name: 'オアマル（ビクトリア街・ランチ）', lat: -45.0975, lng: 170.9708 },
       { name: 'モエラキ奇岩', lat: -45.3452, lng: 170.8261 },
       { name: 'ダニーデン駅', lat: -45.8752, lng: 170.5089 },
       { name: 'ロスリン地区（宿）', lat: -45.8648, lng: 170.4892 }
@@ -140,7 +140,7 @@ const DAILY_DRIVE_ROUTES = {
       [-45.8648, 170.4892]  // Roslyn
     ],
     legs: [
-      { from: '① クライストチャーチ', to: '② オアマル（Fat Kiwi Cafe）', duration: '約3時間05分', distance: '248 km', note: '途中ティマル周辺でトイレ休憩◎' },
+      { from: '① クライストチャーチ', to: '② オアマル（ビクトリア街・ランチ）', duration: '約3時間05分', distance: '248 km', note: '途中ティマル周辺でトイレ休憩◎' },
       { from: '② オアマル', to: '③ モエラキ・ボルダーズ', duration: '約30分', distance: '38 km', note: '★12:42干潮ドンピシャ狙い！' },
       { from: '③ モエラキ奇岩', to: '④ ダニーデン駅', duration: '約55分', distance: '72 km' },
       { from: '④ ダニーデン中心部', to: '⑤ ロスリン地区（宿）', duration: '約8分', distance: '3 km' }

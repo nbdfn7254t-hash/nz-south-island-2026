@@ -445,12 +445,12 @@ export const DAYS_PART_1 = [
       },
       {
         time: '11:15–12:15',
-        title: 'オアマル立ち寄り ＆ Fat Kiwi Cafe ランチ',
-        type: 'meal',
-        desc: '白い石灰岩のビクトリア街並みが残る可愛い町オアマル。地元で評判の Fat Kiwi Cafe でブランチ・ランチ！',
+        title: 'オアマル立ち寄り ＆ ランチ（下の5候補から家族投票！）',
+        type: 'vote',
+        desc: '白い石灰岩のビクトリア街並みが残る可愛い港町オアマル！日曜朝はちょうど Oamaru Farmers\' Market（09:30–13:00）も開催中。下の投票候補（すべて日曜営業確認済＆ビクトリア街・港周辺）からその日の気分でランチを選ぼう！',
         links: [
-          { label: 'Fat Kiwi Cafe', mapUrl: gm('Fat Kiwi Cafe Oamaru') },
-          { label: 'Oamaru Victorian Precinct', mapUrl: gm('Oamaru Victorian Precinct') }
+          { label: 'Oamaru Victorian Precinct（歴史街並み）', mapUrl: gm('Oamaru Victorian Precinct') },
+          { label: 'Oamaru Farmers\' Market（日曜 09:30–13:00）', mapUrl: gm('Oamaru Farmers Market 1 Wansbeck Street Oamaru') }
         ]
       },
       {
@@ -482,6 +482,53 @@ export const DAYS_PART_1 = [
       }
     ],
     voteGroups: [
+      {
+        id: 'd4_lunch',
+        title: 'Day 4 オアマル・ランチ候補（すべて日曜12/27営業＆歴史街・港すぐ！）',
+        note: '※日曜 09:30–13:00 は Scotts Brewing すぐ隣で Oamaru Farmers\' Market も開催！',
+        options: [
+          {
+            id: 'd4_lunch_scotts',
+            name: 'Scotts Brewing Co.（港ビュー＆石窯ピザ）',
+            tag: 'イチオシ・家族◎',
+            desc: '日曜 10:00–21:00（予約不要）。Friendly Bay の港を望む明るいテラス＆広々店内！地元食材の石窯ピザやシェアプレートが家族5人で食べやすく大好評。隣がサンデーマーケット！',
+            mapUrl: gm('Scotts Brewing Co 1 Wansbeck Street Oamaru'),
+            webUrl: 'https://scottsbrewing.co.nz/eat/'
+          },
+          {
+            id: 'd4_lunch_galley',
+            name: 'The Galley（海辺のシーフード＆フィッシュ＆チップス）',
+            tag: '港ビュー・海鮮',
+            desc: '日曜 08:30–16:00。オアマル港のウォーターフロントに建つ人気カフェ食堂！揚げたて地元フィッシュ＆チップス、濃厚シーフードチャウダー、手作りパイやケーキが絶品。',
+            mapUrl: gm('The Galley 1 Esplanade Oamaru'),
+            webUrl: 'https://waitakinz.com/explore/the-galley-cafe'
+          },
+          {
+            id: 'd4_lunch_tees',
+            name: 'Tees Street Cafe（ビクトリア街のおしゃれブランチ）',
+            tag: 'カフェ飯◎',
+            desc: '日曜 08:30–15:00。歴史ある石灰岩の建物を使った人気カフェ（名店Cucinaの姉妹店）。エッグベネディクト、バーガー、サラダ、ショーケースの焼菓子＆本格コーヒーが美味しい！',
+            mapUrl: gm('Tees Street Cafe 3 Tees Street Oamaru'),
+            webUrl: 'https://www.teesstcafe.com/'
+          },
+          {
+            id: 'd4_lunch_bakery',
+            name: 'Harbour Street Bakery（歴史街ど真ん中の老舗パン＆パイ）',
+            tag: 'サクッと軽食',
+            desc: '日曜 09:00–15:00。ビクトリア街のメイン通りにある高評価ベーカリー！焼きたてサワードウ、絶品パイ、サンドイッチをテイクアウトしてモエラキ干潮へサクッと向かいたい時に最強。',
+            mapUrl: gm('Harbour Street Bakery 4 Harbour Street Oamaru'),
+            webUrl: 'https://neatplaces.co.nz/places/oamaru/eat-drink/harbour-street-bakery'
+          },
+          {
+            id: 'd4_lunch_stargarter',
+            name: 'Star & Garter Restaurant（オアマル最古の老舗レストラン）',
+            tag: '王道キウイ料理',
+            desc: '日曜 11:00–20:00。ビクトリア街の入口すぐにある老舗レストラン。地元産ブルーコッドや名物シーフードチャウダーなど、落ち着いたテーブル席でゆっくり食べたい時に◎。',
+            mapUrl: gm('Star and Garter Restaurant 9 Itchen Street Oamaru'),
+            webUrl: 'https://waitakinz.com/explore/star-and-garter-restaurant'
+          }
+        ]
+      },
       {
         id: 'd4_spots',
         title: 'Day 4 午後ダニーデン立ち寄りスポット（優先度投票）',
