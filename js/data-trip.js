@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261227a';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261227a';
-import { gm, gmRoute, amRoute } from './data-extras.js?v=20261227a';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261227b';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261227b';
+import { gm, gmRoute, amRoute } from './data-extras.js?v=20261227b';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -182,11 +182,11 @@ const DAILY_DRIVE_ROUTES = {
       [-45.4143, 167.7145]  // RealNZ
     ],
     legs: [
-      { from: '① ロスリン宿（09:15頃発）', to: '② ボールドウィン・ストリート（世界一の急坂）', duration: '約10〜12分', distance: '5 km', note: '車で坂の下までOK！無理せず写真＆体験' },
-      { from: '② ボールドウィン・ストリート', to: '③ Tūhura オタゴ博物館（10:00開館）', duration: '約5〜7分', distance: '3 km', note: '入場無料・屋内ベンチ多数で体調に優しい' },
-      { from: '③ オタゴ博物館（11:05発）', to: '④ ゴア（ランチ・13:00着目安）', duration: '約1時間55分', distance: '150 km', note: 'Cafe Ambience は12/28 8:00–14:00営業確定！' },
+      { from: '① ロスリン宿（10:00発）', to: '② ボールドウィン・ストリート（世界一の急坂）', duration: '約10〜12分', distance: '5 km', note: '10:12–10:30 車で坂の下までOK！無理せず写真＆体験' },
+      { from: '② ボールドウィン・ストリート', to: '③ Tūhura オタゴ博物館（10:38–11:20）', duration: '約5〜7分', distance: '3 km', note: '入場無料・屋内！翡翠＆モア中心にサクッと約40分' },
+      { from: '③ オタゴ博物館（11:20発）', to: '④ ゴア（ランチ・13:15着目安）', duration: '約1時間55分', distance: '150 km', note: 'Cafe Ambience は12/28 8:00–14:00営業確定！' },
       { from: '④ ゴア（14:00発）', to: '⑤ Lumsden 旧駅＆SL展示', duration: '約40分', distance: '58 km', note: '🎬 Gore〜LumsdenはミセスCM風の緑の大草原！無料SL展示あり' },
-      { from: '⑤ Lumsden', to: '⑥ テアナウ宿＆FreshChoice', duration: '約1時間00分', distance: '78 km', note: '宿で休憩＋現地虫除け＆翌日ミルフォード弁当調達！' },
+      { from: '⑤ Lumsden', to: '⑥ テアナウ宿＆FreshChoice（15:50着）', duration: '約1時間00分', distance: '78 km', note: '宿で休憩＋現地虫除け＆翌日ミルフォード弁当調達！' },
       { from: '⑥ テアナウ中心部', to: '⑦ RealNZ 乗場（17:25集合）', duration: '約3分', distance: '1.5 km', note: '17:45発 日本語土ボタル洞窟ツアー' }
     ]
   },
