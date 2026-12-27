@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261226a';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261226a';
-import { gm, gmRoute, amRoute } from './data-extras.js?v=20261226a';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261227a';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261227a';
+import { gm, gmRoute, amRoute } from './data-extras.js?v=20261227a';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -148,39 +148,46 @@ const DAILY_DRIVE_ROUTES = {
   },
   5: {
     mode: 'car',
-    modeLabel: '🚗 今日のドライブ',
+    modeLabel: '🚗 今日のドライブ（体調優先・ハイクなし）',
     totalTime: '計 約4時間05分',
-    totalKm: '約315 km',
-    label: 'ダニーデン → 🎬 ゴア〜ラムズデン大草原＆SL展示 → テアナウ → 苔の森 → 土ボタル',
+    totalKm: '約305 km',
+    label: 'ロスリン宿 → 世界一の急坂 → オタゴ博物館 → ゴア（ランチ）→ 🎬 ラムズデンSL展示 → テアナウ → 土ボタル',
     stops: [
       'Roslyn Dunedin New Zealand',
+      'Baldwin Street Dunedin',
+      'Tuhura Otago Museum Dunedin',
+      'Cafe Ambience 51 Main Street Gore New Zealand',
       'Lumsden Heritage Trust Railway Precinct New Zealand',
       'FreshChoice Te Anau',
-      'Rainbow Reach Swingbridge Te Anau',
       'RealNZ Visitor Centre Te Anau'
     ],
     points: [
-      { name: 'ダニーデン', lat: -45.8648, lng: 170.4892 },
+      { name: 'ロスリン宿（ダニーデン）', lat: -45.8648, lng: 170.4892 },
+      { name: 'ボールドウィン・ストリート（急坂）', lat: -45.8492, lng: 170.5345 },
+      { name: 'Tūhura オタゴ博物館（10時開館・無料）', lat: -45.8656, lng: 170.5110 },
+      { name: 'ゴア（ランチ・Cafe Ambience 14時迄確定）', lat: -46.1010, lng: 168.9440 },
       { name: '🎬 Lumsden 旧駅＆SL展示（緑の大草原）', lat: -45.7410, lng: 168.4420 },
-      { name: 'FreshChoice テアナウ', lat: -45.4150, lng: 167.7186 },
-      { name: 'Rainbow Reach 苔の森', lat: -45.4956, lng: 167.6484 },
-      { name: 'RealNZ 土ボタル乗場', lat: -45.4143, lng: 167.7145 }
+      { name: 'テアナウ宿＆FreshChoice（虫除け・弁当）', lat: -45.4150, lng: 167.7186 },
+      { name: 'RealNZ 土ボタル乗場（17:25集合）', lat: -45.4143, lng: 167.7145 }
     ],
     path: [
-      [-45.8648, 170.4892],
+      [-45.8648, 170.4892], // Roslyn
+      [-45.8492, 170.5345], // Baldwin Street
+      [-45.8656, 170.5110], // Otago Museum
       [-46.2350, 169.7440], // Balclutha
       [-46.1010, 168.9440], // Gore
       [-45.7410, 168.4420], // Lumsden
       [-45.6760, 168.2480], // Mossburn
       [-45.4150, 167.7186], // Te Anau
-      [-45.4956, 167.6484], // Rainbow Reach
       [-45.4143, 167.7145]  // RealNZ
     ],
     legs: [
-      { from: '① ダニーデン', to: '② Lumsden 旧駅＆SL展示（Gore経由）', duration: '約2時間35分', distance: '212 km', note: '🎬 Gore〜LumsdenはミセスCM風の緑の大草原！旧駅にSL展示あり（無料・ロス0分）' },
-      { from: '② Lumsden', to: '③ FreshChoice テアナウ', duration: '約1時間00分', distance: '78 km', note: '現地虫除け＆翌日ミルフォード弁当調達！' },
-      { from: '③ テアナウ中心部', to: '④ Rainbow Reach（苔の森）', duration: '約15分', distance: '12 km', note: '第一候補！難しければDay 7予備枠へ' },
-      { from: '④ Rainbow Reach', to: '⑤ RealNZ 乗場（17:25集合）', duration: '約15分', distance: '12 km' }
+      { from: '① ロスリン宿（09:15頃発）', to: '② ボールドウィン・ストリート（世界一の急坂）', duration: '約10〜12分', distance: '5 km', note: '車で坂の下までOK！無理せず写真＆体験' },
+      { from: '② ボールドウィン・ストリート', to: '③ Tūhura オタゴ博物館（10:00開館）', duration: '約5〜7分', distance: '3 km', note: '入場無料・屋内ベンチ多数で体調に優しい' },
+      { from: '③ オタゴ博物館（11:05発）', to: '④ ゴア（ランチ・13:00着目安）', duration: '約1時間55分', distance: '150 km', note: 'Cafe Ambience は12/28 8:00–14:00営業確定！' },
+      { from: '④ ゴア（14:00発）', to: '⑤ Lumsden 旧駅＆SL展示', duration: '約40分', distance: '58 km', note: '🎬 Gore〜LumsdenはミセスCM風の緑の大草原！無料SL展示あり' },
+      { from: '⑤ Lumsden', to: '⑥ テアナウ宿＆FreshChoice', duration: '約1時間00分', distance: '78 km', note: '宿で休憩＋現地虫除け＆翌日ミルフォード弁当調達！' },
+      { from: '⑥ テアナウ中心部', to: '⑦ RealNZ 乗場（17:25集合）', duration: '約3分', distance: '1.5 km', note: '17:45発 日本語土ボタル洞窟ツアー' }
     ]
   },
   6: {
@@ -208,12 +215,13 @@ const DAILY_DRIVE_ROUTES = {
   },
   7: {
     mode: 'car',
-    modeLabel: '🚗 今日のドライブ',
-    totalTime: '計 約2時間30分',
-    totalKm: '約185 km',
-    label: 'テアナウ → Woodstone牧場 → 🎬 キングストン（草原×線路）→ デビルズ・ステアケース → アロータウン',
+    modeLabel: '🚗 今日のドライブ（朝イチ苔の森確定！）',
+    totalTime: '計 約2時間50分',
+    totalKm: '約205 km',
+    label: 'テアナウ → 🌿 Rainbow Reach苔の森（確定）→ Woodstone牧場 → 🎬 キングストン（草原×線路）→ アロータウン',
     stops: [
       'Te Anau New Zealand',
+      'Rainbow Reach Swingbridge Te Anau',
       'Woodstone Farm Te Anau Mossburn Highway',
       'The Kingston Flyer 221 Kent Street Kingston New Zealand',
       'Lake Hayes New Zealand',
@@ -221,7 +229,8 @@ const DAILY_DRIVE_ROUTES = {
     ],
     points: [
       { name: 'テアナウ', lat: -45.4145, lng: 167.7180 },
-      { name: 'Woodstone 牧場', lat: -45.4235, lng: 167.7850 },
+      { name: '🌿 Rainbow Reach 苔の森（08:15確定）', lat: -45.4956, lng: 167.6484 },
+      { name: 'Woodstone 牧場（10:20集合）', lat: -45.4235, lng: 167.7850 },
       { name: '🎬 Kingston駅（草原×線路フォト）', lat: -45.3322, lng: 168.7165 },
       { name: "Devil's Staircase 展望", lat: -45.1880, lng: 168.7580 },
       { name: 'Lake Hayes', lat: -44.9776, lng: 168.8108 },
@@ -229,7 +238,8 @@ const DAILY_DRIVE_ROUTES = {
     ],
     path: [
       [-45.4145, 167.7180],
-      [-45.4235, 167.7850],
+      [-45.4956, 167.6484], // Rainbow Reach (confirmed morning hike!)
+      [-45.4235, 167.7850], // Woodstone Farm
       [-45.6760, 168.2480], // Mossburn
       [-45.5050, 168.5740], // Athol
       [-45.4320, 168.6780], // Fairlight (SH6沿い草原×線路)
@@ -240,10 +250,11 @@ const DAILY_DRIVE_ROUTES = {
       [-44.9410, 168.8360]  // Arrowtown
     ],
     legs: [
-      { from: '① テアナウ', to: '② Woodstone Farm（10:20集合）', duration: '約10分', distance: '7 km', note: '※Day 5未訪問なら朝イチRainbow Reach（往復+30分）' },
-      { from: '② Woodstone Farm', to: '③ Kingston駅（Fairlight経由）', duration: '約1時間15分', distance: '102 km', note: '🎬 Fairlight〜Kingston間は草原×真っ直ぐな線路のCM風ビュー！駅舎で5分写真◎' },
-      { from: '③ Kingston駅', to: "④ Devil's Staircase 展望", duration: '約15分', distance: '18 km', note: 'ワカティプ湖畔の絶景ロード！' },
-      { from: "④ Devil's Staircase", to: '⑤ Lake Hayes → ⑥ アロータウン', duration: '約48分', distance: '58 km' }
+      { from: '① テアナウ（08:00発）', to: '② Rainbow Reach 苔の森（確定ハイク）', duration: '約15分', distance: '12 km', note: '🌿 08:15–09:45 吊り橋＆苔の森ブナ原生林を満喫！' },
+      { from: '② Rainbow Reach（09:50発）', to: '③ Woodstone Farm（10:20集合）', duration: '約20分', distance: '19 km', note: '10:30〜12:00 羊の毛刈り＆牧羊犬ショー' },
+      { from: '③ Woodstone Farm', to: '④ Kingston駅（Fairlight経由）', duration: '約1時間15分', distance: '102 km', note: '🎬 Fairlight〜Kingston間は草原×真っ直ぐな線路のCM風ビュー！駅舎で5分写真◎' },
+      { from: '④ Kingston駅', to: "⑤ Devil's Staircase 展望", duration: '約15分', distance: '18 km', note: 'ワカティプ湖畔の絶景ロード！' },
+      { from: "⑤ Devil's Staircase", to: '⑥ Lake Hayes → ⑦ アロータウン', duration: '約48分', distance: '58 km' }
     ]
   },
   8: {

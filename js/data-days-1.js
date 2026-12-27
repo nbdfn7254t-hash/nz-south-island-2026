@@ -612,43 +612,71 @@ export const DAYS_PART_1 = [
     day: 5,
     date: '2026年12月28日（月）',
     dateShort: '12/28 月',
-    badge: 'フィヨルドランド突入',
+    badge: 'ゆったり観光＆移動',
     areaId: 'teanau',
     areaShort: 'テアナウ',
-    title: '苔むすブナの原生林と、青い光の土ボタル洞窟へ',
-    driveInfo: 'ダニーデン → テアナウ（約290km / 3.5〜4時間）',
+    title: '世界一の急坂＆オタゴ博物館 → ゴアでランチ → 青い光の土ボタル洞窟へ',
+    driveInfo: 'ダニーデン（急坂・博物館）→ ゴア → ラムズデン → テアナウ（約305km / 約4時間）',
     stayLabel: 'テアナウ湖畔のホリデーパーク（2連泊）',
     stayMapUrl: gm('Te Anau Lakefront New Zealand'),
-    highlight: 'ゴア〜ラムズデンのミセスCM風・緑の大草原ドライブ→「Rainbow Reach 苔の森」＆夜は青い光の土ボタル洞窟！',
+    highlight: 'ハイキングは休んで体調優先！世界一の急坂＆無料屋内博物館→ゴアでランチ（Cafe Ambience 12/28営業確定！）→テアナウ土ボタル洞窟へ（※苔の森ハイクはDay 7朝へ確定移動）',
     timeline: [
       {
-        time: '09:00頃',
-        title: 'ダニーデン出発 → 🎬 ゴア〜ラムズデン緑の大草原ドライブ！',
+        time: '09:15–09:45',
+        title: 'ボールドウィン・ストリート（世界一の急坂・宿から車約10〜12分）',
+        type: 'spot',
+        desc: 'ギネス認定・最大傾斜34.8%の世界一の急坂！宿（ロスリン）から車で約10〜12分、坂の下まで車で行けるので体力消耗ゼロ。斜めのトリック写真や坂体験を20〜30分でサクッと楽しめ、体調が優れない方は無理せず車内や坂の下から眺めるだけでもOK！',
+        mapUrl: gm('Baldwin Street Dunedin')
+      },
+      {
+        time: '10:00–11:00',
+        title: 'Tūhura Otago Museum（オタゴ博物館・入場無料・屋内）',
+        type: 'spot',
+        desc: '急坂から車で約5〜7分・10:00開館（12/28も10:00–17:00営業確認済）。広くて綺麗な屋内施設でベンチも多く、体調優先の日にもぴったり！南島マオリの貴重な翡翠（ポウナム）や絶滅巨鳥モアの骨格展示が見応え抜群です。※万一お薬が必要な場合はすぐ近くに「Urgent Pharmacy Dunedin（祝日も10:00–22:00営業）」あり。',
+        webUrl: 'https://otagomuseum.nz/',
+        webLabel: 'オタゴ博物館 公式',
+        links: [
+          { label: 'Tūhura オタゴ博物館（無料）', mapUrl: gm('Tuhura Otago Museum Dunedin') },
+          { label: 'Urgent Pharmacy Dunedin（祝日10:00–22:00）', mapUrl: gm('Urgent Pharmacy 18 Filleul Street Dunedin') }
+        ]
+      },
+      {
+        time: '11:05–13:00',
+        title: 'ダニーデン出発 → ゴア（Gore）へドライブ（約1時間55分）',
         type: 'move',
-        desc: '昨日行けなかったダニーデンのスポットがあれば朝サクッと寄ってからテアナウへ！★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア（Gore）〜ラムズデン（Lumsden）間の国道94号沿いは、果てしなく続く緑の丘と羊の群れが広がる王道NZ草原ビュー！さらに休憩地点ラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」には、修復された1880年製の蒸気機関車＆木造客車や旧駅舎が屋外展示されているので、トイレ休憩ついでにレトロ列車フォトも撮れます♪',
+        desc: 'オタゴ博物館を11:00頃に出発すると、ゴアに13:00頃到着！Cafe Ambience（12/28は14:00閉店）やホテルランチ（14:00まで）にちょうど間に合うベストペースです。',
+        mapUrl: gm('Main Street Gore New Zealand')
+      },
+      {
+        time: '13:00–14:00',
+        title: 'ゴア（Gore）でランチ（※12/28祝日営業確認済＆下の候補から選択！）',
+        type: 'vote',
+        desc: '12/28（月）はNZの祝日（Boxing Day振替休日）。公式SNSで営業確定の「Cafe Ambience（8:00–14:00）」が最有力！ホテル直営のBlazing Copperなど他候補は11時頃の出発前に1本電話確認すると安心。軽く買いたい時は「New World Gore（7:30–21:00営業確定）」も使えます。',
+        links: [
+          { label: 'Cafe Ambience（12/28 8:00–14:00確定）', mapUrl: gm('Cafe Ambience 51 Main Street Gore') },
+          { label: 'Blazing Copper（Croydon Lodge内）', mapUrl: gm('Croydon Lodge Hotel 100 Waimea Street Gore') },
+          { label: 'New World Gore（7:30–21:00確定）', mapUrl: gm('New World Gore 2-8 Irk Street Gore') }
+        ]
+      },
+      {
+        time: '14:00–15:50',
+        title: '🎬 ゴア〜ラムズデン緑の大草原ドライブ ＆ SL展示（無料・ロス0分）→ テアナウへ',
+        type: 'move',
+        desc: '★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア（Gore）〜ラムズデン（Lumsden）間の国道94号沿いは、果てしなく続く緑の丘と羊の群れが広がる王道NZ草原ビュー！休憩地点ラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」には修復された1880年製の蒸気機関車＆木造客車が屋外展示されているので、トイレ休憩ついでに車からすぐ記念撮影できます♪',
         links: [
           { label: '🎬 Gore〜Lumsden 緑の大草原（SH94）', mapUrl: gm('Gore to Lumsden State Highway 94 New Zealand') },
           { label: '🚂 Lumsden 旧駅＆蒸気機関車展示（無料）', mapUrl: gm('Lumsden Heritage Trust Railway Precinct New Zealand') }
         ]
       },
       {
-        time: '13:30頃【必須】',
-        title: 'FreshChoice Te Anau で買い出し（🦟現地虫除け＆翌日ミルフォード弁当！）',
+        time: '15:50–17:15【必須】',
+        title: 'テアナウ宿チェックイン休憩 ＆ FreshChoice で買い出し（🦟現地虫除け＆翌日弁当！）',
         type: 'important',
-        desc: '【最重要①】日本の虫除けはフィヨルドの吸血ブヨ（サンドフライ）に効きにくいため、ここで必ずNZ現地の強力虫除け（天然系なら「Goodbye Sandfly」、強力DEET系なら「Bushman」や「Aerogard」）を購入！直後の苔の森＆明日のミルフォードで大活躍します。【最重要②】明日のミルフォード終日ツアー（08:00発）用ランチ・パン・フルーツ・飲み物も一緒に購入！（今夜の自炊食材もここでOK）',
+        desc: '※苔の森ハイキングはDay 7（12/30 朝）に確定移動したので、今夕は宿でゆっくり休めます！【最重要①】日本の虫除けはフィヨルドの吸血ブヨ（サンドフライ）に効きにくいため、FreshChoice Te Anau（7:00–21:00営業）で必ずNZ現地の強力虫除け（天然系なら「Goodbye Sandfly」、強力DEET系なら「Bushman」や「Aerogard」）を購入！【最重要②】明日のミルフォード終日ツアー（08:00発）用ランチ・パン・フルーツ・飲み物も一緒に購入！（今夜の軽食もここでOK）',
         mapUrl: gm('FreshChoice Te Anau'),
         links: [
           { label: 'Te Anau Pharmacy（薬局・虫除け品揃え◎）', mapUrl: gm('Te Anau Pharmacy') }
         ]
-      },
-      {
-        time: '14:30–16:45',
-        title: '🌿 Rainbow Reach Swingbridge 苔の森ハイク【Day 5 or Day 7 どちらかで行く・第一候補】',
-        type: 'activity',
-        desc: 'テアナウ中心部から車で15分！吊り橋を渡った瞬間に広がる「一面フカフカの苔とシダに覆われたブナの原生林」（ケプラー・トラックの一部・往復1〜1.5時間・平坦で歩きやすい）。まずはここDay 5の午後が第一候補！もし移動疲れや雨天なら、予備枠のDay 7（朝イチ 08:15〜 または牧場後）にスライドして、どちらかでは必ず行こう！',
-        mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
-        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
-        webLabel: 'DOC公式コース案内'
       },
       {
         time: '17:25集合 / 17:45発',
@@ -668,25 +696,56 @@ export const DAYS_PART_1 = [
     ],
     voteGroups: [
       {
-        id: 'd5_pm',
-        title: 'Day 5 午後 テアナウ＋α寄り道候補（苔の森の前後・または雨天時）',
-        note: '※Rainbow Reach 苔の森は「Day 5午後（第一候補）or Day 7（予備）」のどちらかで行く予定に組み込み済み！',
+        id: 'd5_gore_lunch',
+        title: 'Day 5 ゴア・ランチ候補（12/28祝日確認済・ラム＆アジア料理なし）',
+        note: '※12/28（月）は祝日（Boxing Day振替）。Cafe Ambience は 8:00–14:00 営業確定！他店は11時頃の出発前に電話確認すると安心です（祝日15%サーチャージの可能性あり）。',
         options: [
           {
-            id: 'd5_act_bird',
-            name: 'Punanga Manu o Te Anau（テアナウ鳥類保護区・無料）',
-            tag: '希少なタカヘ',
-            desc: '一度は絶滅したと思われていた幻の飛べない鳥「タカヘ」やNZ固有の野鳥を湖畔の散歩道沿いで観察できる保護区！入場無料。',
-            mapUrl: gm('Te Anau Bird Sanctuary'),
-            webUrl: 'https://www.doc.govt.nz/teanaubirdsanctuary'
+            id: 'd5_gore_ambience',
+            name: 'Cafe Ambience（★12/28 8:00–14:00 営業確定！）',
+            tag: '12/28確定・イチオシ',
+            desc: '公式Instagramの2026年末年始スケジュールで12/28（月）8:00–14:00営業を確認済み！温かいスープ、トーストサンド、パイ、焼菓子、本格コーヒーなど体調に優しい軽食が評判（※14:00閉店なので13:00着目標／Tel: 03 208 5888）。',
+            mapUrl: gm('Cafe Ambience 51 Main Street Gore'),
+            webUrl: 'https://www.cafeambience.nz/'
           },
           {
-            id: 'd5_act_lake',
-            name: 'テアナウ湖畔チル ＆ DOCビジターセンター見学',
-            tag: 'ゆったり',
-            desc: '明日のミルフォード大冒険に備えて、フィヨルド国立公園の自然・動物展示（無料）や湖畔のカフェでのんびり過ごすプラン。',
-            mapUrl: gm('Fiordland National Park Visitor Centre Te Anau'),
-            webUrl: 'https://www.doc.govt.nz/footer-links/contact-us/visitor-centres/fiordland-national-park-visitor-centre/'
+            id: 'd5_gore_blazing',
+            name: 'Blazing Copper Restaurant（Croydon Lodge Hotel内）',
+            tag: 'ホテル直営・体調◎',
+            desc: 'ホテル併設＆地域公社（MLT）運営で祝日営業の確度が高い安心レストラン（通常ランチ12:00–14:00）。落ち着いた席・広い駐車場・スープやキッズメニューあり（※念のため出発前に電話確認推奨／Tel: 03 208 9029）。',
+            mapUrl: gm('Croydon Lodge Hotel 100 Waimea Street Gore'),
+            webUrl: 'https://www.croydonlodge.co.nz/restaurant.html'
+          },
+          {
+            id: 'd5_gore_thomas',
+            name: 'The Thomas Green Public House & Dining Room',
+            tag: 'MLT運営・予約推奨',
+            desc: '毎日営業（ランチ10:00–14:00）・休業告知なし。暖炉のある素敵な洋食パブ＆ダイニング。公式でランチ予約推奨のため当日電話確認がベター（Tel: 03 208 9295）。',
+            mapUrl: gm('The Thomas Green Public House 30 Medway Street Gore'),
+            webUrl: 'https://www.thethomasgreen.co.nz/'
+          },
+          {
+            id: 'd5_gore_howl',
+            name: 'Howl at the Moon',
+            tag: 'MLT運営・予約不要',
+            desc: '毎日10:00〜営業・休業告知なしのカジュアル洋食バー＆ビストロ。The Thomas Green のすぐ隣なので予備候補にも便利（Tel: 03 208 3851）。',
+            mapUrl: gm('Howl at the Moon 34 Medway Street Gore'),
+            webUrl: 'https://www.mltgore.co.nz/howl-at-the-moon.html'
+          },
+          {
+            id: 'd5_gore_stable',
+            name: 'The Stable Kitchen（シーフードチャウダー＆リゾット）',
+            tag: '要電話確認・優しい味',
+            desc: '通常月曜7:30–15:00。名物シーフードチャウダーやリゾットが体調不良時にも嬉しい人気カフェ（※個人系のため年末年始休みでないか出発前に必ず電話確認／Tel: 03 208 9949）。',
+            mapUrl: gm('The Stable Kitchen 103 Main Street Gore'),
+            webUrl: 'https://southlandnz.com/listing/the-stable-kitchen/516/'
+          },
+          {
+            id: 'd5_gore_newworld',
+            name: 'New World Gore（スーパー・ベーカリー＆デリ）',
+            tag: '12/28 7:30–21:00確定',
+            desc: '12/28（月）7:30–21:00営業確定！体調的にレストランより軽くパン・スープ・フルーツだけ食べたい時の確実なバックアップ（2-8 Irk St / Tel: 03 208 4139）。',
+            mapUrl: gm('New World Gore 2-8 Irk Street Gore')
           }
         ]
       },
@@ -793,8 +852,8 @@ export const DAYS_PART_1 = [
       body: '「サウンド」は本来川が削った谷を指しますが、ミルフォードは1万5千年前の巨大な氷河が山をU字型にゴリゴリ削ってできた正真正銘の「フィヨルド」。しかも年間降水量が約7,000mm（東京の4倍以上！）あるおかげで、表層3〜5mが淡水・その下が海水という珍しい二層構造になっており、本来は深海にしかいない黒サンゴが浅い水深で見られる奇跡の海なんです。'
     },
     nextDayPrep: [
-      { id: 'prep_d6_1', text: '明日はチェックアウト＆10:20 Woodstone Farm 集合！荷物パッキングを済ませよう' },
-      { id: 'prep_d6_2', text: 'Day 5で Rainbow Reach 苔の森に行けなかった場合は、明朝 08:15〜（または牧場後）の予備枠で立ち寄ろう！' }
+      { id: 'prep_d6_1', text: '明日はチェックアウト＆朝イチ苔の森ハイク → 10:20 Woodstone Farm 集合！荷物パッキングを済ませよう' },
+      { id: 'prep_d6_2', text: '明朝 08:15〜 は Rainbow Reach 苔の森ハイク【確定】！歩きやすい靴・虫除け（Goodbye Sandfly等）を準備しよう' }
     ]
   },
 
@@ -802,20 +861,20 @@ export const DAYS_PART_1 = [
     day: 7,
     date: '2026年12月30日（水）',
     dateShort: '12/30 水',
-    badge: '牧場＆金鉱の村',
+    badge: '苔の森＆牧場＆金鉱村',
     areaId: 'arrowtown',
     areaShort: 'アロータウン',
-    title: '羊の毛刈り＆牧羊犬ショーから、絵本みたいなアロータウンへ',
-    driveInfo: 'テアナウ → Woodstone Farm → キングストン（草原×線路）→ アロータウン（約185km / 約2.5時間）',
+    title: '苔の森ハイク＆羊の毛刈りショーから、絵本みたいなアロータウンへ',
+    driveInfo: 'テアナウ → Rainbow Reach 苔の森 → Woodstone Farm → キングストン（草原×線路）→ アロータウン（約205km / 約2時間50分）',
     stayLabel: 'アロータウン村中心部のコテージ（4連泊！）',
     stayMapUrl: gm('Buckingham Street Arrowtown'),
-    highlight: 'シープドッグショー→道中SH6沿いでミセスCM風の「草原×真っ直ぐな線路＆キングストン駅」注目→可愛い金鉱の村アロータウンへ！',
+    highlight: '朝イチで「Rainbow Reach 苔の森ハイク」確定！→牧羊犬ショー→SH6沿いのミセスCM風「草原×線路＆キングストン駅」→金鉱の村アロータウンへ！',
     timeline: [
       {
-        time: '08:15–09:45（または牧場後）',
-        title: '🌿【予備枠】Rainbow Reach 苔の森ハイク（※Day 5未訪問ならここ！）',
-        type: 'spot',
-        desc: 'Day 5（12/28）とDay 7（12/30）のどちらかでは必ず行きたい苔の森！Day 5で行けていればここはスキップして朝ゆっくり出発OK。未訪問なら宿から車15分の Rainbow Reach へ朝イチ（または12:00の牧場後）に立ち寄ろう！',
+        time: '08:15–09:45',
+        title: '🌿 Rainbow Reach Swingbridge 苔の森ハイク【確定！】',
+        type: 'activity',
+        desc: 'Day 5からこちらへ移動して確定！テアナウ宿から車で約15分（08:00出発目安）、吊り橋を渡った瞬間に広がる「一面フカフカの苔とシダに覆われたブナの原生林」（ケプラー・トラックの一部・平坦で歩きやすい・往復約1時間〜1時間15分）。虫除けスプレーをして歩こう！09:50頃に駐車場を出発すれば、次の Woodstone Farm（車約20分・10:20集合）にも余裕で間に合います。',
         mapUrl: gm('Rainbow Reach Swingbridge Te Anau'),
         webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
         webLabel: 'DOC公式コース案内'
@@ -873,7 +932,7 @@ export const DAYS_PART_1 = [
       {
         id: 'd7_detour',
         title: 'Day 7 移動中＆午後寄り道オプション',
-        note: '※Rainbow Reach 苔の森は「Day 5（第一候補）or Day 7（予備）」のどちらかで行く予定に組み込み済み！',
+        note: '※朝イチの Rainbow Reach 苔の森ハイク（08:15–09:45）は確定済み！移動中＆午後の寄り道を選ぼう',
         options: [
           {
             id: 'd7_det_ayrburn',

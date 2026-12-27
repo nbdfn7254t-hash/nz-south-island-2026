@@ -562,7 +562,7 @@ export const TRIP_MISSIONS = [
         emoji: '🌿',
         title: 'もののけ姫みたいな「苔の森」を歩く',
         desc: 'レインボーリーチ吊り橋を渡った先に広がる、木々も地面もフカフカの緑の苔とシダに覆われた幻想的なブナの原生林！平坦で歩きやすく家族みんなで感動体験。',
-        where: 'Day 5午後（第一候補）or Day 7（予備）どちらかで行く！',
+        where: 'Day 7 朝（12/30 08:15–09:45 確定！）',
         webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track-rainbow-reach-to-shallow-bay-or-moturau-hut/',
         webLabel: 'DOC公式コース案内',
         mapUrl: gm('Rainbow Reach Swingbridge Te Anau')
