@@ -615,24 +615,24 @@ export const DAYS_PART_1 = [
     badge: 'ゆったり観光＆移動',
     areaId: 'teanau',
     areaShort: 'テアナウ',
-    title: '世界一の急坂＆オタゴ博物館 → ゴアでランチ → 青い光の土ボタル洞窟へ',
-    driveInfo: 'ダニーデン（急坂・博物館）→ ゴア → ラムズデン → テアナウ（約305km / 約4時間）',
-    stayLabel: 'テアナウ湖畔のホリデーパーク（2連泊）',
-    stayMapUrl: gm('Te Anau Lakefront New Zealand'),
-    highlight: 'ハイキングは休んで体調優先！世界一の急坂＆無料屋内博物館→ゴアでランチ（Cafe Ambience 12/28営業確定！）→テアナウ土ボタル洞窟へ（※苔の森ハイクはDay 7朝へ確定移動）',
+    title: '世界一の急坂・博物館・ダニーデン駅舎 → ゴア昼食 → 土ボタル洞窟へ',
+    driveInfo: 'ダニーデン（急坂・博物館・駅舎）→ ゴア → ラムズデン → テアナウ宿（約305km / 約4時間05分）',
+    stayLabel: 'Tasman Holiday Parks - Te Anau（128 Te Anau Terrace, Te Anau）',
+    stayMapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace'),
+    highlight: '10時発で急坂・無料博物館・名建築ダニーデン駅舎をロスなく一筆書き！ハイクはDay 7朝へ確定移動し、ゴア昼食→テアナウ宿休憩→土ボタル洞窟へ',
     timeline: [
       {
         time: '10:00発 / 10:12–10:30',
-        title: 'ボールドウィン・ストリート（世界一の急坂・宿から車約10〜12分）',
+        title: 'ボールドウィン・ストリート（世界一の急坂・宿から車約12分）',
         type: 'spot',
-        desc: '10:00に宿（ロスリン）を出発！ギネス認定・最大傾斜34.8%の世界一の急坂へ車約12分。坂の下まで車で行けるので体力消耗ゼロ。斜めのトリック写真や坂体験をサクッと約20分で楽しみ、体調が優れない方は無理せず車内や坂の下から眺めるだけでもOK！',
+        desc: '10:00にダニーデン宿（120 Highgate, Roslyn, Dunedin）を出発！ギネス認定・最大傾斜34.8%の世界一の急坂へ車約12分。坂の下まで車で行けるので体力消耗ゼロ。斜めのトリック写真や坂体験をサクッと約18分で楽しみ、体調が優れない方は車内や坂の下から眺めるだけでもOK！',
         mapUrl: gm('Baldwin Street Dunedin')
       },
       {
-        time: '10:38–11:20',
+        time: '10:38–11:15',
         title: 'Tūhura Otago Museum（オタゴ博物館・入場無料・屋内）',
         type: 'spot',
-        desc: '急坂から車で約5〜7分（12/28も10:00–17:00営業確認済）。広くて綺麗な屋内施設でベンチも多く、体調優先の日にもぴったり！南島マオリの貴重な翡翠（ポウナム）や絶滅巨鳥モアの骨格を中心にサクッと約40分見学 → 11:20出発でゴア14時閉店ランチに間に合わせます。※万一お薬が必要な場合はすぐ近くに「Urgent Pharmacy Dunedin（祝日も10:00–22:00営業）」あり。',
+        desc: '急坂から車で約5〜7分（12/28も10:00–17:00営業確認済）。広くて綺麗な屋内施設でベンチも多く、体調優先の日にもぴったり！南島マオリの貴重な翡翠（ポウナム）や絶滅巨鳥モアの骨格を中心に約35〜40分見学。※万一お薬が必要な場合はすぐ近くに「Urgent Pharmacy Dunedin（祝日も10:00–22:00営業）」あり。',
         webUrl: 'https://otagomuseum.nz/',
         webLabel: 'オタゴ博物館 公式',
         links: [
@@ -641,25 +641,35 @@ export const DAYS_PART_1 = [
         ]
       },
       {
-        time: '11:20–13:15',
-        title: 'ダニーデン出発 → ゴア（Gore）へドライブ（約1時間55分）',
+        time: '11:20–11:45',
+        title: 'ダニーデン駅舎（Dunedin Railway Station・博物館から車5分）',
+        type: 'spot',
+        desc: 'オタゴ博物館からそのままSH1南下方向へ車で約5分（ロス0分！）。1906年完成、黒い玄武岩と白い石灰岩の対比が美しいNZ屈指の名建築！正面外観・庭園に加え、ロビー内のロイヤル・ドルトン製72万枚のモザイク床や2階ステンドグラスも入場無料で見学できます（駐車場は駅前の Anzac Avenue 沿い）。※ゴアのCafe Ambience（14:00閉店）で座って食べたい場合は11:30頃出発が安心！',
+        mapUrl: gm('Dunedin Railway Station 22 Anzac Avenue Dunedin'),
+        webUrl: 'https://www.dunedinnz.com/insiders/dunedin-railway-station',
+        webLabel: 'ダニーデン駅舎ガイド'
+      },
+      {
+        time: '11:45–13:35',
+        title: 'ダニーデン駅発 → ゴア（Gore）へドライブ（約1時間50分）',
         type: 'move',
-        desc: '11:20にオタゴ博物館を出発すると、ゴアに13:15頃到着！営業確定の Cafe Ambience（12/28は14:00閉店）に余裕をもって間に合うペースです。',
+        desc: '駅前からそのまま国道1号（SH1）で南下してゴアへ！途中トイレ休憩が欲しければ約1時間地点の Balclutha（バルクルーサ）で一息つけます。',
         mapUrl: gm('Main Street Gore New Zealand')
       },
       {
-        time: '13:15–14:00',
-        title: 'ゴア（Gore）でランチ（※Cafe Ambience 12/28 8:00–14:00営業確定！）',
+        time: '13:35–14:25',
+        title: 'ゴア（Gore）でランチ（※12/28祝日！到着時間に合わせて選択）',
         type: 'vote',
-        desc: '12/28（月）はNZの祝日（Boxing Day振替休日）。公式SNSで営業確定の「Cafe Ambience（8:00–14:00）」へ13:15着でサクッとランチが最有力！もし他店を希望する場合は出発前に電話確認を。万一到着が13:30を過ぎそうなら、14時以降も開く「Howl at the Moon（要電話）」や「New World Gore（7:30–21:00確定）」へ切替OK。',
+        desc: '12/28（月）は祝日（Boxing Day振替）。13:15〜20頃に着ければ営業確定の「Cafe Ambience（14:00閉店）」でゆったりOK！13:35頃着ならCafe Ambienceでテイクアウト、または14時以降も開く「Howl at the Moon（要電話）」「The Stable Kitchen（15時迄・要電話）」「New World Gore（7:30–21:00営業確定）」が安心です。',
         links: [
           { label: 'Cafe Ambience（12/28 8:00–14:00確定）', mapUrl: gm('Cafe Ambience 51 Main Street Gore') },
-          { label: 'Blazing Copper（Croydon Lodge内）', mapUrl: gm('Croydon Lodge Hotel 100 Waimea Street Gore') },
+          { label: 'Howl at the Moon（通し営業・要電話）', mapUrl: gm('Howl at the Moon 34 Medway Street Gore') },
+          { label: 'The Stable Kitchen（15時迄・要電話）', mapUrl: gm('The Stable Kitchen 103 Main Street Gore') },
           { label: 'New World Gore（7:30–21:00確定）', mapUrl: gm('New World Gore 2-8 Irk Street Gore') }
         ]
       },
       {
-        time: '14:00–15:50',
+        time: '14:25–16:10',
         title: '🎬 ゴア〜ラムズデン緑の大草原ドライブ ＆ SL展示（無料・ロス0分）→ テアナウへ',
         type: 'move',
         desc: '★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア（Gore）〜ラムズデン（Lumsden）間の国道94号沿いは、果てしなく続く緑の丘と羊の群れが広がる王道NZ草原ビュー！休憩地点ラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」には修復された1880年製の蒸気機関車＆木造客車が屋外展示されているので、トイレ休憩ついでに車からすぐ記念撮影できます♪',
@@ -669,13 +679,16 @@ export const DAYS_PART_1 = [
         ]
       },
       {
-        time: '15:50–17:15【必須】',
-        title: 'テアナウ宿チェックイン休憩 ＆ FreshChoice で買い出し（🦟現地虫除け＆翌日弁当！）',
+        time: '16:10–17:15【必須】',
+        title: 'テアナウ宿チェックイン（128 Te Anau Terrace）＆ FreshChoice 買い出し',
         type: 'important',
-        desc: '※苔の森ハイキングはDay 7（12/30 朝）に確定移動したので、今夕は宿でゆっくり休めます！【最重要①】日本の虫除けはフィヨルドの吸血ブヨ（サンドフライ）に効きにくいため、FreshChoice Te Anau（7:00–21:00営業）で必ずNZ現地の強力虫除け（天然系なら「Goodbye Sandfly」、強力DEET系なら「Bushman」や「Aerogard」）を購入！【最重要②】明日のミルフォード終日ツアー（08:00発）用ランチ・パン・フルーツ・飲み物も一緒に購入！（今夜の軽食もここでOK）',
-        mapUrl: gm('FreshChoice Te Anau'),
+        desc: '🏨 今夜の宿「Tasman Holiday Parks - Te Anau（住所：128 Te Anau Terrace, Te Anau）」へチェックイン＆ひと休み！（※苔の森ハイクはDay 7朝へ確定移動済み）。その後すぐ近くの FreshChoice Te Anau（5 Milford Crescent / 7:00–21:00営業）で【最重要①】NZ現地虫除け（Goodbye Sandfly / Bushman / Aerogard）と【最重要②】明日08:00発ミルフォード用ランチ・飲み物を必ず購入！',
+        webUrl: 'https://tasmanholidayparks.com/south-island/southland/te-anau/',
+        webLabel: 'テアナウ宿 公式',
         links: [
-          { label: 'Te Anau Pharmacy（薬局・虫除け品揃え◎）', mapUrl: gm('Te Anau Pharmacy') }
+          { label: '🏨 Tasman Holiday Parks（128 Te Anau Terrace）', mapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace') },
+          { label: '🛒 FreshChoice Te Anau（虫除け＆弁当）', mapUrl: gm('FreshChoice Te Anau') },
+          { label: '💊 Te Anau Pharmacy（薬局・虫除け◎）', mapUrl: gm('Te Anau Pharmacy') }
         ]
       },
       {
@@ -698,13 +711,13 @@ export const DAYS_PART_1 = [
       {
         id: 'd5_gore_lunch',
         title: 'Day 5 ゴア・ランチ候補（12/28祝日確認済・ラム＆アジア料理なし）',
-        note: '※12/28（月）は祝日（Boxing Day振替）。Cafe Ambience は 8:00–14:00 営業確定！他店は11時頃の出発前に電話確認すると安心です（祝日15%サーチャージの可能性あり）。',
+        note: '※12/28（月）は祝日（Boxing Day振替）。Cafe Ambience は 8:00–14:00 営業確定（13:30過ぎ着ならテイクアウトか14時以降も開く店へ）！他店は11時頃に電話確認すると安心（祝日15%サーチャージの可能性あり）。',
         options: [
           {
             id: 'd5_gore_ambience',
             name: 'Cafe Ambience（★12/28 8:00–14:00 営業確定！）',
-            tag: '12/28確定・イチオシ',
-            desc: '公式Instagramの2026年末年始スケジュールで12/28（月）8:00–14:00営業を確認済み！温かいスープ、トーストサンド、パイ、焼菓子、本格コーヒーなど体調に優しい軽食が評判（※14:00閉店なので13:15着目標／Tel: 03 208 5888）。',
+            tag: '12/28確定・14時迄',
+            desc: '公式Instagramの2026年末年始スケジュールで12/28（月）8:00–14:00営業を確認済み！温かいスープ、トーストサンド、パイ、焼菓子、本格コーヒーなど体調に優しい軽食が評判（※14:00閉店なので13:20頃着ならイートイン、13:35頃着ならテイクアウトも◎／Tel: 03 208 5888）。',
             mapUrl: gm('Cafe Ambience 51 Main Street Gore'),
             webUrl: 'https://www.cafeambience.nz/'
           },

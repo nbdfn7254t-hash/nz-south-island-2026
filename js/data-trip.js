@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261227b';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261227b';
-import { gm, gmRoute, amRoute } from './data-extras.js?v=20261227b';
+import { DAYS_PART_1 } from './data-days-1.js?v=20261228a';
+import { DAYS_PART_2 } from './data-days-2.js?v=20261228a';
+import { gm, gmRoute, amRoute } from './data-extras.js?v=20261228a';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -148,46 +148,50 @@ const DAILY_DRIVE_ROUTES = {
   },
   5: {
     mode: 'car',
-    modeLabel: '🚗 今日のドライブ（体調優先・ハイクなし）',
+    modeLabel: '🚗 今日のドライブ（急坂＋博物館＋駅舎・ハイクなし）',
     totalTime: '計 約4時間05分',
     totalKm: '約305 km',
-    label: 'ロスリン宿 → 世界一の急坂 → オタゴ博物館 → ゴア（ランチ）→ 🎬 ラムズデンSL展示 → テアナウ → 土ボタル',
+    label: 'ロスリン宿 → 世界一の急坂 → オタゴ博物館 → ダニーデン駅舎 → ゴア（ランチ）→ 🎬 ラムズデンSL → テアナウ宿 → 土ボタル',
     stops: [
-      'Roslyn Dunedin New Zealand',
+      '120 Highgate, Roslyn, Dunedin, New Zealand',
       'Baldwin Street Dunedin',
       'Tuhura Otago Museum Dunedin',
-      'Cafe Ambience 51 Main Street Gore New Zealand',
+      'Dunedin Railway Station 22 Anzac Avenue Dunedin',
+      'Main Street Gore New Zealand',
       'Lumsden Heritage Trust Railway Precinct New Zealand',
-      'FreshChoice Te Anau',
+      'Tasman Holiday Parks Te Anau 128 Te Anau Terrace',
       'RealNZ Visitor Centre Te Anau'
     ],
     points: [
-      { name: 'ロスリン宿（ダニーデン）', lat: -45.8648, lng: 170.4892 },
+      { name: 'ロスリン宿（120 Highgate, Roslyn）', lat: -45.8648, lng: 170.4892 },
       { name: 'ボールドウィン・ストリート（急坂）', lat: -45.8492, lng: 170.5345 },
-      { name: 'Tūhura オタゴ博物館（10時開館・無料）', lat: -45.8656, lng: 170.5110 },
-      { name: 'ゴア（ランチ・Cafe Ambience 14時迄確定）', lat: -46.1010, lng: 168.9440 },
+      { name: 'Tūhura オタゴ博物館（無料・屋内）', lat: -45.8656, lng: 170.5110 },
+      { name: 'ダニーデン駅舎（22 Anzac Ave）', lat: -45.8752, lng: 170.5089 },
+      { name: 'ゴア（ランチ・13:35着目安）', lat: -46.1010, lng: 168.9440 },
       { name: '🎬 Lumsden 旧駅＆SL展示（緑の大草原）', lat: -45.7410, lng: 168.4420 },
-      { name: 'テアナウ宿＆FreshChoice（虫除け・弁当）', lat: -45.4150, lng: 167.7186 },
+      { name: 'テアナウ宿（128 Te Anau Tce）＆スーパー', lat: -45.4150, lng: 167.7186 },
       { name: 'RealNZ 土ボタル乗場（17:25集合）', lat: -45.4143, lng: 167.7145 }
     ],
     path: [
-      [-45.8648, 170.4892], // Roslyn
+      [-45.8648, 170.4892], // Roslyn (120 Highgate)
       [-45.8492, 170.5345], // Baldwin Street
       [-45.8656, 170.5110], // Otago Museum
+      [-45.8752, 170.5089], // Dunedin Railway Station
       [-46.2350, 169.7440], // Balclutha
       [-46.1010, 168.9440], // Gore
       [-45.7410, 168.4420], // Lumsden
       [-45.6760, 168.2480], // Mossburn
-      [-45.4150, 167.7186], // Te Anau
+      [-45.4150, 167.7186], // Tasman Holiday Parks & FreshChoice Te Anau
       [-45.4143, 167.7145]  // RealNZ
     ],
     legs: [
-      { from: '① ロスリン宿（10:00発）', to: '② ボールドウィン・ストリート（世界一の急坂）', duration: '約10〜12分', distance: '5 km', note: '10:12–10:30 車で坂の下までOK！無理せず写真＆体験' },
-      { from: '② ボールドウィン・ストリート', to: '③ Tūhura オタゴ博物館（10:38–11:20）', duration: '約5〜7分', distance: '3 km', note: '入場無料・屋内！翡翠＆モア中心にサクッと約40分' },
-      { from: '③ オタゴ博物館（11:20発）', to: '④ ゴア（ランチ・13:15着目安）', duration: '約1時間55分', distance: '150 km', note: 'Cafe Ambience は12/28 8:00–14:00営業確定！' },
-      { from: '④ ゴア（14:00発）', to: '⑤ Lumsden 旧駅＆SL展示', duration: '約40分', distance: '58 km', note: '🎬 Gore〜LumsdenはミセスCM風の緑の大草原！無料SL展示あり' },
-      { from: '⑤ Lumsden', to: '⑥ テアナウ宿＆FreshChoice（15:50着）', duration: '約1時間00分', distance: '78 km', note: '宿で休憩＋現地虫除け＆翌日ミルフォード弁当調達！' },
-      { from: '⑥ テアナウ中心部', to: '⑦ RealNZ 乗場（17:25集合）', duration: '約3分', distance: '1.5 km', note: '17:45発 日本語土ボタル洞窟ツアー' }
+      { from: '① ロスリン宿（120 Highgate / 10:00発）', to: '② ボールドウィン・ストリート（急坂）', duration: '約10〜12分', distance: '5 km', note: '10:12–10:30 車で坂の下までOK！無理せず写真＆体験' },
+      { from: '② ボールドウィン・ストリート', to: '③ Tūhura オタゴ博物館（10:38–11:15）', duration: '約5〜7分', distance: '3 km', note: '入場無料・屋内！翡翠＆モア中心に約35〜40分' },
+      { from: '③ オタゴ博物館', to: '④ ダニーデン駅舎（11:20–11:45）', duration: '約5分', distance: '1.7 km', note: 'SH1南下方向でロス0分！外観＆モザイク床を見学' },
+      { from: '④ ダニーデン駅舎（11:45発）', to: '⑤ ゴア（ランチ・13:35着目安）', duration: '約1時間50分', distance: '148 km', note: '11:30発に巻けばCafe Ambience(14時迄)で座ってOK！' },
+      { from: '⑤ ゴア（14:25発）', to: '⑥ Lumsden 旧駅＆SL展示', duration: '約40分', distance: '58 km', note: '🎬 Gore〜LumsdenはミセスCM風の緑の大草原！無料SL展示あり' },
+      { from: '⑥ Lumsden', to: '⑦ テアナウ宿（128 Te Anau Tce / 16:10着）', duration: '約1時間00分', distance: '78 km', note: 'Tasman Holiday Parksチェックイン＋すぐ横FreshChoiceで虫除け＆弁当！' },
+      { from: '⑦ テアナウ宿', to: '⑧ RealNZ 乗場（17:25集合）', duration: '約3分', distance: '1.5 km', note: '17:45発 日本語土ボタル洞窟ツアー' }
     ]
   },
   6: {
