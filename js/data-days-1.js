@@ -615,153 +615,79 @@ export const DAYS_PART_1 = [
     badge: 'ゆったり観光＆移動',
     areaId: 'teanau',
     areaShort: 'テアナウ',
-    title: '世界一の急坂・博物館・ダニーデン駅舎 → ゴア昼食 → 土ボタル洞窟へ',
-    driveInfo: 'ダニーデン（急坂・博物館・駅舎）→ ゴア → ラムズデン → テアナウ宿（約305km / 約4時間05分）',
+    title: 'ダニーデン観光＆給油発 → 緑の大草原ドライブ → テアナウ土ボタル洞窟へ',
+    driveInfo: 'ダニーデン（急坂・博物館・駅舎）→ ゴア通過 → ラムズデン → テアナウ宿（約305km）',
     stayLabel: 'Tasman Holiday Parks - Te Anau（128 Te Anau Terrace, Te Anau）',
     stayMapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace'),
-    highlight: '10時発で急坂・無料博物館・名建築ダニーデン駅舎をロスなく一筆書き！ハイクはDay 7朝へ確定移動し、ゴア昼食→テアナウ宿休憩→土ボタル洞窟へ',
+    highlight: '12:35満タン給油でダニーデン発！車内ランチでノンストップ南下→ラムズデンSL休憩→16:20テアナウ宿着（土ボタルまで徒歩6分！）※苔の森ハイクはDay 7朝へ確定移動',
     timeline: [
       {
-        time: '10:00発 / 10:12–10:30',
-        title: 'ボールドウィン・ストリート（世界一の急坂・宿から車約12分）',
+        time: '午前（〜12:35発）',
+        title: 'ダニーデン観光（急坂・オタゴ博物館・駅舎）＆給油・ランチ調達完了',
         type: 'spot',
-        desc: '10:00にダニーデン宿（120 Highgate, Roslyn, Dunedin）を出発！ギネス認定・最大傾斜34.8%の世界一の急坂へ車約12分。坂の下まで車で行けるので体力消耗ゼロ。斜めのトリック写真や坂体験をサクッと約18分で楽しみ、体調が優れない方は車内や坂の下から眺めるだけでもOK！',
-        mapUrl: gm('Baldwin Street Dunedin')
-      },
-      {
-        time: '10:38–11:15',
-        title: 'Tūhura Otago Museum（オタゴ博物館・入場無料・屋内）',
-        type: 'spot',
-        desc: '急坂から車で約5〜7分（12/28も10:00–17:00営業確認済）。広くて綺麗な屋内施設でベンチも多く、体調優先の日にもぴったり！南島マオリの貴重な翡翠（ポウナム）や絶滅巨鳥モアの骨格を中心に約35〜40分見学。※万一お薬が必要な場合はすぐ近くに「Urgent Pharmacy Dunedin（祝日も10:00–22:00営業）」あり。',
-        webUrl: 'https://otagomuseum.nz/',
-        webLabel: 'オタゴ博物館 公式',
+        desc: '世界一の急坂（Baldwin St）・Tūhura Otago Museum（419 Great King Street, Dunedin）・ダニーデン駅舎（22 Anzac Avenue, Dunedin）を巡り、テイクアウト＆満タン給油を済ませて12:35頃にダニーデン出発！',
         links: [
-          { label: 'Tūhura オタゴ博物館（無料）', mapUrl: gm('Tuhura Otago Museum Dunedin') },
-          { label: 'Urgent Pharmacy Dunedin（祝日10:00–22:00）', mapUrl: gm('Urgent Pharmacy 18 Filleul Street Dunedin') }
+          { label: 'ボールドウィン・ストリート', mapUrl: gm('Baldwin Street Dunedin') },
+          { label: 'Tūhura オタゴ博物館（419 Great King St）', mapUrl: gm('Tuhura Otago Museum 419 Great King Street Dunedin') },
+          { label: 'ダニーデン駅舎（22 Anzac Ave）', mapUrl: gm('Dunedin Railway Station 22 Anzac Avenue Dunedin') }
         ]
       },
       {
-        time: '11:20–11:45',
-        title: 'ダニーデン駅舎（Dunedin Railway Station・博物館から車5分）',
-        type: 'spot',
-        desc: 'オタゴ博物館からそのままSH1南下方向へ車で約5分（ロス0分！）。1906年完成、黒い玄武岩と白い石灰岩の対比が美しいNZ屈指の名建築！正面外観・庭園に加え、ロビー内のロイヤル・ドルトン製72万枚のモザイク床や2階ステンドグラスも入場無料で見学できます（駐車場は駅前の Anzac Avenue 沿い）。※ゴアのCafe Ambience（14:00閉店）で座って食べたい場合は11:30頃出発が安心！',
-        mapUrl: gm('Dunedin Railway Station 22 Anzac Avenue Dunedin'),
-        webUrl: 'https://www.dunedinnz.com/insiders/dunedin-railway-station',
-        webLabel: 'ダニーデン駅舎ガイド'
-      },
-      {
-        time: '11:45–13:35',
-        title: 'ダニーデン駅発 → ゴア（Gore）へドライブ（約1時間50分）',
+        time: '12:35–14:25',
+        title: 'ダニーデン発 → ゴア（Gore）通過（約1時間50分）',
         type: 'move',
-        desc: '駅前からそのまま国道1号（SH1）で南下してゴアへ！途中トイレ休憩が欲しければ約1時間地点の Balclutha（バルクルーサ）で一息つけます。',
-        mapUrl: gm('Main Street Gore New Zealand')
-      },
-      {
-        time: '13:35–14:25',
-        title: 'ゴア（Gore）でランチ（※12/28祝日！到着時間に合わせて選択）',
-        type: 'vote',
-        desc: '12/28（月）は祝日（Boxing Day振替）。13:15〜20頃に着ければ営業確定の「Cafe Ambience（14:00閉店）」でゆったりOK！13:35頃着ならCafe Ambienceでテイクアウト、または14時以降も開く「Howl at the Moon（要電話）」「The Stable Kitchen（15時迄・要電話）」「New World Gore（7:30–21:00営業確定）」が安心です。',
+        desc: '車内でテイクアウトランチを楽しみながらSH1を快走！ゴアでトイレ休憩や飲み物追加が必要なら「New World Gore（2-8 Irk Street / 7:30–21:00営業確定）」が便利。ここから先のSH94が絶景草原ロード！',
         links: [
-          { label: 'Cafe Ambience（12/28 8:00–14:00確定）', mapUrl: gm('Cafe Ambience 51 Main Street Gore') },
-          { label: 'Howl at the Moon（通し営業・要電話）', mapUrl: gm('Howl at the Moon 34 Medway Street Gore') },
-          { label: 'The Stable Kitchen（15時迄・要電話）', mapUrl: gm('The Stable Kitchen 103 Main Street Gore') },
-          { label: 'New World Gore（7:30–21:00確定）', mapUrl: gm('New World Gore 2-8 Irk Street Gore') }
+          { label: '🛒 New World Gore（トイレ＆軽食バックアップ）', mapUrl: gm('New World Gore 2-8 Irk Street Gore') }
         ]
       },
       {
-        time: '14:25–16:10',
-        title: '🎬 ゴア〜ラムズデン緑の大草原ドライブ ＆ SL展示（無料・ロス0分）→ テアナウへ',
+        time: '14:25–15:20',
+        title: '🎬 ゴア〜ラムズデン緑の大草原ドライブ ＆ SL展示で15分休憩（15:05–15:20）',
         type: 'move',
-        desc: '★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア（Gore）〜ラムズデン（Lumsden）間の国道94号沿いは、果てしなく続く緑の丘と羊の群れが広がる王道NZ草原ビュー！休憩地点ラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」には修復された1880年製の蒸気機関車＆木造客車が屋外展示されているので、トイレ休憩ついでに車からすぐ記念撮影できます♪',
+        desc: '★【ここ注目！🎬 ミセスCM『青と夏（始篇）』風の大草原】ゴア〜ラムズデン間の国道94号沿いは果てしなく続く緑の丘と羊の群れ！15:05頃にラムズデン中心部の「Lumsden Heritage Railway Precinct（無料・ルート上でロス0分）」で15分ほどトイレ＆伸び休憩＋1880年製の蒸気機関車＆木造客車の記念撮影♪',
         links: [
           { label: '🎬 Gore〜Lumsden 緑の大草原（SH94）', mapUrl: gm('Gore to Lumsden State Highway 94 New Zealand') },
           { label: '🚂 Lumsden 旧駅＆蒸気機関車展示（無料）', mapUrl: gm('Lumsden Heritage Trust Railway Precinct New Zealand') }
         ]
       },
       {
-        time: '16:10–17:15【必須】',
+        time: '15:20–16:20',
+        title: 'ラムズデン発 → テアナウへ最終ドライブ（約1時間）',
+        type: 'move',
+        desc: 'フィヨルドランドの山々が迫ってくる絶景ドライブ！16:20頃にテアナウの宿へ到着予定（土ボタル17:25集合まで約1時間の余裕！）。',
+        mapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace')
+      },
+      {
+        time: '16:20–17:15【必須】',
         title: 'テアナウ宿チェックイン（128 Te Anau Terrace）＆ FreshChoice 買い出し',
         type: 'important',
-        desc: '🏨 今夜の宿「Tasman Holiday Parks - Te Anau（住所：128 Te Anau Terrace, Te Anau）」へチェックイン＆ひと休み！（※苔の森ハイクはDay 7朝へ確定移動済み）。その後すぐ近くの FreshChoice Te Anau（5 Milford Crescent / 7:00–21:00営業）で【最重要①】NZ現地虫除け（Goodbye Sandfly / Bushman / Aerogard）と【最重要②】明日08:00発ミルフォード用ランチ・飲み物を必ず購入！',
+        desc: '🏨 今夜の宿「Tasman Holiday Parks - Te Anau（住所：128 Te Anau Terrace, Te Anau／受付 8:00–21:00）」にチェックイン＆ひと休み！車を停めたまま徒歩約5分の FreshChoice Te Anau（5 Milford Crescent / 7:00–21:00営業）で【最重要①】NZ現地虫除け（Goodbye Sandfly / Bushman / Aerogard）と【最重要②】明日08:00発ミルフォード用ランチ・飲み物を調達！（※土ボタル後20:05〜21:00でも買い物OKですが、パン類は前が豊富です）',
         webUrl: 'https://tasmanholidayparks.com/south-island/southland/te-anau/',
         webLabel: 'テアナウ宿 公式',
         links: [
           { label: '🏨 Tasman Holiday Parks（128 Te Anau Terrace）', mapUrl: gm('Tasman Holiday Parks Te Anau 128 Te Anau Terrace') },
-          { label: '🛒 FreshChoice Te Anau（虫除け＆弁当）', mapUrl: gm('FreshChoice Te Anau') },
+          { label: '🛒 FreshChoice Te Anau（5 Milford Cres / 21時迄）', mapUrl: gm('FreshChoice Te Anau 5 Milford Crescent Te Anau') },
           { label: '💊 Te Anau Pharmacy（薬局・虫除け◎）', mapUrl: gm('Te Anau Pharmacy') }
         ]
       },
       {
         time: '17:25集合 / 17:45発',
-        title: 'テアナウ土ボタル洞窟（日本語ツアー）【予約済】',
+        title: 'テアナウ土ボタル洞窟（日本語ツアー・宿から徒歩6分！）【予約済】',
         type: 'booked',
-        desc: '双胴船でテアナウ湖を横断し、地下滝が流れる若い鍾乳洞の奥を真っ暗な小舟で進む幻想体験（約2時間15分・〜20:00頃終了）。頭上いっぱいの青い光は息をのむ美しさ！',
-        mapUrl: gm('RealNZ Visitor Centre Te Anau'),
+        desc: '集合場所「RealNZ Visitor Centre（85 Lakefront Drive, Te Anau）」は宿から湖畔沿い徒歩約6分（約400m・車1分）！双胴船でテアナウ湖を横断し、地下滝が流れる若い鍾乳洞の奥を真っ暗な小舟で進む幻想体験（約2時間15分・〜20:00頃帰着）。',
+        mapUrl: gm('RealNZ Visitor Centre 85 Lakefront Drive Te Anau'),
         webUrl: 'https://www.realnz.com/en/experiences/glowworm-caves/te-anau-glowworm-caves/'
       },
       {
         time: '20:10頃',
-        title: '夕食（成り行きでスーパーごはん or 外食！投票あり）',
+        title: '夕食（スーパーごはん or 湖畔外食！投票あり）',
         type: 'vote',
-        desc: '土ボタル終了が20時頃なので、スーパーで買った食材で気楽に食べるのも、湖畔レストランで外食もどちらもOK！',
+        desc: '土ボタル帰着が20:00頃！帰り道（徒歩3〜4分）の FreshChoice Te Anau（21:00閉店）でお部屋ごはん調達も、湖畔レストラン外食もどちらもすぐ近くで便利です。',
         mapUrl: gm('Te Anau Town Centre')
       }
     ],
     voteGroups: [
-      {
-        id: 'd5_gore_lunch',
-        title: 'Day 5 ゴア・ランチ候補（12/28祝日確認済・ラム＆アジア料理なし）',
-        note: '※12/28（月）は祝日（Boxing Day振替）。Cafe Ambience は 8:00–14:00 営業確定（13:30過ぎ着ならテイクアウトか14時以降も開く店へ）！他店は11時頃に電話確認すると安心（祝日15%サーチャージの可能性あり）。',
-        options: [
-          {
-            id: 'd5_gore_ambience',
-            name: 'Cafe Ambience（★12/28 8:00–14:00 営業確定！）',
-            tag: '12/28確定・14時迄',
-            desc: '公式Instagramの2026年末年始スケジュールで12/28（月）8:00–14:00営業を確認済み！温かいスープ、トーストサンド、パイ、焼菓子、本格コーヒーなど体調に優しい軽食が評判（※14:00閉店なので13:20頃着ならイートイン、13:35頃着ならテイクアウトも◎／Tel: 03 208 5888）。',
-            mapUrl: gm('Cafe Ambience 51 Main Street Gore'),
-            webUrl: 'https://www.cafeambience.nz/'
-          },
-          {
-            id: 'd5_gore_blazing',
-            name: 'Blazing Copper Restaurant（Croydon Lodge Hotel内）',
-            tag: 'ホテル直営・体調◎',
-            desc: 'ホテル併設＆地域公社（MLT）運営で祝日営業の確度が高い安心レストラン（通常ランチ12:00–14:00）。落ち着いた席・広い駐車場・スープやキッズメニューあり（※念のため出発前に電話確認推奨／Tel: 03 208 9029）。',
-            mapUrl: gm('Croydon Lodge Hotel 100 Waimea Street Gore'),
-            webUrl: 'https://www.croydonlodge.co.nz/restaurant.html'
-          },
-          {
-            id: 'd5_gore_thomas',
-            name: 'The Thomas Green Public House & Dining Room',
-            tag: 'MLT運営・予約推奨',
-            desc: '毎日営業（ランチ10:00–14:00）・休業告知なし。暖炉のある素敵な洋食パブ＆ダイニング。公式でランチ予約推奨のため当日電話確認がベター（Tel: 03 208 9295）。',
-            mapUrl: gm('The Thomas Green Public House 30 Medway Street Gore'),
-            webUrl: 'https://www.thethomasgreen.co.nz/'
-          },
-          {
-            id: 'd5_gore_howl',
-            name: 'Howl at the Moon',
-            tag: 'MLT運営・予約不要',
-            desc: '毎日10:00〜営業・休業告知なしのカジュアル洋食バー＆ビストロ。The Thomas Green のすぐ隣なので予備候補にも便利（Tel: 03 208 3851）。',
-            mapUrl: gm('Howl at the Moon 34 Medway Street Gore'),
-            webUrl: 'https://www.mltgore.co.nz/howl-at-the-moon.html'
-          },
-          {
-            id: 'd5_gore_stable',
-            name: 'The Stable Kitchen（シーフードチャウダー＆リゾット）',
-            tag: '要電話確認・優しい味',
-            desc: '通常月曜7:30–15:00。名物シーフードチャウダーやリゾットが体調不良時にも嬉しい人気カフェ（※個人系のため年末年始休みでないか出発前に必ず電話確認／Tel: 03 208 9949）。',
-            mapUrl: gm('The Stable Kitchen 103 Main Street Gore'),
-            webUrl: 'https://southlandnz.com/listing/the-stable-kitchen/516/'
-          },
-          {
-            id: 'd5_gore_newworld',
-            name: 'New World Gore（スーパー・ベーカリー＆デリ）',
-            tag: '12/28 7:30–21:00確定',
-            desc: '12/28（月）7:30–21:00営業確定！体調的にレストランより軽くパン・スープ・フルーツだけ食べたい時の確実なバックアップ（2-8 Irk St / Tel: 03 208 4139）。',
-            mapUrl: gm('New World Gore 2-8 Irk Street Gore')
-          }
-        ]
-      },
       {
         id: 'd5_dinner',
         title: 'Day 5 夕食スタイル候補（土ボタル20:00帰着後）',
