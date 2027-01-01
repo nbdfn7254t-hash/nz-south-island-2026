@@ -181,8 +181,8 @@ export const DAYS_PART_2 = [
       body: 'クイーンズタウンの目の前に広がるワカティプ湖は、なんと約27分ごとに水位が約10〜20cm上がったり下がったりする不思議な現象（セイシュ／定常波）が起きています。マオリの伝説では、湖底に眠る巨大な怪物マタウの心臓が今もドクン、ドクンと脈打っているからだと言い伝えられているんですよ！'
     },
     nextDayPrep: [
-      { id: 'prep_d9_1', text: '明日はワナカ日帰り＆14:00 Wildwire 滝登り！動きやすく擦れてもOKな運動服・スニーカー・水筒を用意' },
-      { id: 'prep_d9_2', text: '19:00 Bistro Gentil ディナー用の着替えを車に積んでおくと、滝登りの後サッと着替えられて快適！' }
+      { id: 'prep_d9_1', text: '明日は 09:00発でワナカ日帰り！11:45集合ジェットボート→13:50集合Wildwireのため、動きやすい速乾ウェア・スニーカー・撥水ジャケット・タオル・替え靴下・水筒を用意！' },
+      { id: 'prep_d9_2', text: '19:00 Bistro Gentil ディナー用の着替え＆車内おやつも車に積んでおくと快適！' }
     ]
   },
 
@@ -190,40 +190,56 @@ export const DAYS_PART_2 = [
     day: 10,
     date: '2027年1月2日（土）',
     dateShort: '1/2 土',
-    badge: 'ラベンダー＆滝登り',
+    badge: 'ジェット＆滝登り',
     areaId: 'arrowtown',
     areaShort: 'ワナカ',
-    title: '満開ラベンダー畑、大冒険Wildwire、そして夕暮れのワナカツリー',
-    driveInfo: 'アロータウン ⇄ ワナカ（クラウンレンジ峠経由 片道 約65km / 1時間15分）',
+    title: '満開ラベンダー、12時ジェットボート、大冒険Wildwire＆夕暮れワナカツリー',
+    driveInfo: 'アロータウン ⇄ ワナカ（クラウンレンジ峠経由 片道 約65km / 1時間05〜10分）',
     stayLabel: 'アロータウン村中心部のコテージ（4泊目・最終夜）',
     stayMapUrl: gm('Buckingham Street Arrowtown'),
-    highlight: '1月初旬はラベンダーが満開ピーク！午後は世界最高峰の滝登りWildwire→直後に夕暮れの #ThatWanakaTree へ！',
+    highlight: '09:00発で満開ラベンダー→桟橋前ランチ→12:00 Lakelandジェットボート【予約済】→14:00 Wildwire滝登り【予約済】→夕暮れ #ThatWanakaTree ＆ 名店フレンチ！',
     timeline: [
       {
-        time: '08:45頃',
+        time: '09:00発',
         title: 'クラウンレンジ峠（Crown Range Rd）絶景ドライブ出発',
         type: 'move',
-        desc: 'NZで最も標高の高い幹線道路（1,121m）！ヘアピンカーブの上の展望台、珍スポット Cardrona Bra Fence、1863年創業のレトロな Cardrona Hotel を車窓＆立ち寄りで満喫。',
+        desc: 'アロータウン宿（72 Buckingham St）を 09:00 出発！NZ最高標高の幹線道路（1,121m）を越えてワナカへ（約1時間05〜10分）。Crown Range Summit 展望台で5分ほど絶景写真を撮っても10:10〜10:15にラベンダー農園へ到着できます（※Cardrona Hotel 等は車窓または帰路に）。',
         links: [
           { label: 'Crown Range Summit 展望台', mapUrl: gm('Crown Range Summit Lookout') },
-          { label: 'Cardrona Bra Fence', mapUrl: gm('Cardrona Bra Fence') },
-          { label: 'Cardrona Hotel', mapUrl: gm('Cardrona Hotel') }
+          { label: 'Cardrona Bra Fence（車窓）', mapUrl: gm('Cardrona Bra Fence') },
+          { label: 'Cardrona Hotel（車窓）', mapUrl: gm('Cardrona Hotel') }
         ]
       },
       {
-        time: '10:00–11:15',
-        title: 'Wānaka Lavender Farm（メイン！1月初旬は満開ピーク💜）',
+        time: '10:10–10:55',
+        title: 'Wānaka Lavender Farm（満開ピーク💜・予約不要）',
         type: 'activity',
-        desc: '1月初旬はちょうど満開のベストシーズン！一面紫色のラベンダー畑と雪山のコントラストが夢みたい。人懐っこいアルパカやミニチュアホースとのふれあい、名物ラベンダー＆ハニーアイスも絶品！',
-        mapUrl: gm('Wanaka Lavender Farm'),
+        desc: '住所：36 Morris Road, Wanaka（9:00–17:00営業）。1月初旬はちょうど満開のベストシーズン！一面紫色のラベンダー畑と雪山、アルパカやハイランドカウ、名物ラベンダーアイスを約45分で満喫 → 10:55出発でワナカ中心部へ（車約5分）！',
+        mapUrl: gm('Wanaka Lavender Farm 36 Morris Road Wanaka'),
         webUrl: 'https://www.wanakalavenderfarm.com/'
       },
       {
-        time: '11:30–13:15',
-        title: 'ワナカ午前空き時間オプション ＆ 早めランチ（投票！）',
+        time: '11:00–11:40',
+        title: 'ワナカ湖畔で早めランチ（※11:45ジェットボート集合の目の前！）',
         type: 'vote',
-        desc: '13:50 Wildwire集合に遅れないよう、ワナカ中心部で美味しいランチ＆お好みスポットを満喫（Wildwireまで車で約20分）。',
-        mapUrl: gm('Ardmore Street Wanaka')
+        desc: 'ジェットボート終了（13:00）からWildwire（13:50集合）まで座って食べる時間がないため、必ずここでランチを済ませます！おすすめは11:00ランチ開始＆提供爆速＆桟橋から徒歩1〜2分の「Big Fig Wanaka（105 Ardmore St）」！',
+        mapUrl: gm('Big Fig Wanaka 105 Ardmore Street Wanaka')
+      },
+      {
+        time: '11:45集合 / 12:00–13:00',
+        title: '🚤 Lakeland Wanaka Jet Boat（ワナカ湖＆クルサ川・60分）【予約済】',
+        type: 'booked',
+        desc: '集合場所：Wanaka Waterfront（メイン桟橋横 / 100 Ardmore Street, Wanaka・15分前集合厳守／Tel: 03 443 7495）。最大10名の少人数艇でワナカ湖を疾走し、NZ最速のクルサ川で360度ハミルトンスピン＆浅瀬走行を満喫！★そのままWildwireで登れる速乾服＋撥水ジャケット着用がおすすめ（万一濡れた時用にタオル＆替え靴下を車に！）。',
+        mapUrl: gm('Lakeland Wanaka 100 Ardmore Street Wanaka'),
+        webUrl: 'https://www.lakelandwanaka.com/jetboat',
+        webLabel: 'Lakeland Jet Boat 公式'
+      },
+      {
+        time: '13:15発（厳守！）',
+        title: 'ワナカ湖畔発 → Wildwire Twin Falls へ車で移動（約20〜25分）',
+        type: 'move',
+        desc: '13:00下船後、トイレ＆荷物を整えて13:15までに車で出発！ワナカ湖畔沿い（Wanaka-Mount Aspiring Rd）を約19km北西へ。移動中に車内でつまめる軽食＆水分補給をしておくと3時間の滝登りも万全！',
+        mapUrl: gm('Wildwire Wanaka Twin Falls')
       },
       {
         time: '13:50集合 / 14:00–17:00',
@@ -237,7 +253,7 @@ export const DAYS_PART_2 = [
         time: '17:15–18:30',
         title: '#ThatWanakaTree（Wildwire後！）＆ Ardmore St 湖畔散策',
         type: 'spot',
-        desc: '滝登りの後、ちょうど光が柔らかくなる夕方に湖に浮かぶ一本の柳 #ThatWanakaTree へ！帰りに湖畔の Ardmore Street をぶらり。',
+        desc: '滝登りの後、車に積んだ着替えでリフレッシュして、光が柔らかくなる夕方に湖に浮かぶ一本の柳 #ThatWanakaTree へ！帰りに湖畔の Ardmore Street をぶらり。',
         links: [
           { label: '#ThatWanakaTree', mapUrl: gm('That Wanaka Tree') },
           { label: 'Ardmore Street 湖畔', mapUrl: gm('Ardmore Street Wanaka') }
@@ -247,68 +263,39 @@ export const DAYS_PART_2 = [
         time: '19:00',
         title: 'Bistro Gentil でワナカ・ディナー【予約済】',
         type: 'booked',
-        desc: '自家菜園のハーブやセントラル・オタゴの旬食材を使うワナカ屈指のフレンチ・ビストロ！湖と山並みを望む空間で滝登りのご褒美ディナーを満喫。',
-        mapUrl: gm('Bistro Gentil Wanaka'),
+        desc: '自家菜園のハーブやセントラル・オタゴの旬食材を使うワナカ屈指のフレンチ・ビストロ（76A Golf Course Rd, Wanaka）！ジェットボート＆滝登りの大冒険を締めくくるご褒美ディナーを満喫（食後はクラウンレンジ峠経由でアロータウンへ約1時間05分）。',
+        mapUrl: gm('Bistro Gentil 76A Golf Course Road Wanaka'),
         webUrl: 'https://bistrogentil.co.nz/'
       }
     ],
     voteGroups: [
       {
-        id: 'd10_am_opt',
-        title: 'Day 10 ワナカ空き時間アクティビティ候補（時間が余ったら）',
-        options: [
-          {
-            id: 'd10_act_puzzling',
-            name: 'Puzzling World（錯覚アート＆巨大迷路）',
-            tag: '爆笑トリック写真',
-            desc: '世界初の立体巨大迷路と6つの錯覚ルーム！傾いた部屋や身長が変わるエイムズの部屋で爆笑の家族写真が撮れます。屋内中心なので雨天でも◎。',
-            mapUrl: gm('Puzzling World Wanaka'),
-            webUrl: 'https://www.wanaka.co.nz/explore/puzzling-world/'
-          },
-          {
-            id: 'd10_act_hook',
-            name: 'Hook Wanaka（湖からサーモン釣り＆その場で調理）',
-            tag: '体験型ランチにも',
-            desc: 'アルプスの湧き水池でキングサーモンを自分で釣って、その場でスモークやグリル、フィッシュ＆チップスにして食べられる大人気「Lake to Plate」体験！',
-            mapUrl: gm('Hook Wanaka'),
-            webUrl: 'https://hookwanaka.nz/'
-          },
-          {
-            id: 'd10_act_mtiron',
-            name: 'Mt Iron Track（ワナカ湖一望の45分プチ登山）',
-            tag: '絶景ビュー',
-            desc: '氷河に削られた岩山を登り、山頂からワナカ湖とサザンアルプスを360度見渡す定番ウォーク！午後にWildwireがあるので体力と相談して♪',
-            mapUrl: gm('Mount Iron Track Wanaka'),
-            webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/things-to-do/mount-iron-track/'
-          }
-        ]
-      },
-      {
         id: 'd10_lunch',
-        title: 'Day 10 ワナカ・ランチ候補（13:15には出発！）',
+        title: 'Day 10 ワナカ早めランチ候補（11:00–11:40・Lakeland桟橋すぐ目の前！）',
+        note: '※11:45集合（100 Ardmore St）に間に合わせるため、桟橋から徒歩1〜2分・提供が早いお店を厳選！',
         options: [
           {
             id: 'd10_lun_bigfig',
-            name: 'Big Fig Wanaka（地中海風スローフード・超人気！）',
-            tag: 'イチオシ・早い',
-            desc: '湖畔すぐ！彩り豊かな温菜やサラダをショーケースから好きな組み合わせで盛ってもらう大人気店。提供スピードが爆速なのでWildwire前のランチに最強！',
-            mapUrl: gm('Big Fig Wanaka'),
+            name: 'Big Fig Wanaka（105 Ardmore St・11時ランチ開始！）',
+            tag: 'イチオシ・徒歩1分',
+            desc: 'Lakeland桟橋のほぼ真向かい！彩り豊かな温菜やサラダをショーケースから盛ってもらう超人気スローフード店。予約不要＆提供スピードが爆速なので11:00〜11:40の早めランチに最強！',
+            mapUrl: gm('Big Fig Wanaka 105 Ardmore Street Wanaka'),
             webUrl: 'https://www.bigfig.co.nz/'
           },
           {
-            id: 'd10_lun_federal',
-            name: 'Federal Diner（おしゃれローカル・ブランチ）',
-            tag: '人気カフェ',
-            desc: '路地裏に佇む2010年創業のワナカ名物カフェ！名物の焼きたてスコーン、エッグベネディクト、自家製パンと本格コーヒーが大人気。',
-            mapUrl: gm('Federal Diner Wanaka'),
-            webUrl: 'https://www.federaldiner.co.nz/'
+            id: 'd10_lun_kai',
+            name: 'Relishes Cafe / Kai Whakapai（99・121 Ardmore St）',
+            tag: '桟橋すぐ・カフェ飯',
+            desc: 'Big Figが混んでいた時のすぐ隣バックアップ（どちらも7:00〜営業・徒歩1分）。バーガー、ピザ、カフェブランチ、コーヒーが充実！',
+            mapUrl: gm('Kai Whakapai 121 Ardmore Street Wanaka'),
+            webUrl: 'https://www.kaiwhakapai.com/'
           },
           {
             id: 'd10_lun_pata',
-            name: 'Patagonia Chocolates Wanaka ＋ ベーカリー軽食',
-            tag: '湖畔チル',
-            desc: 'Wildwire前なので重くなりすぎないよう軽食＋ワナカ湖を眺めながら名物手作りチョコ＆濃厚ジェラート・チュロスを楽しむプラン！',
-            mapUrl: gm('Patagonia Chocolates Wanaka'),
+            name: 'The Doughbin Bakery（123 Ardmore St）＋ Patagonia 湖畔軽食',
+            tag: '超時短テイクアウト',
+            desc: 'ワナカ老舗ベーカリーの焼きたてパイ・サンドイッチを買って、湖畔ベンチや車内でサクッと食べる最速スタイル！',
+            mapUrl: gm('The Doughbin Bakery 123 Ardmore Street Wanaka'),
             webUrl: 'https://www.patagoniachocolates.co.nz/'
           }
         ]

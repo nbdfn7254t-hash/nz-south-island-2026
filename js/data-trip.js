@@ -1,6 +1,6 @@
-import { DAYS_PART_1 } from './data-days-1.js?v=20261228b';
-import { DAYS_PART_2 } from './data-days-2.js?v=20261228b';
-import { gm, gmRoute, amRoute } from './data-extras.js?v=20261228b';
+import { DAYS_PART_1 } from './data-days-1.js?v=20270101a';
+import { DAYS_PART_2 } from './data-days-2.js?v=20270101a';
+import { gm, gmRoute, amRoute } from './data-extras.js?v=20270101a';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)
 const DAILY_DRIVE_ROUTES = {
@@ -296,40 +296,43 @@ const DAILY_DRIVE_ROUTES = {
   },
   10: {
     mode: 'car',
-    modeLabel: '🚗 今日のワナカ往復ドライブ',
-    totalTime: '計 約2時間50分',
-    totalKm: '約165 km',
-    label: 'アロータウン → クラウンレンジ峠 → ラベンダー → Wildwire → ワナカツリー → 帰還',
+    modeLabel: '🚗 今日のワナカ往復ドライブ（09:00発・ジェット＆滝登り！）',
+    totalTime: '計 約2時間55分',
+    totalKm: '約170 km',
+    label: 'アロータウン（09:00）→ 峠 → ラベンダー → 🚤 Lakelandジェット（11:45集合）→ Wildwire（13:50集合）→ ワナカツリー → 夕食',
     stops: [
-      'Buckingham Street Arrowtown',
+      '72 Buckingham Street Arrowtown',
       'Crown Range Summit Lookout',
-      'Wanaka Lavender Farm',
+      'Wanaka Lavender Farm 36 Morris Road Wanaka',
+      'Lakeland Wanaka 100 Ardmore Street Wanaka',
       'Wildwire Wanaka Twin Falls',
       'That Wanaka Tree',
-      'Bistro Gentil Wanaka'
+      'Bistro Gentil 76A Golf Course Road Wanaka'
     ],
     points: [
-      { name: 'アロータウン', lat: -44.9410, lng: 168.8360 },
+      { name: 'アロータウン宿（09:00発）', lat: -44.9410, lng: 168.8360 },
       { name: 'クラウンレンジ峠展望台', lat: -44.9803, lng: 168.9380 },
-      { name: 'Wānaka Lavender Farm', lat: -44.7068, lng: 169.1726 },
-      { name: 'Wildwire 滝登り', lat: -44.5446, lng: 169.0056 },
-      { name: '#ThatWanakaTree / 夕食', lat: -44.6992, lng: 169.1180 }
+      { name: 'Wānaka Lavender Farm（10:10–10:55）', lat: -44.7068, lng: 169.1726 },
+      { name: '🚤 Lakeland 桟橋＆Big Fig（11:00ランチ / 11:45集合）', lat: -44.6945, lng: 169.1346 },
+      { name: 'Wildwire 滝登り（13:50集合）', lat: -44.5446, lng: 169.0056 },
+      { name: '#ThatWanakaTree / Bistro Gentil（19:00）', lat: -44.6992, lng: 169.1180 }
     ],
     path: [
       [-44.9410, 168.8360],
       [-44.9803, 168.9380], // Crown Range Summit
       [-44.8780, 169.0050], // Cardrona
       [-44.7068, 169.1726], // Lavender Farm
-      [-44.6992, 169.1180], // Wanaka town
+      [-44.6945, 169.1346], // Lakeland Wanaka & Big Fig (100/105 Ardmore St)
       [-44.5446, 169.0056], // Wildwire Twin Falls
       [-44.6992, 169.1180]  // Back to ThatWanakaTree & Bistro Gentil
     ],
     legs: [
-      { from: '① アロータウン', to: '② クラウンレンジ峠展望台', duration: '約20分', distance: '16 km', note: '標高1,121m・NZ最高地点の幹線道路！' },
-      { from: '② クラウンレンジ峠', to: '③ Wānaka Lavender Farm', duration: '約40分', distance: '42 km', note: 'Cardrona Hotel通過・1月初旬満開ピーク💜' },
-      { from: '③ ワナカ中心部', to: '④ Wildwire Twin Falls（13:50集合）', duration: '約25分', distance: '22 km', note: '13:15出発厳守！' },
-      { from: '④ Wildwire', to: '⑤ #ThatWanakaTree ＆ Bistro Gentil', duration: '約22分', distance: '19 km', note: '夕暮れのベストタイム！' },
-      { from: '⑤ ワナカ（夕食後）', to: '① アロータウン帰還', duration: '約1時間05分', distance: '65 km', note: 'クラウンレンジ峠経由で帰還' }
+      { from: '① アロータウン宿（09:00発）', to: '② クラウンレンジ峠展望台', duration: '約20分', distance: '16 km', note: '標高1,121m！5分写真ストップ◎' },
+      { from: '② クラウンレンジ峠', to: '③ Wānaka Lavender Farm（10:10–10:55）', duration: '約40分', distance: '42 km', note: '満開ピーク💜 10:55発で中心部へ' },
+      { from: '③ ラベンダー農園（10:55発）', to: '④ Lakeland 桟橋（100 Ardmore St）', duration: '約5分', distance: '4 km', note: '11:00–11:40 向かいのBig Figで早めランチ→11:45集合 / 12:00–13:00 乗船🚤' },
+      { from: '④ Lakeland 桟橋（13:15発厳守！）', to: '⑤ Wildwire Twin Falls（13:50集合）', duration: '約20〜25分', distance: '19 km', note: '13:00下船後すぐ出発！14:00–17:00 滝登り' },
+      { from: '⑤ Wildwire', to: '⑥ #ThatWanakaTree ＆ Bistro Gentil（19:00）', duration: '約22分', distance: '19 km', note: '夕暮れベストタイム＋着替えてフレンチディナー' },
+      { from: '⑥ ワナカ（夕食後）', to: '① アロータウン帰還', duration: '約1時間05分', distance: '65 km', note: 'クラウンレンジ峠経由で帰還' }
     ]
   },
   11: {
