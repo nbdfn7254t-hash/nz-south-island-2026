@@ -1,5 +1,5 @@
 import { DAYS_PART_1 } from './data-days-1.js?v=20270101a';
-import { DAYS_PART_2 } from './data-days-2.js?v=20270101a';
+import { DAYS_PART_2 } from './data-days-2.js?v=20270102b';
 import { gm, gmRoute, amRoute } from './data-extras.js?v=20270101a';
 
 // One-tap multi-stop routes with coordinates & leg-by-leg travel times (privacy-safe public waypoints only)

@@ -391,6 +391,92 @@ export const DAYS_PART_2 = [
         webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/sealy-tarns-track/'
       }
     ],
+    alternativePlan: {
+      title: 'B案｜ゆったり景観プラン（1/2更新）',
+      note: '1/2 23:42 NZDT時点の予報：プカキ湖21℃、マウントクック20〜22℃で晴れ間、フェアリー22時頃14℃で快晴予報。フッカーバレーは省略し、タスマン氷河も混雑時は省略。A案のハイキング候補・従来の投票は下にそのまま残しています。',
+      timeline: [
+      {
+        time: '08:30',
+        title: 'アロータウン出発 → クロムウェル果樹園へ',
+        type: 'move',
+        desc: '朝は晴れ、8〜12℃予報。上着を持って出発！時刻はNZ現地時間。',
+        mapUrl: gm('Mrs Jones Fruit Stall Cromwell')
+      },
+      {
+        time: '09:30–10:00',
+        title: 'Mrs Jones’ Fruit Stall（クロムウェル）',
+        type: 'activity',
+        desc: '旬のチェリーや名物リアルフルーツアイスを楽しむ。営業は当日確認。',
+        mapUrl: gm('Mrs Jones Fruit Stall Cromwell'),
+        webUrl: 'https://suncrestorchard.co.nz/mrs-jones-fruit-stall/'
+      },
+      {
+        time: '11:00頃',
+        title: 'リンディス峠展望台',
+        type: 'spot',
+        desc: '晴れ間、18℃予報。黄金色の草原を写真に残して短い休憩。',
+        mapUrl: gm('Lindis Pass Viewpoint')
+      },
+      {
+        time: '12:00頃',
+        title: 'プカキ湖 × Peter’s Lookout',
+        type: 'spot',
+        desc: '晴れ間、21℃予報。青い湖と遠くにそびえるアオラキの絶景！12:10頃には村へ向けて出発。混雑や遅れがあれば帰路に立ち寄る。',
+        mapUrl: gm('Peters Lookout Lake Pukaki'),
+        webUrl: 'https://www.hermitage.co.nz/webcam?view=Wide+View',
+        webLabel: 'アオラキのライブカメラ'
+      },
+      {
+        time: '12:45–13:45',
+        title: 'マウントクック村で絶景ランチ',
+        type: 'meal',
+        desc: '20℃前後、晴れ予報。Old Mountaineers または Sir Edmund Hillary Café（10:00–16:00、温かい料理11:00–15:30、カード決済）。昼の混雑時は軽食・テイクアウトも。',
+        webUrl: 'https://www.hermitage.co.nz/dine/the-sir-edmund-hillary-cafe',
+        links: [
+          { label: 'The Old Mountaineers’ Cafe', mapUrl: gm('The Old Mountaineers Cafe Mount Cook') },
+          { label: 'Sir Edmund Hillary Café', mapUrl: gm('Sir Edmund Hillary Cafe Mount Cook') }
+        ]
+      },
+      {
+        time: '13:45–14:15',
+        title: 'アオラキ国立公園ビジターセンター',
+        type: 'activity',
+        desc: '入館無料、夏季8:30–17:00。大きな窓から山を眺め、自然や登山の展示を見学。マウントクックリリーが咲いている、長く歩かずに行ける場所をレンジャーに確認。22℃前後の予報。',
+        mapUrl: gm('Aoraki Mount Cook National Park Visitor Centre'),
+        webUrl: 'https://www.doc.govt.nz/footer-links/contact-us/visitor-centres/aoraki-mount-cook-national-park-visitor-centre/'
+      },
+      {
+        time: '14:15–15:15',
+        title: 'タスマン氷河展望台（任意）',
+        type: 'activity',
+        desc: '村から車約10分、Tasman Glacier car parkから展望台往復約30分（石段あり）。湖の奥に氷河を望む。夏は団体客も多いため、混雑時は無理せず省略。駐車は30分NZ$2.50、10分未満無料・カードのみ。携帯電波なし、地図を事前保存。21〜22℃予報。',
+        mapUrl: gm('Tasman Glacier Car Park'),
+        webUrl: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/'
+      },
+      {
+        time: '15:30',
+        title: 'フェアリーへ出発',
+        type: 'move',
+        desc: '約1時間40分〜2時間を目安に、ナビと道路状況を確認。タスマンを省く場合は早めに出発してもOK。',
+        mapUrl: gm('Fairlie New Zealand')
+      },
+      {
+        time: '17:15–17:45頃',
+        title: 'フェアリーで買い出し＆宿へ',
+        type: 'move',
+        desc: '晴れ、24℃予報。Four Square Fairlieは日曜19:00閉店。買い出し後は宿でゆっくり過ごす。',
+        mapUrl: gm('Four Square Fairlie'),
+        webUrl: 'https://www.foursquare.co.nz/south-island/canterbury/fairlie'
+      },
+      {
+        time: '22:15頃〜',
+        title: '宿の庭で星空観察（天候次第）',
+        type: 'activity',
+        desc: '22時頃は快晴・14℃予報（1/2 23:42時点）。夜はフリースや薄手ダウンを用意。天候を見て、無理せず楽しもう。',
+        mapUrl: gm('Fairlie New Zealand')
+      }
+      ]
+    },
     timeline: [
       {
         time: '08:30–09:00',

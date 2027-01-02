@@ -1,5 +1,5 @@
 import { FAMILY_MEMBERS, getMember } from './penguins.js';
-import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20270101a';
+import { TRIP_DAYS, STAY_GROUPS, ACCOMMODATIONS, TRIP_SUMMARY } from './data-trip.js?v=20270102b';
 import {
   ROUTE_HUBS,
   ROUTE_PATHS,
@@ -1011,10 +1011,12 @@ function renderDayDetail() {
       <!-- Left Main Column -->
       <div class="day-main-col">
         <!-- Timeline Card -->
+        ${(day.alternativePlan ? [day.alternativePlan, {title: 'A案｜元のハイキングプラン', timeline: day.timeline, note: '元の行程・投票を保存。フッカーバレーは夏の10〜16時が混雑のピークで、実際の所要時間と駐車状況を確認してください。'}] : [{title: '🕒 タイムライン（🌐公式／📍Google・🍎Appleマップ）', timeline: day.timeline}]).map(plan => `
         <section class="card">
-          <h2 class="card-title">🕒 タイムライン（🌐公式／📍Google・🍎Appleマップ）</h2>
+          <h2 class="card-title">${escapeHtml(plan.title)}</h2>
+          ${plan.note ? `<p class="timeline-desc">${escapeHtml(plan.note)}</p>` : ''}
           <div class="timeline-list">
-            ${day.timeline.map((item) => {
+            ${plan.timeline.map((item) => {
               const badgeHtml = item.type === 'booked'
                 ? '<span class="timeline-badge badge-booked">予約済</span>'
                 : item.type === 'important'
@@ -1053,6 +1055,7 @@ function renderDayDetail() {
             }).join('')}
           </div>
         </section>
+        `).join('')}
 
         <!-- Day 9 Special: QT Bus Timetable & Car Alt -->
         ${day.transportGuide ? `
